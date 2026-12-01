@@ -8,10 +8,11 @@ import pytest
 from datasets import Dataset
 
 from halo.configs.grpo_online import OnlineGRPOScriptArguments
-from halo.data.pipeline.coordinated_map import coordinated_map_and_filter
+from halo.data.pipeline.coordinated_map import coordinated_map_and_filter, coordinated_pack
 from halo.data.pipeline.rejected_rows import blank_conversation, build_rejection_row, is_valid_example
 from halo.data.pipeline.text_rows import build_chat_row_processor
 from halo.data.preprocessed.metadata import PreprocessingConfig
+from halo.data.preprocessed.preparation import preprocess_dataset
 from halo.data.preprocessed.tokenization import tokenize_dataset, tokenize_vlm_dataset
 from halo.data.turn_markers import resolve_eos_token_ids
 from scripts.training.grpo.online import build_rlvr_row_fn
@@ -181,6 +182,42 @@ def test_tokenize_dataset_all_rejected_still_fails_loud():
     config = PreprocessingConfig(model_name_or_path="fake/model", mode="text", max_length=16, num_proc=1)
     with pytest.raises(ValueError, match="Every example in the 'train' split was dropped"):
         tokenize_dataset(dataset, _WordTokenizer(), config)
+
+
+class _NoMaskWordTokenizer(_WordTokenizer):
+    def __call__(self, text, *, return_attention_mask=True, **kwargs):
+        assert return_attention_mask is False, "Packed raw-text baking asked the tokenizer for a redundant mask"
+        return {"input_ids": super().__call__(text, **kwargs)["input_ids"]}
+
+
+@pytest.mark.parametrize("append_eos", [False, True])
+def test_packed_raw_text_bake_preserves_rows_without_materializing_masks(append_eos):
+    texts = [None, ""] * (_NUM_REJECTED // 2) + [" ", "a b c d e f g h i j", "a b c", "火", "one two"] * 240
+    dataset = Dataset.from_dict({"text": texts})
+    config = PreprocessingConfig(
+        model_name_or_path="fake/model",
+        mode="text",
+        max_length=8,
+        num_proc=2,
+        pack_sequences=True,
+        append_eos=append_eos,
+    )
+    legacy = tokenize_dataset(dataset, _WordTokenizer(), config)
+    assert "attention_mask" in legacy.column_names
+    expected = coordinated_pack(legacy, seq_length=8, num_proc=2)
+    actual = preprocess_dataset(dataset, _NoMaskWordTokenizer(), config)["train"]
+    assert actual.features == expected.features
+    assert actual.column_names == ["input_ids", "seq_lengths"]
+    assert list(actual) == list(expected)
+
+
+def test_packed_raw_text_bake_still_rejects_a_split_without_tokens():
+    config = PreprocessingConfig(
+        model_name_or_path="fake/model", mode="text", max_length=8, num_proc=1, pack_sequences=True, append_eos=False
+    )
+    dataset = Dataset.from_dict({"text": [None, "", " "]})
+    with pytest.raises(ValueError, match="Every example in the 'train' split was dropped"):
+        preprocess_dataset(dataset, _NoMaskWordTokenizer(), config)
 
 
 def test_map_and_filter_survives_all_rejected_string_writer_batch():

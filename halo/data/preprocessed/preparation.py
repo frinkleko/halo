@@ -125,11 +125,16 @@ def _tokenize_splits(
     eos_token_ids: frozenset[int] | None,
 ) -> dict[str, Dataset]:
     tokenize = tokenize_vlm_dataset if config.is_vlm else tokenize_dataset
+    # The packer discards this all-ones mask and records the original document lengths from input_ids instead.
+    omit_mask = (
+        not config.is_vlm and config.mode == "text" and config.pack_sequences and config.tokenizer_backend == "hf"
+    )
+    mask_kwargs = {"include_attention_mask": False} if omit_mask else {}
     tokenized = {}
     for split, split_data in splits.items():
         if split_data is None:
             continue
-        rows = tokenize(split_data, tokenizer_or_processor, config, split, eos_token_ids=eos_token_ids)
+        rows = tokenize(split_data, tokenizer_or_processor, config, split, eos_token_ids=eos_token_ids, **mask_kwargs)
         if config.pack_sequences:
             rows = coordinated_pack(
                 rows,

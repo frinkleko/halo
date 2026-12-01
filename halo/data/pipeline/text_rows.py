@@ -21,6 +21,8 @@ from halo.data.conversation import (
 from halo.data.pipeline.rejected_rows import build_rejection_row
 from halo.models.introspection.context_window import is_bounded_length
 
+RAW_TEXT_KEEP_COLUMN = "_halo_keep_text"
+
 _TEXT_RENDER_KNOBS = (
     "conversation_field",
     "system_prompt",
@@ -158,17 +160,24 @@ def build_text_row_processor(
     text_field: str = "text",
     append_eos: bool = True,
     truncate: bool = True,
+    *,
+    include_attention_mask: bool = True,
 ) -> Callable[[dict[str, Any]], dict[str, Any]]:
     """Row map for raw-text (pretraining) documents: a trailing EOS per document so packing keeps boundaries, the typed
     rejection row for empty text. ``truncate=False`` when packing leaves the overflow to the strategy (``bfd_split``
-    keeps it, ``bfd`` drops it)."""
+    keeps it, ``bfd`` drops it). A packed artifact can carry only IDs and a temporary keep flag into the packer."""
     eos_id = tokenizer.eos_token_id
+    encode_kwargs = {"add_special_tokens": False, "truncation": False}
+    if not include_attention_mask:
+        encode_kwargs["return_attention_mask"] = False
 
     def process_row(row: dict[str, Any]) -> dict[str, Any]:
         text = row.get(text_field)
         if not isinstance(text, str) or not text:
+            if not include_attention_mask:
+                return {"input_ids": [0], RAW_TEXT_KEEP_COLUMN: False}
             return build_rejection_row()
-        ids = tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
+        ids = tokenizer(text, **encode_kwargs)["input_ids"]
         add_eos = append_eos and eos_id is not None
         # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
         if truncate:
@@ -177,6 +186,8 @@ def build_text_row_processor(
                 ids = ids[:cap]
         if add_eos:
             ids = ids + [eos_id]
+        if not include_attention_mask:
+            return {"input_ids": ids or [0], RAW_TEXT_KEEP_COLUMN: bool(ids)}
         return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
     return process_row

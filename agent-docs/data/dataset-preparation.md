@@ -279,6 +279,7 @@ The pack runs on the `--num_proc` workers too. TRL packs each 1000-row batch on 
 packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no
 `attention_mask` (the packing collator builds its own and drops it), so a packed full-sequence text artifact
 holds `input_ids` and `seq_lengths` alone, about 4 bytes per token.
+The packed raw-text bake with the Hugging Face tokenizer uses a temporary keep flag to reject empty documents. It passes the same ordered token IDs to the packer without materializing interim attention masks.
 
 Hub and S3 `--overwrite` both delete the marker first and re-upload it after the payload, so an
 interrupted upload reads as raw (a loud failure) instead of as a silently truncated preprocessed
