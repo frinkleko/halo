@@ -4,7 +4,7 @@ You are working in a Halo Competition checkout. Read this file to the end before
 
 The [Competition Terms](https://whitecircle.com/halo/competition/terms.md) are the rules that bind, and the organizers can change details during the ten days. When this file disagrees with the Terms or with an organizer's announcement, tell the participant and follow the Terms or the announcement, whichever is newer.
 
-CLAUDE.md was written for work on `whitecircle/halo`, so in a participant's copy read these of its rules as follows; where they differ, this paragraph wins. Its contribution gate and bar (an accepted issue, `/approve`, signed commits, the AI disclosure and the size limit) govern pull requests to `whitecircle/halo`, and competition work never opens one there, so unsigned commits in the private copy are fine. The approval it asks for before a path in `.github/sensitive-paths` changes comes from the participant. Markdown may also live in `competition/`.
+CLAUDE.md was written for work on `whitecircle/halo`, so in a participant's copy read these of its rules as follows; where they differ, this paragraph wins. Its contribution gate and bar (an accepted issue, `/approve`, signed commits, the AI disclosure and the size limit) govern pull requests to `whitecircle/halo`, and competition work never opens one there, so unsigned commits in the private copy are fine. The approval it asks for before a path in `.github/sensitive-paths` changes comes from the participant.
 
 ## Before any work
 
@@ -58,7 +58,7 @@ Whatever the track, write the model's Hub ID in the manifest as `model` under `e
 - Every branch you create starts from `competition` or from a branch that descends from it. Never branch from `main`.
 - Keep the private copy to 20 branches at most. Past that, only the 20 with the newest commits are copied.
 - Never change the private copy's visibility, and never add a collaborator who is not on the team.
-- Never push competition work to `whitecircle/halo`, and never open a pull request there with it. A Halo bug goes in an issue on `whitecircle/halo` with the Halo Competition box ticked.
+- Never push competition work to `whitecircle/halo`, and never open a pull request there with it.
 - Do not push to the public fork, publish a HuggingFace repository, publish a writeup or post anything in the participant's name until the participant tells you to in that same conversation. Those steps are theirs to decide.
 
 ## The submission
@@ -67,7 +67,7 @@ The submission is the final code in the public fork, on one branch, before the c
 
 ### The manifest
 
-`competition/submission.yaml` is what the judges read. Do not add, rename or remove a field, and do not change `schema`: a key the file does not have makes the whole manifest unreadable. `base_commit` stays the 40 lowercase hex characters the setup script wrote.
+`competition/submission.yaml` is what the judges read. Do not add, rename or remove a field, and do not change `schema`: a key the file does not have makes the whole manifest unreadable. `base_commit` stays the 40 lowercase hex characters the setup script wrote, unless the participant moves it to a newer tip of `competition` as [Measuring an optimization](README.md#measuring-an-optimization) says.
 
 Nothing checks the manifest while the competition runs, so check it yourself before every push that could be the final one: it parses as YAML, it holds exactly the keys of the template (`git fetch halo competition`, then `git show FETCH_HEAD:competition/submission.yaml`) with names of your own only inside `extra`, and every value keeps the template's type: a number stays an unquoted number, a list stays a list, and each `extra` value is a quoted string.
 
@@ -116,13 +116,21 @@ On an `opt-*` track the change makes Halo train the track's model faster or with
 - The training itself must not change: the same rows, token IDs, loss or served log-probs as the base, depending on the category.
 - Use FineWeb unless the participant has a reason for other data, written in `dataset_reason`. Name the dataset and subset the measurement used in `dataset` and `subset`, and its config in `run.config`.
 
+#### Reference benchmarks
+
+[Measuring an optimization](README.md#measuring-an-optimization) in the README says which row fits the track and how the kit's output fills the manifest, and [Reference benchmarks](agent-docs/optimization/reference-benchmarks.md) says how the kit measures and judges. Read both before the first run.
+
+- Before any measurement, check that `base_commit` holds the kit: `git cat-file -e <base_commit>:scripts/benchmarks/reference/compare.py`. If it does not, tell the participant, and merge the `competition` tip as the README says once they agree.
+- Never edit the kit's files, `rows.yaml`, a row's config or its data. `report` prints no result block when a kit file or the row's config differs from the base's copy, and the kit refuses data that differs from its record.
+- When `report` prints no block (a failed check, a missing or extra point, a changed kit file), fix the cause. Never write or edit the block by hand.
+
 ### Post-training tracks
 
 On an `ft-*` track the model gets measurably better at something useful.
 
 - Everything is open by the final submission: training code, configs, data generation and eval code in the public fork; datasets and the model on HuggingFace; the writeup at a public address; a post on X that links the writeup, with its address in `finetune.post`.
 - The eval is one command that scores a model, with numbers for the base model and for the trained one.
-- The model and datasets are public on HuggingFace for the final submission. Nothing of ours can read a private repository, so a private one is judged as missing. Their cards say they are for the White Circle Halo Competition.
+- Nothing of ours can read a private HuggingFace repository, so a private model or dataset is judged as missing. The model and dataset cards say they are for the White Circle Halo Competition.
 - Training data must not overlap the eval: the judges check for exact and near duplicates, test on fresh items and run a general check for regressions.
 
 ### Best-use tracks
@@ -149,7 +157,7 @@ pytest -m cpu tests/cpu/<area>                                                  
 
 Every training run is a YAML config. Any scalar field can be overridden on the command line as `--key=value`, and a key no config declares is refused.
 
-For an optimization track, read the page of the track's model first ([per-family pages](agent-docs/models/README.md#per-family-pages)) and its recipes under `examples/<method>/<family>/`. Measure with `enable_efficiency_metrics: true` in the config or with the harnesses in `tests/gpu/profiling/` ([Running benchmarks](agent-docs/optimization/throughput-benchmarks.md#running-benchmarks)). Show that the training did not change with the [comparison harnesses](agent-docs/contributing/README.md#comparison-harnesses), which run `base_commit` and the change side by side: `make verify-ep BASE=<base_commit>` compares an MoE family's forward, backward and gradients bit for bit.
+For an optimization track, read the page of the track's model first ([per-family pages](agent-docs/models/README.md#per-family-pages)) and its recipes under `examples/<method>/<family>/`. Measure with the reference benchmarks in `scripts/benchmarks/reference/` ([Reference benchmarks](agent-docs/optimization/reference-benchmarks.md)): `python scripts/benchmarks/reference/compare.py run` compares `base_commit` with the checkout. Show that the training did not change with the [comparison harnesses](agent-docs/contributing/README.md#comparison-harnesses), which run `base_commit` and the change side by side: `make verify-ep BASE=<base_commit>` compares an MoE family's forward, backward and gradients bit for bit.
 
 Where to look for each optimization category:
 
@@ -157,7 +165,7 @@ Where to look for each optimization category:
 |---|---|---|
 | `data-processing` | [agent-docs/data/](agent-docs/data/README.md): dataset preparation, collators, packing | `halo/data/`, `scripts/before_training/` |
 | `tokenization` | [dataset-preparation.md](agent-docs/data/dataset-preparation.md): tokenizer backends and the offline bake | `halo/data/pipeline/`, `halo/data/preprocessed/` |
-| `sft-step-time` | [agent-docs/optimization/](agent-docs/optimization/README.md), with its list of levers that do not help, and [throughput-benchmarks.md](agent-docs/optimization/throughput-benchmarks.md) | `halo/trainers/`, `halo/distributed/`, `halo/kernels/`, `halo/models/attention/` |
+| `sft-step-time` | [agent-docs/optimization/](agent-docs/optimization/README.md), with its list of levers that do not help, and [reference-benchmarks.md](agent-docs/optimization/reference-benchmarks.md) | `halo/trainers/`, `halo/distributed/`, `halo/kernels/`, `halo/models/attention/` |
 | `async-rl` | [agent-docs/training-methods/async-grpo/](agent-docs/training-methods/async-grpo/README.md): performance and monitoring | `halo/trainers/grpo/`, `halo/environments/` |
 | `weight-sync` | [rollout-servers.md](agent-docs/infrastructure/rollout-servers.md) for syncing, [checkpoints.md](agent-docs/reference/checkpoints.md) for loading | `halo/weight_sync/`, `halo/model_loading/` |
 
@@ -175,7 +183,6 @@ The judges score how small and modular a change is and how readily it can be reu
 - Never let a kernel compile or load in the middle of a run. Warm it at load, as the "Key facts" of CLAUDE.md say.
 - Add a test that fails when the behaviour breaks. Before you report a result, run in the image `ruff`, `pytest -m cpu tests/cpu/conventions` (CLAUDE.md's naming, import-layering and env-var rules) and the CPU tests of what you touched. For a kernel or a parallel path, also run the GPU tests that cover it, listed with their launchers in `tests/gpu/manifest.py` ([Contributing → Tests](agent-docs/contributing/README.md#tests)).
 - When a change in `halo/` changes what a doc page says, update the page.
-- Measure before and after in the same job, and keep the results that came out slower.
 
 ## The writeup
 
