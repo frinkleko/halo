@@ -8,9 +8,9 @@ import triton
 from fla import backends as fla_backends
 
 from halo.kernels.fla_launch import apply_fla_launch_options, warm_fla_l2norm
-from halo.kernels.gated_delta_backward import uses_torch_gated_backward
+from halo.kernels.gated_delta_backward import uses_torch_gated_backward, warm_gated_gradient_stores
 from halo.log import warn_once
-from halo.model_loading.buffer_repair import apply_buffer_repairs
+from halo.model_loading.buffer_repair import apply_buffer_repairs, is_lightning_attention
 from halo.model_loading.external_tables import attach_external_tables
 from halo.model_loading.lazy_safetensors.conversion import dequantizes_loop_experts
 from halo.models.attention.layout import has_gated_delta_net_layers
@@ -65,11 +65,17 @@ def _warn_on_idle_mtp_tail(model: nn.Module) -> None:
         )
 
 
+def _has_gated_backward_layers(model: nn.Module) -> bool:
+    return has_gated_delta_net_layers(getattr(model, "config", None)) or any(
+        is_lightning_attention(module) for module in model.modules()
+    )
+
+
 def _warn_on_torch_gated_backward(model: nn.Module) -> None:
     """fla refuses its Triton gated chunk backward on SM90 under Triton 3.4.0 to 3.7.0, which miscompile it there, so
     a gated-delta-rule model trains that kernel in torch: slower, and worth naming once per run. With fla's dispatch
     disabled at its import the torch kernel cannot run, and the warning says the backward will raise."""
-    if not has_gated_delta_net_layers(getattr(model, "config", None)) or not uses_torch_gated_backward():
+    if not uses_torch_gated_backward() or not _has_gated_backward_layers(model):
         return
     if is_global_main_process():
         outcome = (
@@ -128,3 +134,9 @@ def finalize_loaded_model(
     attach_external_tables(model, weights_dir, checkpoint_name)
     warm_registered_kernels(model)
     warm_fla_l2norm(model)
+    if uses_torch_gated_backward() and not fla_backends._DISPATCH_DISABLED and _has_gated_backward_layers(model):
+        devices = {parameter.device for parameter in model.parameters() if parameter.is_cuda}
+        for device in sorted(devices, key=str):
+            warm_gated_gradient_stores(device)
+        if devices and is_global_main_process():
+            logger.info("Warmed Hopper device-masked BF16 gated backward stores.")

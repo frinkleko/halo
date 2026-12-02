@@ -5,9 +5,9 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: `opt-gpt-oss`
-- Model: `openai/gpt-oss-20b`
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
+- Track: `opt-hf`
+- Model: `Qwen/Qwen3.5-4B`
+- Category (optimization tracks): `sft-step-time`
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
 - Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
 - Team lead: @frinkleko
@@ -15,7 +15,7 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+On the Hopper gated backward fallback, a device-masked store writes gradients directly to each valid token row. This removes the host synchronization from indexing a ragged chunk while preserving the existing slice math and FP32 decay gradient. The model loader warms the supported BF16 store layouts.
 
 ## Result
 

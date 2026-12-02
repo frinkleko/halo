@@ -4,18 +4,86 @@ Hopper codegen corrupts the kernel's ``dk`` and ``dg`` (fla #640). fla's TileLan
 runs first; anywhere else fla's Triton kernel runs."""
 
 import torch
+import triton
+import triton.language as tl
 from fla.backends import BaseBackend, register
 from fla.ops.common import chunk_o as fla_chunk_o
 from fla.ops.common.backends.tilelang import CommonTileLangBackend
 
 # Chunks per slice: bounds the fp32 transients (per value head, two [K, V] states and four [BT, K|V] tiles a chunk).
 _CHUNKS_PER_SLICE = 64
+_STORE_HEADS = (16, 32)
+_STORE_WIDTH = 128
+_STORE_CHUNK = 64
+_STORE_BLOCK = 1024
+_warmed_store_devices: set[torch.device] = set()
 
 
 def uses_torch_gated_backward() -> bool:
     """Whether fla refuses its Triton kernel for a gated ``chunk_bwd_dqkwg`` in this process, read off the flags its own
     check reads: fla evaluates them once at import, on device 0."""
     return fla_chunk_o.IS_NVIDIA_HOPPER and fla_chunk_o.TRITON_ABOVE_3_4_0 and not fla_chunk_o.TRITON_ABOVE_3_7_1
+
+
+@triton.jit(
+    do_not_specialize=["count", "sc", "st", "sh", "sd"],
+    do_not_specialize_on_alignment=["output", "values", "rows", "valid"],
+)
+def _store_gradient_kernel(
+    output,
+    values,
+    rows,
+    valid,
+    count,
+    sc,
+    st,
+    sh,
+    sd,
+    WIDTH: tl.constexpr,
+    HEADS: tl.constexpr,
+    CHUNK: tl.constexpr,
+    BLOCK: tl.constexpr,
+):
+    linear = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+    token = linear // (WIDTH * HEADS)
+    channel = linear % (WIDTH * HEADS)
+    active = tl.load(valid + token, token < count, other=False)
+    dest = tl.load(rows + token, active, other=0).to(tl.int64)
+    offset = (token // CHUNK) * sc + (token % CHUNK) * st + (channel // WIDTH) * sh + (channel % WIDTH) * sd
+    value = tl.load(values + offset, active, other=0)
+    tl.store(output + dest * (WIDTH * HEADS) + channel, value, active)
+
+
+def _store_gradient(output, values, rows, valid) -> None:
+    if values.ndim == 3:
+        values = values.unsqueeze(-1)
+    _store_gradient_kernel[(triton.cdiv(values.numel(), _STORE_BLOCK),)](
+        output,
+        values,
+        rows,
+        valid,
+        rows.numel(),
+        *values.stride(),
+        values.shape[-1],
+        values.shape[-2],
+        _STORE_CHUNK,
+        _STORE_BLOCK,
+    )
+
+
+@torch.no_grad()
+def warm_gated_gradient_stores(device: torch.device) -> None:
+    """Prepare the fixed BF16 gated-backward layouts on a rank's Hopper device."""
+    if device in _warmed_store_devices or device.type != "cuda" or not uses_torch_gated_backward():
+        return
+    rows = torch.arange(_STORE_CHUNK, device=device, dtype=torch.long).view(1, -1)
+    valid = torch.ones_like(rows, dtype=torch.bool)
+    for heads in _STORE_HEADS:
+        for width, dtype in ((_STORE_WIDTH, torch.bfloat16), (1, torch.float32)):
+            values = torch.zeros((1, _STORE_CHUNK, heads, width), device=device, dtype=torch.float32)
+            output = torch.empty_like(values, dtype=dtype)
+            _store_gradient(output, values, rows, valid)
+    _warmed_store_devices.add(device)
 
 
 def _chunk_layout(
@@ -76,6 +144,15 @@ def chunk_bwd_dqkwg_torch(
     value_heads = v.shape[2]
     group = value_heads // heads
     scale = key_dim**-0.5 if scale is None else scale
+    use_device_stores = (
+        q.device in _warmed_store_devices
+        and q.dtype == k.dtype == torch.bfloat16
+        and (w is None or w.dtype == torch.bfloat16)
+        and g.dtype in (torch.bfloat16, torch.float32)
+        and value_heads in _STORE_HEADS
+        and key_dim == _STORE_WIDTH
+        and chunk_size == _STORE_CHUNK
+    )
     index, valid = _chunk_layout(batch, length, chunk_size, cu_seqlens, chunk_indices, q.device)
     states = h.reshape(-1, value_heads, *h.shape[-2:])
     state_grads = dh.reshape(-1, value_heads, *dh.shape[-2:])
@@ -109,12 +186,20 @@ def chunk_bwd_dqkwg_torch(
                 state_v_first,
                 torch.promote_types(q.dtype, torch.float32),
             )
-            targets = rows[mask]
-            dq[targets] = result["dq"][mask].to(dq.dtype)
-            dk[targets] = result["dk"][mask].to(dk.dtype)
-            dg[targets] = result["dg"][mask]
-            if dw is not None:
-                dw[targets] = result["dw"][mask].to(dw.dtype)
+            if use_device_stores:
+                # Valid rows are unique even at packed boundaries. A device mask avoids nonzero and its host read.
+                _store_gradient(dq, result["dq"], rows, mask)
+                _store_gradient(dk, result["dk"], rows, mask)
+                _store_gradient(dg, result["dg"], rows, mask)
+                if dw is not None:
+                    _store_gradient(dw, result["dw"], rows, mask)
+            else:
+                targets = rows[mask]
+                dq[targets] = result["dq"][mask].to(dq.dtype)
+                dk[targets] = result["dk"][mask].to(dk.dtype)
+                dg[targets] = result["dg"][mask]
+                if dw is not None:
+                    dw[targets] = result["dw"][mask].to(dw.dtype)
 
         dq = dq.view(batch, length, value_heads, key_dim)
         dk = dk.view(batch, length, value_heads, key_dim)

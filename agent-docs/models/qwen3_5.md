@@ -26,6 +26,8 @@ On Hopper the standard detector picks FA3 when installed, else FA2.
 
 A gated delta-rule recurrent attention with a sequence-axis causal Conv1d on the input. The fast path is gated on the `fla` / `causal-conv1d` imports (both pinned in `pyproject.toml` and installed in the images, so it is on by default).
 
+On the Hopper fallback, loaded models with 128-wide BF16 key gradients and 16 or 32 value heads use prewarmed device-masked gradient stores for 64-token chunks. These stores keep the fallback's slice math and FP32 decay gradient while removing host synchronization from the writes at packed document boundaries.
+
 The imports reach the layer through transformers' hub-kernel funnel, whose package resolution attribute-walks a bare package import. `fla` exports nothing at root, so upstream alone silently captures the torch scan, far slower than the kernel.
 
 `halo/kernels/hub_kernel_dispatch.py` imports the mapped submodule chain before decoration so the real kernel is captured, and warns when a capture still lands on the torch body with its package installed. That warning in a training log means the layer runs the slow torch scan. It sends a CPU call to the torch body, and the `halo` package init re-decorates through it whatever a modeling module imported before `halo` already bound. So import order does not decide which path a forward takes. GLM-5-Next's fla-backed KDA ops go through the same funnel and repair.

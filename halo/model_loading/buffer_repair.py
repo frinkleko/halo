@@ -183,9 +183,13 @@ def _get_alibi_slopes(n: int) -> list[float]:
     )
 
 
+def is_lightning_attention(module: nn.Module) -> bool:
+    return hasattr(module, "slope") and hasattr(module, "layer_idx") and hasattr(module, "num_heads")
+
+
 def _fix_alibi_slope(module: nn.Module, name: str) -> int | None:
     """Bailing MoE Lightning-Attention-2 decay slopes, derived from ctor args nothing stores."""
-    if not (hasattr(module, "slope") and hasattr(module, "layer_idx") and hasattr(module, "num_heads")):
+    if not is_lightning_attention(module):
         return None
     num_hidden_layers = getattr(getattr(module, "config", None), "num_hidden_layers", None)
     if num_hidden_layers is None:

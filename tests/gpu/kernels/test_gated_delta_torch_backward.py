@@ -8,6 +8,7 @@ backward and match the recurrence. Elsewhere the torch backward, forced, must ma
 
 import os
 import sys
+from unittest.mock import patch
 
 import torch
 import torch.nn.functional as F
@@ -21,6 +22,7 @@ from halo.kernels.gated_delta_backward import (
     TorchGatedBackwardBackend,
     chunk_bwd_dqkwg_torch,
     uses_torch_gated_backward,
+    warm_gated_gradient_stores,
 )
 from tests.common.harness import gpu_test_main, record_check
 from tests.common.numerics import cos_sim, max_abs_rel_err, worst_relative_l2
@@ -159,6 +161,25 @@ def _check_autocast_is_ignored(device) -> None:
         assert torch.equal(have, want), f"{name} differs under bf16 autocast"
 
 
+def _check_warmed_device_stores(device) -> None:
+    call = _kernel_call(device)
+    # Exercise partial chunks with and without dw; the group and both layouts match the live FLA calls.
+    call["cu_seqlens"] = torch.tensor([0, 895, 2048, 3584, 4096], device=device)
+    for name in ("h", "dh"):
+        call[name] = torch.cat((call[name], call[name][:, :1]), dim=1)
+    layouts = (dict(call, state_v_first=False), dict(call, state_v_first=True, w=None, dv=None))
+    expected = [chunk_bwd_dqkwg_torch(**inputs) for inputs in layouts]
+    warm_gated_gradient_stores(device)
+    with patch.object(gated_delta_backward, "_store_gradient", wraps=gated_delta_backward._store_gradient) as store:
+        actual = [chunk_bwd_dqkwg_torch(**inputs) for inputs in layouts]
+    assert store.call_count == 14, (
+        f"expected all gradients from both slices to use device stores, got {store.call_count}"
+    )
+    for stock, warmed in zip(expected, actual, strict=True):
+        for a, b in zip(stock, warmed, strict=True):
+            torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+
 @gpu_test_main(exact_world_size=1, partial_state=False, prefix="test_gated_delta_torch_backward")
 def run(ctx) -> dict:
     checks: dict[str, bool] = {}
@@ -170,6 +191,7 @@ def run(ctx) -> dict:
     record_check(checks, "torch_backward_ignores_autocast", lambda: _check_autocast_is_ignored(ctx.device))
     if uses_torch_gated_backward():
         log("\n--- fla refuses its Triton kernel here: the op trains through the torch backward ---")
+        record_check(checks, "warmed_stores_match_torch", lambda: _check_warmed_device_stores(ctx.device))
         record_check(checks, "refused_op_matches_recurrence", lambda: _check_op_against_recurrence(leaves, reference))
         return {"checks": checks}
     log("\n--- torch backward vs fla's Triton kernel ---")
