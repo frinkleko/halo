@@ -5,6 +5,7 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
+import numpy as np
 import torch
 from datasets import Dataset, Features
 from jinja2 import TemplateError
@@ -23,7 +24,13 @@ from halo.data.completion_spans import (
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS, reject_unsupported_media_parts, resolve_json_value
 from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_map, resolve_map_num_proc
 from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
-from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
+from halo.data.pipeline.text_rows import (
+    RAW_TEXT_KEEP_COLUMN,
+    build_chat_row_processor,
+    build_text_batch_processor,
+    build_text_row_processor,
+    text_render_kwargs,
+)
 from halo.data.pipeline.vlm_rows import build_vlm_history
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
@@ -59,6 +66,9 @@ _VLM_ROW_DATA_ERRORS = (
 
 # Rows the fully-masked-labels refusal probes at each end of a baked split.
 _LABEL_PROBE_ROWS = 64
+
+# Bound the number of untruncated document encodings held by a worker at once.
+_TEXT_BATCH_ROWS = 64
 
 
 def _completion_only_labels(
@@ -114,12 +124,19 @@ def _drop_rejected_rows(
 ) -> Dataset:
     """Refuses a split that lost every row: a config error, and ``cause`` names the ones that apply to ``stage``."""
     original_len = len(tokenized)
-    tokenized = coordinated_filter(
-        tokenized,
-        is_valid_example,
-        desc=f"filtering {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
-    )
+    if RAW_TEXT_KEEP_COLUMN in tokenized.column_names:
+        flags = tokenized.select_columns([RAW_TEXT_KEEP_COLUMN]).with_format("arrow")[:][RAW_TEXT_KEEP_COLUMN]
+        keep = flags.to_numpy(zero_copy_only=False)
+        if not keep.all():
+            tokenized = tokenized.select(np.flatnonzero(keep))
+        tokenized = tokenized.remove_columns(RAW_TEXT_KEEP_COLUMN)
+    else:
+        tokenized = coordinated_filter(
+            tokenized,
+            is_valid_example,
+            desc=f"filtering {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+        )
     filtered_len = len(tokenized)
 
     if original_len > 0 and filtered_len == 0:
@@ -153,7 +170,11 @@ def _reject_fully_masked_labels(tokenized: Dataset, split_name: str) -> None:
 
 
 def _row_processor(
-    config: PreprocessingConfig, tokenizer: PreTrainedTokenizer, eos_token_ids: frozenset[int] | None
+    config: PreprocessingConfig,
+    tokenizer: PreTrainedTokenizer,
+    eos_token_ids: frozenset[int] | None,
+    *,
+    include_attention_mask: bool,
 ) -> Callable:
     """A packed raw-text artifact leaves the overflow to the strategy."""
     if config.mode == "text":
@@ -163,6 +184,7 @@ def _row_processor(
             text_field=config.text_field,
             append_eos=config.append_eos,
             truncate=not config.pack_sequences,
+            include_attention_mask=include_attention_mask,
         )
     return build_chat_row_processor(
         tokenizer=tokenizer,
@@ -221,23 +243,47 @@ def tokenize_dataset(
     split_name: str = "train",
     *,
     eos_token_ids: frozenset[int] | None = None,
+    include_attention_mask: bool = True,
 ) -> Dataset:
     """Input_ids and attention_mask, plus labels under ``train_on_completions_only``; resolves unset terminators.
+    A packed raw-text artifact may omit the mask because packing writes ``seq_lengths`` instead.
     Refuses ``reasoning_effort_field`` under a template that renders no level, as run setup does, since a run training
     the baked rows renders none of them."""
+    if not include_attention_mask and (config.mode != "text" or not config.pack_sequences):
+        raise ValueError("Only a packed raw-text artifact can omit the preprocessed attention mask.")
     reject_unrendered_reasoning_effort(tokenizer, config.reasoning_effort_field)
     tokenizer = resolve_tokenizer_backend(tokenizer, config.tokenizer_backend)
     if config.mode != "text" and eos_token_ids is None:
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
+    map_kwargs = {}
+    processor = None
+    if (
+        config.mode == "text"
+        and config.tokenizer_backend == "hf"
+        and getattr(tokenizer, "is_fast", False)
+        and config.text_field in dataset.column_names
+    ):
+        processor = build_text_batch_processor(
+            tokenizer,
+            config.append_eos,
+            max_length=None if config.pack_sequences else config.max_length,
+            include_attention_mask=include_attention_mask,
+        )
+    if processor is not None:
+        map_kwargs = {"batched": True, "batch_size": _TEXT_BATCH_ROWS, "input_columns": [config.text_field]}
+    else:
+        processor = _row_processor(config, tokenizer, eos_token_ids, include_attention_mask=include_attention_mask)
+
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
     tokenized = coordinated_map(
         dataset,
-        _row_processor(config, tokenizer, eos_token_ids),
+        processor,
         desc=f"tokenizing {split_name}",
         num_proc=resolve_map_num_proc(config.num_proc),
         # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
         remove_columns=list(dataset.column_names),
+        **map_kwargs,
     )
     tokenized = _drop_rejected_rows(
         tokenized,

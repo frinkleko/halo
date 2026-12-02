@@ -279,6 +279,10 @@ The pack runs on the `--num_proc` workers too. TRL packs each 1000-row batch on 
 packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no
 `attention_mask` (the packing collator builds its own and drops it), so a packed full-sequence text artifact
 holds `input_ids` and `seq_lengths` alone, about 4 bytes per token.
+Raw-text preparation uses bounded batches with the standard Hugging Face Rust backend and encodes token IDs with
+character offsets disabled. A temporary flag selects valid documents in order. Unpacked text keeps its attention
+masks. The packed bake passes the ordered IDs to the packer without materializing interim masks. Custom tokenizer
+implementations retain their public encoding path.
 
 Hub and S3 `--overwrite` both delete the marker first and re-upload it after the payload, so an
 interrupted upload reads as raw (a loud failure) instead of as a silently truncated preprocessed

@@ -4,7 +4,7 @@ import functools
 from collections.abc import Callable
 from typing import Any
 
-from transformers import PreTrainedTokenizer
+from transformers import PreTrainedTokenizer, TokenizersBackend
 
 from halo.data.chat_render import (
     render_chat_template,
@@ -20,6 +20,8 @@ from halo.data.conversation import (
 )
 from halo.data.pipeline.rejected_rows import build_rejection_row
 from halo.models.introspection.context_window import is_bounded_length
+
+RAW_TEXT_KEEP_COLUMN = "_halo_keep_text"
 
 _TEXT_RENDER_KNOBS = (
     "conversation_field",
@@ -158,17 +160,24 @@ def build_text_row_processor(
     text_field: str = "text",
     append_eos: bool = True,
     truncate: bool = True,
+    *,
+    include_attention_mask: bool = True,
 ) -> Callable[[dict[str, Any]], dict[str, Any]]:
     """Row map for raw-text (pretraining) documents: a trailing EOS per document so packing keeps boundaries, the typed
     rejection row for empty text. ``truncate=False`` when packing leaves the overflow to the strategy (``bfd_split``
-    keeps it, ``bfd`` drops it)."""
+    keeps it, ``bfd`` drops it). A packed artifact can carry only IDs and a temporary keep flag into the packer."""
     eos_id = tokenizer.eos_token_id
+    encode_kwargs = {"add_special_tokens": False, "truncation": False}
+    if not include_attention_mask:
+        encode_kwargs["return_attention_mask"] = False
 
     def process_row(row: dict[str, Any]) -> dict[str, Any]:
         text = row.get(text_field)
         if not isinstance(text, str) or not text:
+            if not include_attention_mask:
+                return {"input_ids": [0], RAW_TEXT_KEEP_COLUMN: False}
             return build_rejection_row()
-        ids = tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
+        ids = tokenizer(text, **encode_kwargs)["input_ids"]
         add_eos = append_eos and eos_id is not None
         # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
         if truncate:
@@ -177,6 +186,82 @@ def build_text_row_processor(
                 ids = ids[:cap]
         if add_eos:
             ids = ids + [eos_id]
+        if not include_attention_mask:
+            return {"input_ids": ids or [0], RAW_TEXT_KEEP_COLUMN: bool(ids)}
         return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
     return process_row
+
+
+def _uses_standard_encoding(tokenizer: PreTrainedTokenizer) -> bool:
+    tokenizer_type = type(tokenizer)
+    if not issubclass(tokenizer_type, TokenizersBackend):
+        return False
+    return all(
+        name not in vars(tokenizer) and getattr(tokenizer_type, name) is getattr(TokenizersBackend, name)
+        for name in (
+            "__call__",
+            "backend_tokenizer",
+            "_encode_plus",
+            "_convert_encoding",
+            "_get_padding_truncation_strategies",
+            "set_truncation_and_padding",
+        )
+    )
+
+
+def _encode_raw_texts(
+    tokenizer: PreTrainedTokenizer, texts: list[str], split_special_tokens: bool | None
+) -> list[list[int]]:
+    if split_special_tokens is not None:
+        backend = tokenizer.backend_tokenizer
+        if backend.padding is not None:
+            backend.no_padding()
+        if backend.truncation is not None:
+            backend.no_truncation()
+        if backend.encode_special_tokens != split_special_tokens:
+            backend.encode_special_tokens = split_special_tokens
+        return [encoding.ids for encoding in backend.encode_batch_fast(texts, add_special_tokens=False)]
+    return tokenizer(
+        texts,
+        add_special_tokens=False,
+        truncation=False,
+        return_attention_mask=False,
+        return_token_type_ids=False,
+    )["input_ids"]
+
+
+def build_text_batch_processor(
+    tokenizer: PreTrainedTokenizer,
+    append_eos: bool,
+    *,
+    max_length: int | None,
+    include_attention_mask: bool,
+) -> Callable[[list[Any]], dict[str, list[list[int]] | list[bool]]] | None:
+    """Encode unpadded documents in order, or retain the scalar path for custom masked encoding."""
+    eos = [tokenizer.eos_token_id] if append_eos and tokenizer.eos_token_id is not None else []
+    split_special_tokens = tokenizer.split_special_tokens if _uses_standard_encoding(tokenizer) else None
+    if include_attention_mask and split_special_tokens is None:
+        return None
+    cap = max_length - len(eos) if max_length is not None else None
+
+    def process_batch(texts: list[Any]) -> dict[str, list[list[int]] | list[bool]]:
+        positions = [i for i, text in enumerate(texts) if isinstance(text, str) and text]
+        rows = [[0]] * len(texts)
+        keep = [False] * len(texts)
+        if positions:
+            encoded = _encode_raw_texts(tokenizer, [texts[i] for i in positions], split_special_tokens)
+            for i, ids in zip(positions, encoded, strict=True):
+                if cap is not None and len(ids) > cap:
+                    ids = ids[:cap]
+                if eos:
+                    ids = ids + eos
+                if ids:
+                    rows[i] = ids
+                    keep[i] = True
+        output: dict[str, list[list[int]] | list[bool]] = {"input_ids": rows, RAW_TEXT_KEEP_COLUMN: keep}
+        if include_attention_mask:
+            output["attention_mask"] = [[int(accepted)] * len(ids) for ids, accepted in zip(rows, keep, strict=True)]
+        return output
+
+    return process_batch
