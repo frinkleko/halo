@@ -1,45 +1,27 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+- Track `opt-gpt-oss`
+- Model `openai/gpt-oss-20b`
+- Category `tokenization`
+- Reference row `gpt-oss-20b-tokenization-cpu16`
+- Team lead @frinkleko
 
-## Track
+## Change
 
-- Track: `opt-gpt-oss`
-- Model: `openai/gpt-oss-20b`
-- Category (optimization tracks): `tokenization`
-- Reference row (optimization tracks): `gpt-oss-20b-tokenization-cpu16`
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: @frinkleko
-- Branch of the public fork that holds the final code: <!-- for example work -->
-
-## What changed and why
-
-Raw text is screened in Arrow batches and tokenized without building offsets when callers only need token IDs.
+Screen raw rows in Arrow batches and encode ordered documents in bounded Rust batches. The offline caller requests IDs only, so it no longer builds character offsets.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On one H100 host with 16 pinned CPU workers, throughput rose from **3,802,953.7 to 5,361,582.3 text tokens/s** (**1.4098×**). All five pairs passed the input, ordered batch digest, cold launch and whole-launch checks. [Reference report](evidence/gptoss-tokenization-dec02/report.txt)
 
-## How to reproduce
+## Reproduction
 
 ```bash
-# the one command from run.command in submission.yaml
+python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-tokenization-cpu16
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+The longer cold command took 81 seconds. The measurement uses the pinned FineWeb-Edu sample.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: @frinkleko, 2026-12-01
+- Rules read and accepted by @frinkleko, 2026-12-01
