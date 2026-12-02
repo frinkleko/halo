@@ -99,11 +99,11 @@ pinned host memory instead crosses PCIe twice before the NIC sees it: 19–24 GB
 staged on the device (8× B300 nodes over EFA; the vLLM rate measured on vLLM 0.26.0, the SGLang rate
 measured on SGLang 0.5.17).
 
-The sync's expert gather delivers each layer to the forwarding rank alone, over the EP group's ring
-(`gather_cat_to_rank`: SUM-reduced byte windows, bit exact, one window on every other rank), so no other rank
-assembles a layer. A ring reduce moves about as many bytes per link as an all-gather; the gain is the absent assembly
-on peers, the skipped repeat in other EP groups and the overlap with the send. Under deferred DP the EP groups that do
-not hold the forwarding rank join no expert collective, and expert-TP shards still gather across their group. Layer
+The sync's expert gather delivers each layer to the forwarding rank alone over the existing EP communicator.
+In a two-rank NCCL group the receiver copies its own shard into the output and receives the other shard by broadcast
+directly into its slot. Larger groups use SUM-reduced byte windows, with one window of scratch on each peer. Both
+paths preserve the exact bytes. Under deferred DP the EP groups outside the forwarding rank's group skip the expert
+collective, and expert-TP shards still gather across their group. Layer
 k+1's gather is issued on a side stream before layer k is forwarded (`HALO_WEIGHT_SYNC_GATHER_AHEAD`, 1 by default, 0
 for strictly in turn), in the same collective order on every rank. Each layer ahead keeps one more assembled layer on
 the forwarding GPU. Gathered checkpoint saves keep the all-rank gather.

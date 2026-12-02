@@ -193,29 +193,60 @@ def all_gather_cat(tensor: torch.Tensor, dim: int, group, world_size: int) -> to
     return gathered
 
 
+def _broadcast_remote_shard(
+    source: torch.Tensor,
+    result: torch.Tensor | None,
+    *,
+    dst: int,
+    group: dist.ProcessGroup | None,
+) -> None:
+    group = dist.group.WORLD if group is None else group
+    dst_position = dist.get_group_rank(group, dst)
+    src = dist.get_global_rank(group, 1 - dst_position)
+    size = source.numel()
+    discarding = dist.get_rank() == dst and result is None
+    if result is not None:
+        result.narrow(0, dst_position * size, size).copy_(source)
+        wire = result.narrow(0, (1 - dst_position) * size, size)
+    elif discarding:
+        wire = torch.empty(min(size, _GATHER_WINDOW_BYTES), dtype=torch.uint8, device=source.device)
+    else:
+        wire = source
+    # The receiving rank can switch to scratch after an OOM without changing the sender's collective sequence.
+    for start in range(0, size, _GATHER_WINDOW_BYTES):
+        count = min(size - start, _GATHER_WINDOW_BYTES)
+        dist.broadcast(wire.narrow(0, 0 if discarding else start, count), src=src, group=group)
+
+
 def gather_cat_to_rank(
     tensor: torch.Tensor, group: dist.ProcessGroup | None, world_size: int, *, dst: int, receive: bool = True
 ) -> torch.Tensor | None:
     """COLLECTIVE over ``group``, which must hold global rank ``dst``: every rank's equal-shaped ``tensor`` concatenated
-    along dim 0 in group-rank order, on ``dst`` only (None elsewhere, and on ``dst`` without ``receive``). Like
-    :func:`gather_on_rank0` it SUM-reduces windows of the bytes over the communicator's existing ring, each rank
-    contributing zeros outside its own span, so the result is bit exact and no rank but ``dst`` holds more than a window.
+    along dim 0 in group-rank order, on ``dst`` only (None elsewhere, and on ``dst`` without ``receive``). Two NCCL
+    ranks broadcast the other rank's shard into ``dst``. Other groups SUM-reduce byte windows as
+    :func:`gather_on_rank0` does. Both operate on bytes and use the existing communicator.
     ``dst`` allocates its result before the collective, so a raise out of it means it never entered and a caller can
     free memory and call again with ``receive=False`` in step with its peers, which discards the result."""
     if world_size <= 1:
         return tensor
     tensor = tensor.contiguous()
-    position = dist.get_rank(group)
     sends = tensor.view(-1).view(torch.uint8)
-    total = sends.numel() * world_size
-    begin, end = position * sends.numel(), (position + 1) * sends.numel()
     result = None
+    wire = None
     if receive and dist.get_rank() == dst:
         result = torch.empty(
             (tensor.shape[0] * world_size, *tensor.shape[1:]), dtype=tensor.dtype, device=tensor.device
         )
         wire = result.view(-1).view(torch.uint8)
-    else:
+
+    if world_size == 2 and sends.is_cuda and dist.get_backend(group) == dist.Backend.NCCL:
+        _broadcast_remote_shard(sends, wire, dst=dst, group=group)
+        return result
+
+    position = dist.get_rank(group)
+    total = sends.numel() * world_size
+    begin, end = position * sends.numel(), (position + 1) * sends.numel()
+    if wire is None:
         scratch = torch.empty(min(total, _GATHER_WINDOW_BYTES), dtype=torch.uint8, device=tensor.device)
     for _ in _gather_windows(
         sends,
@@ -224,7 +255,7 @@ def gather_cat_to_rank(
         total,
         dst=dst,
         group=group,
-        window_of=lambda start, stop: wire[start:stop] if result is not None else scratch[: stop - start],
+        window_of=lambda start, stop: wire[start:stop] if wire is not None else scratch[: stop - start],
     ):
         pass
     return result
