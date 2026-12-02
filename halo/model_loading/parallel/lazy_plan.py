@@ -17,7 +17,7 @@ from halo.distributed.expert_parallel.config import EPConfig
 from halo.log import KEY_PREVIEW_COUNT
 from halo.model_loading.dtype import resolve_load_dtype
 from halo.model_loading.lazy_safetensors.conversion import FanIn
-from halo.model_loading.lazy_safetensors.conversion_selection import family_key_mapping
+from halo.model_loading.lazy_safetensors.conversion_selection import family_key_mapping, static_fp8_activation_scale
 from halo.model_loading.lazy_safetensors.materialization import WeightAction, WeightPlan
 from halo.model_loading.lazy_safetensors.meta_shell import MetaShellBuildError
 from halo.model_loading.parallel.frozen_experts import supports_frozen_experts
@@ -65,6 +65,20 @@ def is_native_mxfp4(config: dict) -> bool:
     return spec is not None and spec.lazy_decodes_mxfp4 and quantization.get("quant_method") == "mxfp4"
 
 
+def _is_mistral_static_fp8(config: dict) -> bool:
+    """The Mistral Small 4 family with the release's per-matrix/per-expert static FP8 format."""
+    model_type = config.get("model_type")
+    if model_type == "mistral3":
+        model_type = (config.get("text_config") or {}).get("model_type")
+    quantization = config.get("quantization_config") or {}
+    return (
+        model_type == "mistral4"
+        and quantization.get("quant_method") == "fp8"
+        and quantization.get("activation_scheme") == "static"
+        and quantization.get("weight_block_size") is None
+    )
+
+
 class ExpertKeyLayout(Enum):
     FUSED = auto()  # 3D tensors with the expert dim: sliced directly
     PER_EXPERT = auto()  # one key per expert: this rank's read and fused
@@ -80,11 +94,13 @@ class ExpertKeyLayout(Enum):
         return ExpertKeyLayout.FUSED
 
 
-def lazy_load_blocker(model_path: str, *, frozen_quantized_experts: bool = False) -> str | None:
+def lazy_load_blocker(
+    model_path: str, *, frozen_quantized_experts: bool = False, allow_mistral_static_fp8: bool = False
+) -> str | None:
     """Why the lazy loaders cannot materialize this checkpoint, ``None`` when they can or neither config nor index
     reads. Checkpoint-native quantization counts, as its scale tensors map to nothing live and the experts would load
-    as garbage unseen, except gpt-oss's MXFP4, which the loaders decode, and a family's release layout that
-    ``frozen_quantized_experts`` gives its slots."""
+    as garbage unseen. Native decoding supports GPT-OSS MXFP4 and static FP8 when the EP caller enables Mistral
+    Small 4. Families with ``frozen_quantized_experts`` can have their own packed release layout."""
     try:
         config = read_checkpoint_config(model_path, missing_ok=True) or {}
     except (OSError, ValueError):
@@ -93,7 +109,8 @@ def lazy_load_blocker(model_path: str, *, frozen_quantized_experts: bool = False
     if spec is not None and not spec.supports_lazy_loading:
         return LAZY_FAMILY_UNVERIFIED
     frozen = frozen_quantized_experts and supports_frozen_experts(spec)
-    if config.get("quantization_config") and not is_native_mxfp4(config) and not frozen:
+    native_static = allow_mistral_static_fp8 and _is_mistral_static_fp8(config)
+    if config.get("quantization_config") and not (is_native_mxfp4(config) or frozen or native_static):
         return LAZY_QUANTIZED
     try:
         weight_map = resolve_checkpoint_weights(model_path).require_safetensors("checkpoint").weight_map
@@ -107,18 +124,28 @@ def nested_expert_keys(keys: Iterable[str]) -> list[str]:
     return [key for key in keys if _NESTED_EXPERT_KEY_PATTERN.search(key)]
 
 
-def is_lazy_loadable(model_path: str, *, frozen_quantized_experts: bool = False) -> bool:
-    return lazy_load_blocker(model_path, frozen_quantized_experts=frozen_quantized_experts) is None
+def is_lazy_loadable(
+    model_path: str, *, frozen_quantized_experts: bool = False, allow_mistral_static_fp8: bool = False
+) -> bool:
+    return lazy_load_blocker(
+        model_path, frozen_quantized_experts=frozen_quantized_experts, allow_mistral_static_fp8=allow_mistral_static_fp8
+    ) is None
 
 
-def agree_lazy_load(source: ModelSource, *, frozen_quantized_experts: bool = False) -> bool:
+def agree_lazy_load(
+    source: ModelSource, *, frozen_quantized_experts: bool = False, allow_mistral_static_fp8: bool = False
+) -> bool:
     """COLLECTIVE: refuse an EP-sharded ``source``, then return whether every rank streams it lazily. Rank 0 decides,
     as the branches enter different collectives and a per-rank probe of a partially populated cache would split
     them."""
     reject_ep_sharded_checkpoint(source)
     return broadcast_from_rank0(
         has_whole_model_weight_file(source.local_dir, safetensors_only=True)
-        and is_lazy_loadable(source.local_dir, frozen_quantized_experts=frozen_quantized_experts)
+        and is_lazy_loadable(
+            source.local_dir,
+            frozen_quantized_experts=frozen_quantized_experts,
+            allow_mistral_static_fp8=allow_mistral_static_fp8,
+        )
     )
 
 
@@ -275,16 +302,27 @@ def lazy_load_prologue(
     dtype = resolve_load_dtype(dtype, config)
     if ep_config is not None and ep_config.num_experts is None:
         ep_config.finalize_expert_assignment(require_expert_count(config))
-    native_mxfp4 = is_native_mxfp4(read_checkpoint_config(model_path, missing_ok=True) or {})
-    if native_mxfp4:
-        # The experts load decoded to bf16. Dropped before the shell, so transformers builds no MXFP4 quantizer
-        # whatever its kernels allow, and the model's config, which every save writes, no longer claims MXFP4.
+    disk_config = read_checkpoint_config(model_path, missing_ok=True) or {}
+    native_mxfp4 = is_native_mxfp4(disk_config)
+    native_static_fp8 = _is_mistral_static_fp8(disk_config)
+    if native_static_fp8 and (
+        ep_config is None or ep_config.ep_size <= 1 or ep_config.expert_tp_size != 1 or ep_config.num_rank_blocks != 1
+    ):
+        raise ValueError(
+            "Native Mistral static FP8 lazy loading needs expert_parallel_size > 1 without expert tensor or pipeline "
+            "parallelism. Use the converted BF16 checkpoint for other layouts."
+        )
+    if native_mxfp4 or native_static_fp8:
+        # The shell and exported config describe the decoded bf16 weights, so they carry no release quantizer.
         if getattr(config, "quantization_config", None) is not None:
             del config.quantization_config
-        logger.info(f"[Rank {rank}] Native MXFP4 checkpoint: decoding its experts to bf16 while loading")
+        encoding = "Mistral static FP8" if native_static_fp8 else "MXFP4"
+        logger.info(f"[Rank {rank}] Native {encoding} checkpoint: decoding its weights to bf16 while loading")
 
     checkpoint = resolve_checkpoint_weights(model_path).require_safetensors("checkpoint")
     weight_map, shard_files = checkpoint.weight_map, list(checkpoint.shard_files)
+    if native_static_fp8:
+        weight_map = {key: shard for key, shard in weight_map.items() if not static_fp8_activation_scale(key)}
     expert_layout = ExpertKeyLayout.detect(weight_map)
     missing_shard_files = checkpoint.absent_shard_files()
     logger.info(f"[Rank {rank}] {len(weight_map)} keys, {len(shard_files)} shards, format={expert_layout.name}")
@@ -301,7 +339,9 @@ def lazy_load_prologue(
             ) from e
 
     model_keys = set(model.state_dict().keys())
-    disk_to_model, conversion_fanout = family_key_mapping(model, list(weight_map.keys()), native_mxfp4=native_mxfp4)
+    disk_to_model, conversion_fanout = family_key_mapping(
+        model, list(weight_map), native_mxfp4=native_mxfp4, native_static_fp8=native_static_fp8
+    )
     plans = WeightPlanner(ep_config).build(
         weight_map,
         disk_to_model,

@@ -5,22 +5,76 @@
 from __future__ import annotations
 
 import copy
+from collections.abc import Sequence
+from dataclasses import dataclass
 
+import torch
 import torch.nn as nn
 from transformers.conversion_mapping import get_checkpoint_conversion_mapping
 from transformers.core_model_loading import PrefixChange, WeightConverter
 from transformers.integrations.bitsandbytes import Bnb4bitDeserialize
 
+from halo.checkpoint.tools.fp8_dequant import static_fp8_rules
+from halo.kernels.lowp.static_fp8 import decode_static_fp8_cuda
 from halo.model_loading.checkpoint_keys import build_key_plan, resolve_model_conversions
 from halo.model_loading.dtype import is_packed_4bit_parameter
 from halo.model_loading.lazy_safetensors.conversion import (
     ConvertTargets,
+    FanIn,
     dequantizes_loop_experts,
     lazy_key_mapping,
     mxfp4_dequantize_conversions,
 )
 from halo.models.introspection.config_access import text_config
 from halo.models.moe.family_specs import find_moe_family_spec
+
+
+_STATIC_FP8 = static_fp8_rules("")
+
+
+def static_fp8_activation_scale(key: str) -> bool:
+    """A quantization sidecar used by FP8 inference, with no BF16 tensor to populate."""
+    return _STATIC_FP8.is_sidecar(key) and not key.endswith(_STATIC_FP8.scale_suffix)
+
+
+@dataclass(frozen=True)
+class MistralStaticFp8Decode:
+    """Combine a static weight with its paired scale after both keys were read with the same expert slice."""
+
+    siblings: tuple[str, ...]
+
+    @property
+    def dim(self) -> int:
+        return 1
+
+    def combine(self, first: torch.Tensor, siblings: Sequence[torch.Tensor]) -> torch.Tensor:
+        (scale,) = siblings
+        name = self.siblings[0].removesuffix(_STATIC_FP8.scale_suffix)
+        matrix = first.ndim == 2 and scale.numel() == 1
+        expert_bank = first.ndim == 3 and scale.shape == (first.shape[0], 1, 1)
+        if first.dtype != torch.float8_e4m3fn or scale.dtype != torch.bfloat16 or not (matrix or expert_bank):
+            raise ValueError(
+                f"{name}: expected an E4M3 matrix and scalar BF16 scale, or an E4M3 expert bank with BF16 "
+                f"scales [E, 1, 1]; got {first.dtype} {tuple(first.shape)} and {scale.dtype} {tuple(scale.shape)}."
+            )
+        if first.is_cuda:
+            return decode_static_fp8_cuda(first.contiguous(), scale.contiguous())
+        return _STATIC_FP8.convert(name, first, scale)
+
+
+def _add_static_fp8_scales(disk_keys: list[str], mapping: dict[str, str], converted: dict[str, ConvertTargets]) -> None:
+    """Pair the on-disk weights with their scale keys, after the family's usual checkpoint renames."""
+    for scale in disk_keys:
+        if not scale.endswith(_STATIC_FP8.scale_suffix):
+            continue
+        weight = scale.removesuffix(_STATIC_FP8.scale_suffix)
+        if weight not in mapping:
+            raise ValueError(f"Mistral static FP8 scale {scale!r} has no checkpoint weight {weight!r}.")
+        targets = converted.get(weight) or ((mapping[weight], ()),)
+        if any(isinstance(op, FanIn) for _, ops in targets for op in ops):
+            raise ValueError(f"Mistral static FP8 weight {weight!r} also needs to combine other source weights.")
+        decode = MistralStaticFp8Decode((scale,))
+        converted[weight] = tuple((target, (decode, *ops)) for target, ops in targets)
 
 
 def _keep_packed_loop_experts(conversions: list) -> list:
@@ -72,11 +126,17 @@ def _registry_conversions(model: nn.Module) -> list:
 
 
 def family_key_mapping(
-    model: nn.Module, disk_keys: list[str], *, replay_loaded: bool = False, native_mxfp4: bool = False
+    model: nn.Module,
+    disk_keys: list[str],
+    *,
+    replay_loaded: bool = False,
+    native_mxfp4: bool = False,
+    native_static_fp8: bool = False,
 ) -> tuple[dict[str, str], dict[str, ConvertTargets]]:
     """:func:`.conversion.lazy_key_mapping` planned through the family's whole mapping, or with ``replay_loaded`` the
     conversions an eager load recorded. ``native_mxfp4`` adds the dequantize entries ``from_pretrained`` takes for a
-    native MXFP4 release, which a shell built without its ``quantization_config`` does not carry."""
+    native MXFP4 release, which a shell built without its ``quantization_config`` does not carry.
+    ``native_static_fp8`` adds the Mistral static scale pairs after those conversions are planned."""
     if replay_loaded:
         # transformers records the broad Bnb4bitDeserialize template (target "weight"), which also matches
         # ordinary norms and embeddings as an identity; packed Params4bit are never masters, so it is skipped.
@@ -99,4 +159,7 @@ def family_key_mapping(
     plan = build_key_plan(
         disk_keys, model.state_dict(), conversions, getattr(model, "base_model_prefix", None) or None
     )
-    return lazy_key_mapping(plan, model.config)
+    mapping, converted = lazy_key_mapping(plan, model.config)
+    if native_static_fp8:
+        _add_static_fp8_scales(disk_keys, mapping, converted)
+    return mapping, converted

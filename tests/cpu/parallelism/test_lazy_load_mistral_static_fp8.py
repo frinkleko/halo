@@ -1,0 +1,94 @@
+"""Mistral EP lazy loads the release's paired FP8 weights and BF16 scales."""
+
+import json
+from types import SimpleNamespace
+
+import pytest
+import torch
+from safetensors.torch import save_file
+from transformers import Mistral4Config, Mistral4ForCausalLM
+
+from halo.checkpoint.tools.fp8_dequant import static_fp8_rules
+from halo.model_loading.lazy_safetensors.materialization import SafetensorsWeightLoader
+from halo.model_loading.parallel.lazy_plan import LAZY_QUANTIZED, lazy_load_blocker, lazy_load_prologue
+from tests.common.models import TINY_MISTRAL4_CONFIG
+
+_EXPERT = "model.layers.0.mlp.experts.gate_up_proj"
+_DENSE = "model.layers.0.self_attn.q_a_proj.weight"
+_PLAIN = "model.norm.weight"
+_ACTIVATION = "model.layers.0.self_attn.q_a_proj.activation_scale"
+_QUANTIZATION = {"quant_method": "fp8", "activation_scheme": "static", "weight_block_size": None}
+
+
+def _shell(config):
+    with torch.device("meta"):
+        return Mistral4ForCausalLM(config)
+
+
+@pytest.fixture
+def checkpoint(tmp_path):
+    config = Mistral4Config(**TINY_MISTRAL4_CONFIG)
+    config.quantization_config = dict(_QUANTIZATION)
+    config.save_pretrained(tmp_path)
+    live = _shell(config).state_dict()
+    weights = {}
+    for key in (_EXPERT, _DENSE):
+        shape = live[key].shape
+        weights[key] = ((torch.arange(shape.numel()).reshape(shape) % 31 - 15) / 8).to(torch.float8_e4m3fn)
+    experts = live[_EXPERT].shape[0]
+    weights[_EXPERT + "_scale_inv"] = torch.linspace(0.125, 0.875, experts, dtype=torch.bfloat16).view(-1, 1, 1)
+    weights[_DENSE + "_scale_inv"] = torch.tensor(0.35, dtype=torch.bfloat16)
+    weights[_PLAIN] = torch.full(live[_PLAIN].shape, 0.125, dtype=torch.bfloat16)
+    weights[_ACTIVATION] = torch.tensor([2.0], dtype=torch.bfloat16)
+    save_file(weights, str(tmp_path / "model.safetensors"))
+    return tmp_path, weights
+
+
+def _plan(path, config, ep_config):
+    return lazy_load_prologue(
+        str(path), config, ep_config, dtype=torch.bfloat16, meta_init_phase="test_mistral_static_fp8",
+        build_meta_shell=lambda _: _shell(config),
+    )
+
+
+def test_only_enabled_mistral_static_fp8_passes_the_quantized_gate(checkpoint):
+    path, _ = checkpoint
+    assert lazy_load_blocker(str(path)) == LAZY_QUANTIZED
+    assert lazy_load_blocker(str(path), allow_mistral_static_fp8=True) is None
+    config_file = path / "config.json"
+    config = json.loads(config_file.read_text())
+    config["quantization_config"]["weight_block_size"] = [128, 128]
+    config_file.write_text(json.dumps(config))
+    assert lazy_load_blocker(str(path), allow_mistral_static_fp8=True) == LAZY_QUANTIZED
+
+
+@pytest.mark.parametrize("rank", (0, 1))
+def test_lazy_load_matches_the_shipped_bf16_converter_on_each_rank(checkpoint, rank):
+    path, weights = checkpoint
+    config = Mistral4Config.from_pretrained(path)
+    experts = TINY_MISTRAL4_CONFIG["n_routed_experts"]
+    start, end = rank * experts // 2, (rank + 1) * experts // 2
+    ep_config = SimpleNamespace(
+        ep_size=2, expert_tp_size=1, num_rank_blocks=1,
+        num_experts=experts, expert_start_idx=start, expert_end_idx=end,
+    )
+    plan = _plan(path, config, ep_config)
+    assert not hasattr(plan.model.config, "quantization_config")
+    assert _ACTIVATION not in plan.weight_map
+    assert {weight.model_key for weight in plan.plans} == {_EXPERT, _DENSE, _PLAIN}
+    SafetensorsWeightLoader(str(path), plan.weight_map).load_into_model(plan.model, plan.plans, plan.dtype)
+    materialized = plan.model.state_dict()
+    oracle = static_fp8_rules(str(path))
+    for key in (_EXPERT, _DENSE, _PLAIN):
+        expected = oracle.convert(key, weights[key], weights.get(key + "_scale_inv"))
+        if key == _EXPERT:
+            expected = expected[start:end]
+        assert materialized[key].dtype == torch.bfloat16
+        assert torch.equal(materialized[key].view(torch.int16), expected.view(torch.int16)), key
+
+
+def test_other_parallel_paths_refuse_native_static_fp8(checkpoint):
+    path, _ = checkpoint
+    config = Mistral4Config.from_pretrained(path)
+    with pytest.raises(ValueError, match="without expert tensor or pipeline"):
+        _plan(path, config, None)
