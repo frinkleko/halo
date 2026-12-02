@@ -28,7 +28,6 @@ from halo.model_loading.lazy_safetensors.conversion import (
 from halo.models.introspection.config_access import text_config
 from halo.models.moe.family_specs import find_moe_family_spec
 
-
 _STATIC_FP8 = static_fp8_rules("")
 
 

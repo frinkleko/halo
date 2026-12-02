@@ -292,7 +292,12 @@ def load_ep_model(
                 "(higher CPU RAM than lazy safetensors path)"
             )
         method = "huggingface_ep_lazy_disabled"
-    elif agree_lazy_load(source, frozen_quantized_experts=pc.frozen_quantized_experts):
+    elif agree_lazy_load(
+        source,
+        frozen_quantized_experts=pc.frozen_quantized_experts,
+        allow_mistral_static_fp8=ep_config.ep_size > 1
+        and not (pc.is_expert_tp_mode or pc.is_tp_mode or pc.is_cp_mode or pc.frozen_quantized_experts),
+    ):
         if main:
             logger.info(f"[Rank 0] Using lazy safetensors loader from {source.local_dir}")
         return timed_global_load(
