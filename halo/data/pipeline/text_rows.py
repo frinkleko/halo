@@ -191,3 +191,32 @@ def build_text_row_processor(
         return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
     return process_row
+
+
+def build_packed_text_batch_processor(
+    tokenizer: PreTrainedTokenizer, append_eos: bool
+) -> Callable[[list[Any]], dict[str, list[list[int]] | list[bool]]]:
+    """Encode unpadded documents in order, preserving a typed rejection row until packing."""
+    eos = [tokenizer.eos_token_id] if append_eos and tokenizer.eos_token_id is not None else []
+
+    def process_batch(texts: list[Any]) -> dict[str, list[list[int]] | list[bool]]:
+        positions = [i for i, text in enumerate(texts) if isinstance(text, str) and text]
+        rows = [[0]] * len(texts)
+        keep = [False] * len(texts)
+        if positions:
+            encoded = tokenizer(
+                [texts[i] for i in positions],
+                add_special_tokens=False,
+                truncation=False,
+                return_attention_mask=False,
+                return_token_type_ids=False,
+            )["input_ids"]
+            for i, ids in zip(positions, encoded, strict=True):
+                if eos:
+                    ids = ids + eos
+                if ids:
+                    rows[i] = ids
+                    keep[i] = True
+        return {"input_ids": rows, RAW_TEXT_KEEP_COLUMN: keep}
+
+    return process_batch

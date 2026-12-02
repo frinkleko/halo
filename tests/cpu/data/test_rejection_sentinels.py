@@ -190,8 +190,18 @@ class _NoMaskWordTokenizer(_WordTokenizer):
         return {"input_ids": super().__call__(text, **kwargs)["input_ids"]}
 
 
+class _NoMaskFastWordTokenizer(_NoMaskWordTokenizer):
+    is_fast = True
+
+    def __call__(self, texts, **kwargs):
+        assert isinstance(texts, list)
+        encode_one = super().__call__
+        return {"input_ids": [encode_one(text, **kwargs)["input_ids"] for text in texts]}
+
+
 @pytest.mark.parametrize("append_eos", [False, True])
-def test_packed_raw_text_bake_preserves_rows_without_materializing_masks(append_eos):
+@pytest.mark.parametrize("tokenizer_type", [_NoMaskWordTokenizer, _NoMaskFastWordTokenizer])
+def test_packed_raw_text_bake_preserves_rows_without_materializing_masks(append_eos, tokenizer_type):
     texts = [None, ""] * (_NUM_REJECTED // 2) + [" ", "a b c d e f g h i j", "a b c", "火", "one two"] * 240
     dataset = Dataset.from_dict({"text": texts})
     config = PreprocessingConfig(
@@ -205,19 +215,20 @@ def test_packed_raw_text_bake_preserves_rows_without_materializing_masks(append_
     legacy = tokenize_dataset(dataset, _WordTokenizer(), config)
     assert "attention_mask" in legacy.column_names
     expected = coordinated_pack(legacy, seq_length=8, num_proc=2)
-    actual = preprocess_dataset(dataset, _NoMaskWordTokenizer(), config)["train"]
+    actual = preprocess_dataset(dataset, tokenizer_type(), config)["train"]
     assert actual.features == expected.features
     assert actual.column_names == ["input_ids", "seq_lengths"]
     assert list(actual) == list(expected)
 
 
-def test_packed_raw_text_bake_still_rejects_a_split_without_tokens():
+@pytest.mark.parametrize("tokenizer_type", [_NoMaskWordTokenizer, _NoMaskFastWordTokenizer])
+def test_packed_raw_text_bake_still_rejects_a_split_without_tokens(tokenizer_type):
     config = PreprocessingConfig(
         model_name_or_path="fake/model", mode="text", max_length=8, num_proc=1, pack_sequences=True, append_eos=False
     )
     dataset = Dataset.from_dict({"text": [None, "", " "]})
     with pytest.raises(ValueError, match="Every example in the 'train' split was dropped"):
-        preprocess_dataset(dataset, _NoMaskWordTokenizer(), config)
+        preprocess_dataset(dataset, tokenizer_type(), config)
 
 
 def test_map_and_filter_survives_all_rejected_string_writer_batch():
