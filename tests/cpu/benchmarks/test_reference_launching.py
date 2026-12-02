@@ -1,19 +1,23 @@
-"""One launch of a reference row: its config and command, the largest-batch search, out-of-memory and timed-out
-launches with every process they started stopped, a finished launch read back, and the GPUs and CPUs a row needs."""
+"""One launch of a reference row: its config and command, the largest-batch search, out-of-memory, timed-out and
+interrupted launches with every process they started stopped, a finished launch read back, and the GPUs and CPUs a row
+needs."""
 
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
+import threading
 import time
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
+from halo import hardware
 from scripts.benchmarks.reference import launching, provenance
-from scripts.benchmarks.reference.rows import WHOLE_SAMPLE, Point
+from scripts.benchmarks.reference.rows import WHOLE_SAMPLE, Point, sample_path
 from tests.cpu.benchmarks.reference_stand_ins import _calls, _git, _preparation_row, _row
 
 
@@ -96,34 +100,127 @@ def _alive(pid: int) -> bool:
         return False
 
 
-def test_a_timed_out_launch_stops_every_process_it_started(tmp_path):
-    pids = tmp_path / "pids"
-    # Like torchrun: a worker in its own session, here also deaf to SIGTERM, below a parent that waits.
+def _torchrun_like_command(pids: Path) -> list[str]:
+    """Like torchrun: a worker in its own session, here also deaf to SIGTERM, below a parent that waits. The parent
+    writes its pid and the worker's to ``pids``."""
     worker = "import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)"
     parent = (
-        "import subprocess, sys, time\n"
+        "import os, subprocess, sys, time\n"
         f"child = subprocess.Popen([sys.executable, '-c', {worker!r}], start_new_session=True)\n"
-        f"open({str(pids)!r}, 'w').write(str(child.pid))\n"
+        f"open({str(pids)!r}, 'w').write(f'{{os.getpid()}} {{child.pid}}')\n"
         "time.sleep(600)\n"
     )
-    bystander = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(600)"])
-    try:
-        started = time.monotonic()
-        outcome = launching.run_launch(
-            [sys.executable, "-c", parent], tmp_path, {}, tmp_path / "log", timeout=3, grace=1
-        )
-        assert outcome == launching.TIMED_OUT
-        assert time.monotonic() - started < 30
-        worker_pid = int(pids.read_text())
-        assert not _alive(worker_pid)
-        assert _alive(bystander.pid)
-    finally:
-        bystander.kill()
-        bystander.wait()
+    return [sys.executable, "-c", parent]
+
+
+@pytest.fixture
+def bystander():
+    """A process outside every launch, which stopping a launch leaves running."""
+    process = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(600)"])
+    yield process
+    process.kill()
+    process.wait()
+
+
+def test_a_timed_out_launch_stops_every_process_it_started(tmp_path, bystander):
+    pids = tmp_path / "pids"
+    started = time.monotonic()
+    outcome = launching.run_launch(_torchrun_like_command(pids), tmp_path, {}, tmp_path / "log", timeout=3, grace=1)
+    assert outcome == launching.TIMED_OUT
+    assert time.monotonic() - started < 30
+    worker_pid = int(pids.read_text().split()[1])
+    assert not _alive(worker_pid)
+    assert _alive(bystander.pid)
     assert (
         launching.run_launch([sys.executable, "-c", "pass"], tmp_path, {}, tmp_path / "log", timeout=30)
         == launching.FITS
     )
+
+
+def test_an_interrupted_launch_stops_every_process_it_started_before_the_interrupt_propagates(tmp_path, bystander):
+    pids = tmp_path / "pids"
+
+    def interrupt():  # SIGINT to this process alone once the worker is up, as `kill -INT <driver>` sends it
+        while not pids.is_file() or not pids.read_text():
+            time.sleep(0.05)
+        os.kill(os.getpid(), signal.SIGINT)
+
+    threading.Thread(target=interrupt, daemon=True).start()
+    try:
+        with pytest.raises(KeyboardInterrupt):
+            launching.run_launch(_torchrun_like_command(pids), tmp_path, {}, tmp_path / "log", timeout=60, grace=1)
+        parent_pid, worker_pid = map(int, pids.read_text().split())
+        assert not _alive(parent_pid)
+        assert not _alive(worker_pid)
+        assert _alive(bystander.pid)
+    finally:
+        for pid in map(int, pids.read_text().split() if pids.is_file() else ()):
+            if _alive(pid):  # left running by a launch the interrupt did not stop
+                os.kill(pid, signal.SIGKILL)
+
+
+def test_stopping_a_launch_whose_child_was_reaped_signals_no_process_that_reuses_its_pid(bystander):
+    launched = subprocess.Popen([sys.executable, "-c", "pass"])
+    launched.wait()
+    launched.pid = bystander.pid  # reaped in an interrupt's short wait in Popen.wait, its pid reused
+    launching._stop(launched, grace=1)
+    assert _alive(bystander.pid)
+
+
+def _double_forking_command(pids: Path, linger: float) -> list[str]:
+    """A launch that leaves a grandchild running ``linger`` seconds after it exits, moved away from it by a double
+    fork in a session of its own; the grandchild writes its pid to ``pids``."""
+    script = (
+        "import os, time\n"
+        "if os.fork() == 0:\n"
+        "    os.setsid()\n"
+        "    if os.fork() == 0:\n"
+        f"        open({str(pids)!r}, 'w').write(str(os.getpid()))\n"
+        f"        time.sleep({linger})\n"
+        "    os._exit(0)\n"
+        f"while not os.path.exists({str(pids)!r}):\n"
+        "    time.sleep(0.05)\n"
+    )
+    return [sys.executable, "-c", script]
+
+
+def test_a_cpu_launch_that_leaves_a_process_running_fails_once_the_process_is_stopped(tmp_path, bystander):
+    """A process a launch leaves behind runs on through the later launches, outside every check: it can hold a cache
+    a later launch reads back, or take its CPUs."""
+    pids = tmp_path / "pids"
+    with pytest.raises(RuntimeError, match=r"left processes running 1 s after it exited \(\d+: ") as stopped:
+        launching.run_launch(_double_forking_command(pids, 600), tmp_path, {}, tmp_path / "log", 60, 1, 1)
+    assert f"({pids.read_text()}: {sys.executable} -c import os" in str(stopped.value)
+    assert not _alive(int(pids.read_text())) and _alive(bystander.pid)
+    pids.unlink()
+    outcome = launching.run_launch(_double_forking_command(pids, 0.5), tmp_path, {}, tmp_path / "log", 60, 1, 10)
+    assert outcome == launching.FITS, "a process that exits within the grace is no leftover"
+    assert not _alive(int(pids.read_text()))
+
+
+def test_a_launch_writes_no_bytecode_into_its_tree(tmp_path, monkeypatch):
+    """Bytecode in a tree after a run was then planted there, which the base tree's digests see."""
+    monkeypatch.delenv("PYTHONDONTWRITEBYTECODE", raising=False)
+    (tmp_path / "module.py").write_text("VALUE = 1\n")
+    command = [sys.executable, "-c", "import module"]
+    assert launching.run_launch(command, tmp_path, {}, tmp_path / "log", timeout=30) == launching.FITS
+    assert not (tmp_path / "__pycache__").exists()
+
+
+def test_a_private_input_is_a_hard_link_or_else_a_copy(tmp_path, monkeypatch):
+    source = tmp_path / "sample.parquet"
+    source.write_bytes(b"rows")
+    linked = tmp_path / "linked" / "input" / source.name
+    launching.create_private_input(source, linked)
+    assert linked.samefile(source)
+
+    def refuse(source, destination):
+        raise OSError(18, "Invalid cross-device link")
+
+    monkeypatch.setattr(launching.os, "link", refuse)
+    copied = tmp_path / "copied" / "input" / source.name
+    launching.create_private_input(source, copied)
+    assert copied.read_bytes() == b"rows" and not copied.samefile(source)
 
 
 def test_render_config_fills_known_placeholders_and_refuses_a_missing_value():
@@ -138,8 +235,15 @@ def test_the_row_revision_pins_a_launch_that_loads_the_rows_hub_model():
     assert launching.launch_overrides(row, {"model_name_or_path": "Qwen/Qwen3-4B"}) == ["--model_revision=abc"]
     assert launching.launch_overrides(row, {"model_name_or_path": "${REF_MISTRAL4_BF16}"}) == []
     assert launching.launch_overrides(_row(model={"id": "Qwen/Qwen3-4B", "revision": None}), {}) == []
-    command = launching.launch_command(row, Path("c.yaml"), ["--model_revision=abc"])
-    assert command[-3:] == ["scripts/training/sft.py", "c.yaml", "--model_revision=abc"]
+    command = launching.launch_command(row, Path("/tree"), Path("c.yaml"), ["--model_revision=abc"])
+    assert command[-4:] == [
+        f"/tree/{provenance.KIT_PATH}/recording.py",
+        "scripts/training/sft.py",
+        "c.yaml",
+        "--model_revision=abc",
+    ]
+    preparation = launching.launch_command(_preparation_row(), Path("/base"), Path("c.yaml"))
+    assert preparation[1:] == [f"/base/{provenance.KIT_PATH}/preparation.py", "data-processing", "c.yaml"]
 
 
 FAKE_RECORDING = """
@@ -157,9 +261,9 @@ Path(os.environ["REF_OUT"]).write_text(json.dumps({"argv": sys.argv[1:], "cache"
 
 
 def _job(tmp_path: Path, monkeypatch, identity: str = "one") -> launching.Job:
-    fake = tmp_path / "fake_recording.py"
-    fake.write_text(FAKE_RECORDING)
-    monkeypatch.setattr(launching, "RECORDING_SCRIPT", fake)
+    kit = tmp_path / provenance.KIT_PATH
+    kit.mkdir(parents=True, exist_ok=True)
+    (kit / "recording.py").write_text(FAKE_RECORDING)
     monkeypatch.setenv("FAKE_CALLS", str(tmp_path / "calls"))
     if not (tmp_path / ".git").exists():
         _git(tmp_path, "init", "-q")
@@ -196,7 +300,14 @@ def test_a_launch_reads_only_its_own_result_and_a_finished_one_is_read_back(tmp_
     assert _calls(tmp_path) == calls
     launching.launch(_job(tmp_path, monkeypatch, identity="edited head"), point, "head", run_dir)
     assert _calls(tmp_path) == calls + 1
-    for name, value in (("HALO_FP32_MATMUL_PRECISION", "high"), ("PYTORCH_CUDA_ALLOC_CONF", "x"), ("NCCL_ALGO", "R")):
+    for name, value in (
+        ("HALO_FP32_MATMUL_PRECISION", "high"),
+        ("PYTORCH_CUDA_ALLOC_CONF", "x"),
+        ("NCCL_ALGO", "R"),
+        ("TOKENIZERS_PARALLELISM", "true"),
+        ("RAYON_NUM_THREADS", "3"),
+        ("OMP_NUM_THREADS", "3"),
+    ):
         monkeypatch.setenv(name, value)
         launching.launch(_job(tmp_path, monkeypatch, identity="edited head"), point, "head", run_dir)
         calls += 1
@@ -225,10 +336,11 @@ Path(os.environ["REF_OUT"]).write_text(json.dumps({"tmpdir": str(temp), "left": 
 
 
 def test_a_preparation_launch_gets_a_short_empty_temp_dir_named_by_its_run_directory(tmp_path, monkeypatch):
-    fake = tmp_path / "fake_preparation.py"
-    fake.write_text(FAKE_PREPARATION)
-    monkeypatch.setattr(launching, "PREPARATION_SCRIPT", fake)
     job = replace(_job(tmp_path, monkeypatch), row=_preparation_row(), template="", model_dir="/s", resume=False)
+    (tmp_path / provenance.KIT_PATH / "preparation.py").write_text(FAKE_PREPARATION)
+    sample = sample_path(tmp_path, job.row)
+    sample.parent.mkdir(parents=True)
+    sample.write_bytes(b"rows")
     run_dir = tmp_path / "out"
     run_dir = run_dir / ("r" * (150 - len(str(run_dir)) - 1))
     assert len(str(run_dir)) == 150
@@ -240,11 +352,15 @@ def test_a_preparation_launch_gets_a_short_empty_temp_dir_named_by_its_run_direc
         shutil.rmtree(temp)
     assert temp_dirs[0] == launching.resolve_launch_temp_dir(run_dir) and temp_dirs[0] != temp_dirs[1]
     assert len(os.fsencode(temp_dirs[0] / ("s" * 60))) <= 107, "a 60-byte socket name fits under the TMPDIR"
+    first, again = (
+        {key: value for key, value in launched.items() if key != "launch_seconds"} for launched in (first, again)
+    )
     assert first == again and first["left"] == [], "the same, emptied, directory for a relaunch of one run directory"
 
 
 def test_a_preparation_row_needs_as_many_usable_cpus_as_its_workers(monkeypatch):
     usable = launching.available_cpu_count()
+    assert usable == hardware.available_cpu_count(), "the kit counts the CPUs as Halo does"
     assert launching.require_cpus(_row()) is None
     assert (
         launching.require_cpus(_preparation_row(env={"HALO_DATASET_NUM_PROC": "1"}))
