@@ -6,11 +6,19 @@
 import pyarrow as pa
 import pytest
 from datasets import Dataset
+from tokenizers import Tokenizer
+from tokenizers.models import WordLevel
+from tokenizers.pre_tokenizers import Whitespace
+from transformers import TokenizersBackend
 
 from halo.configs.grpo_online import OnlineGRPOScriptArguments
 from halo.data.pipeline.coordinated_map import coordinated_map_and_filter, coordinated_pack
 from halo.data.pipeline.rejected_rows import blank_conversation, build_rejection_row, is_valid_example
-from halo.data.pipeline.text_rows import build_chat_row_processor
+from halo.data.pipeline.text_rows import (
+    RAW_TEXT_KEEP_COLUMN,
+    build_chat_row_processor,
+    build_packed_text_batch_processor,
+)
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.preprocessed.preparation import preprocess_dataset
 from halo.data.preprocessed.tokenization import tokenize_dataset, tokenize_vlm_dataset
@@ -197,6 +205,39 @@ class _NoMaskFastWordTokenizer(_NoMaskWordTokenizer):
         assert isinstance(texts, list)
         encode_one = super().__call__
         return {"input_ids": [encode_one(text, **kwargs)["input_ids"] for text in texts]}
+
+
+class _CustomFastWordTokenizer(TokenizersBackend):
+    def __call__(self, text, **kwargs):
+        output = super().__call__(text, **kwargs)
+        output["input_ids"] = [[3, *ids] for ids in output["input_ids"]]
+        return output
+
+
+@pytest.mark.parametrize("split_special_tokens", [False, True])
+@pytest.mark.parametrize("tokenizer_type", [TokenizersBackend, _CustomFastWordTokenizer])
+def test_packed_batch_matches_public_encoder_and_clears_padding(tokenizer_type, split_special_tokens):
+    backend = Tokenizer(
+        WordLevel({"[UNK]": 0, "[PAD]": 1, "[EOS]": 2, "hello": 3, "é": 4, "🚀": 5}, unk_token="[UNK]")
+    )
+    backend.pre_tokenizer = Whitespace()
+    tokenizer = tokenizer_type(
+        tokenizer_object=backend,
+        unk_token="[UNK]",
+        pad_token="[PAD]",
+        eos_token="[EOS]",
+        split_special_tokens=split_special_tokens,
+    )
+    texts = ["hello hello", "é [EOS]", "🚀 é hello", " "]
+    ids = tokenizer(texts, add_special_tokens=False, truncation=False, return_attention_mask=False)["input_ids"]
+    tokenizer.backend_tokenizer.enable_padding(length=16, pad_id=1, pad_token="[PAD]")
+    tokenizer.backend_tokenizer.enable_truncation(1)
+    tokenizer.backend_tokenizer.encode_special_tokens = not split_special_tokens
+    process = build_packed_text_batch_processor(tokenizer, append_eos=True)
+    assert process([None, "", *texts]) == {
+        "input_ids": [[0], [0], *[row + [tokenizer.eos_token_id] for row in ids]],
+        RAW_TEXT_KEEP_COLUMN: [False, False, True, True, True, True],
+    }
 
 
 @pytest.mark.parametrize("append_eos", [False, True])

@@ -281,6 +281,8 @@ packs whole batches and the artifact holds the same rows at any worker count. Pa
 holds `input_ids` and `seq_lengths` alone, about 4 bytes per token.
 The packed raw-text bake uses bounded batches with fast Hugging Face tokenizers and a temporary keep flag to reject
 empty documents. It passes ordered token IDs to the packer without materializing interim attention masks.
+The standard Hugging Face Rust backend encodes only the token IDs with character offsets disabled. Tokenizers with
+custom encoding methods use their public batched interface.
 
 Hub and S3 `--overwrite` both delete the marker first and re-upload it after the payload, so an
 interrupted upload reads as raw (a loud failure) instead of as a silently truncated preprocessed

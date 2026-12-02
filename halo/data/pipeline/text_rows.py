@@ -4,7 +4,7 @@ import functools
 from collections.abc import Callable
 from typing import Any
 
-from transformers import PreTrainedTokenizer
+from transformers import PreTrainedTokenizer, TokenizersBackend
 
 from halo.data.chat_render import (
     render_chat_template,
@@ -193,24 +193,57 @@ def build_text_row_processor(
     return process_row
 
 
+def _uses_standard_encoding(tokenizer: PreTrainedTokenizer) -> bool:
+    tokenizer_type = type(tokenizer)
+    if not issubclass(tokenizer_type, TokenizersBackend):
+        return False
+    return all(
+        name not in vars(tokenizer) and getattr(tokenizer_type, name) is getattr(TokenizersBackend, name)
+        for name in (
+            "__call__",
+            "backend_tokenizer",
+            "_encode_plus",
+            "_convert_encoding",
+            "_get_padding_truncation_strategies",
+            "set_truncation_and_padding",
+        )
+    )
+
+
+def _encode_packed_texts(
+    tokenizer: PreTrainedTokenizer, texts: list[str], split_special_tokens: bool | None
+) -> list[list[int]]:
+    if split_special_tokens is not None:
+        backend = tokenizer.backend_tokenizer
+        if backend.padding is not None:
+            backend.no_padding()
+        if backend.truncation is not None:
+            backend.no_truncation()
+        if backend.encode_special_tokens != split_special_tokens:
+            backend.encode_special_tokens = split_special_tokens
+        return [encoding.ids for encoding in backend.encode_batch_fast(texts, add_special_tokens=False)]
+    return tokenizer(
+        texts,
+        add_special_tokens=False,
+        truncation=False,
+        return_attention_mask=False,
+        return_token_type_ids=False,
+    )["input_ids"]
+
+
 def build_packed_text_batch_processor(
     tokenizer: PreTrainedTokenizer, append_eos: bool
 ) -> Callable[[list[Any]], dict[str, list[list[int]] | list[bool]]]:
     """Encode unpadded documents in order, preserving a typed rejection row until packing."""
     eos = [tokenizer.eos_token_id] if append_eos and tokenizer.eos_token_id is not None else []
+    split_special_tokens = tokenizer.split_special_tokens if _uses_standard_encoding(tokenizer) else None
 
     def process_batch(texts: list[Any]) -> dict[str, list[list[int]] | list[bool]]:
         positions = [i for i, text in enumerate(texts) if isinstance(text, str) and text]
         rows = [[0]] * len(texts)
         keep = [False] * len(texts)
         if positions:
-            encoded = tokenizer(
-                [texts[i] for i in positions],
-                add_special_tokens=False,
-                truncation=False,
-                return_attention_mask=False,
-                return_token_type_ids=False,
-            )["input_ids"]
+            encoded = _encode_packed_texts(tokenizer, [texts[i] for i in positions], split_special_tokens)
             for i, ids in zip(positions, encoded, strict=True):
                 if eos:
                     ids = ids + eos
