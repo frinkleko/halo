@@ -43,6 +43,36 @@ class _SinkCommunicator(_SinkGroup):
         self.aborted = False
 
 
+def test_singleton_wire_buffers_preserve_bytes_and_stream_lifetime():
+    first = torch.arange(16, device="cuda", dtype=torch.int16)
+    mixed = (first[:2], first[4:7])
+    wires = pack_tensors([first, *mixed], buffer_size_bytes=8)
+    assert len(wires) == 2
+    assert wires[0].data_ptr() == first.data_ptr()
+    torch.testing.assert_close(wires[1], torch.cat([value.view(torch.uint8) for value in mixed]))
+    for tensor in (first.reshape(4, 4).T, first[:0]):
+        (wire,) = pack_tensors([tensor])
+        torch.testing.assert_close(wire, tensor.contiguous().view(torch.uint8).reshape(-1))
+
+    class DeferredSink(_SinkGroup):
+        def broadcast(self, tensor):
+            torch.cuda._sleep(10_000_000)
+            self.received = tensor.clone()
+
+    sink = DeferredSink()
+    streams = [torch.cuda.Stream() for _ in range(PACKED_NUM_BUFFERS)]
+    source = torch.full((1024 * 1024,), 117, device="cuda", dtype=torch.uint8)
+    (wire,) = pack_tensors([source])
+    ready = torch.cuda.Event()
+    ready.record()
+    broadcast_packed([wire], sink, streams, ready=ready)
+    del source, wire
+    reused = [torch.full_like(sink.received, 9) for _ in range(8)]
+    streams[0].synchronize()
+    torch.testing.assert_close(sink.received, torch.full_like(sink.received, 117))
+    assert all(buffer.data_ptr() != sink.received.data_ptr() for buffer in reused)
+
+
 def _run_syncs(streams):
     device = torch.device("cuda", torch.cuda.current_device())
     staged_params = [(f"p{i}", torch.randn(_PARAM_BYTES // 4, device=device)) for i in range(_PARAMS_PER_SYNC)]
@@ -128,6 +158,7 @@ def test_reconnected_clients_reuse_one_pool():
 @gpu_test_main(exact_world_size=1, prefix="packed_broadcast_memory", partial_state=False)
 def run(ctx) -> dict:
     checks: dict[str, bool] = {}
+    record_check(checks, "singleton_wire_buffers", test_singleton_wire_buffers_preserve_bytes_and_stream_lifetime)
     record_check(checks, "persistent_streams_bound_reserved_memory", test_persistent_streams_bound_reserved_memory)
     record_check(checks, "client_reuses_one_stream_pair_across_syncs", test_client_reuses_one_stream_pair_across_syncs)
     record_check(checks, "reconnected_clients_reuse_one_pool", test_reconnected_clients_reuse_one_pool)
