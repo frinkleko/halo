@@ -31,11 +31,12 @@ from halo.checkpoint.tools.offline_export import (
 )
 from halo.checkpoint.writing import StreamingShardWriter, cast_to_save_dtype
 from halo.kernels.lowp.block_fp8 import SCALE_SUFFIX
+from halo.kernels.lowp.static_fp8 import STATIC_ACTIVATION_SCALE_SUFFIXES, dequantize_static_fp8
 
 logger = logging.getLogger(__name__)
 
 # Mistral's quant sidecars, matched exactly: the per-weight dequant scale and the static activation scales.
-_STATIC_SIDECAR_SUFFIXES = (SCALE_SUFFIX, "_activation_scale", ".activation_scale")
+_STATIC_SIDECAR_SUFFIXES = (SCALE_SUFFIX, *STATIC_ACTIVATION_SCALE_SUFFIXES)
 
 
 @dataclass(frozen=True)
@@ -208,19 +209,8 @@ def _scale_layout_ok(weight_shape: tuple[int, ...], scale_shape: tuple[int, ...]
     return len(weight_shape) == 3 and squeezed == (weight_shape[0],)
 
 
-def _dequantize_static_fp8(weight: torch.Tensor, scale: torch.Tensor, name: str) -> torch.Tensor:
-    scale = scale.squeeze().float()
-    if scale.numel() == 1:
-        return (weight.float() * scale).to(torch.bfloat16)
-    if scale.dim() == 1 and weight.dim() == 3 and scale.shape[0] == weight.shape[0]:
-        return (weight.float() * scale.view(-1, 1, 1)).to(torch.bfloat16)
-    raise ValueError(
-        f"Unsupported FP8 scale layout for {name}: weight={tuple(weight.shape)}, scale={tuple(scale.shape)}"
-    )
-
-
 def _convert_static_fp8(name: str, tensor: torch.Tensor, scale: torch.Tensor | None) -> torch.Tensor:
-    return cast_to_save_dtype(tensor) if scale is None else _dequantize_static_fp8(tensor, scale, name)
+    return cast_to_save_dtype(tensor) if scale is None else dequantize_static_fp8(tensor, scale, name)
 
 
 def static_fp8_rules(_source: str) -> DequantRules:

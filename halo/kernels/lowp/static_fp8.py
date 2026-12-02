@@ -4,6 +4,20 @@ import torch
 import triton
 import triton.language as tl
 
+STATIC_ACTIVATION_SCALE_SUFFIXES = ("_activation_scale", ".activation_scale")
+
+
+def dequantize_static_fp8(weight: torch.Tensor, scale: torch.Tensor, name: str) -> torch.Tensor:
+    """Use the same FP32 multiplication and BF16 rounding for a scalar or a scale per expert."""
+    scale = scale.squeeze().float()
+    if scale.numel() == 1:
+        return (weight.float() * scale).to(torch.bfloat16)
+    if scale.dim() == 1 and weight.dim() == 3 and scale.shape[0] == weight.shape[0]:
+        return (weight.float() * scale.view(-1, 1, 1)).to(torch.bfloat16)
+    raise ValueError(
+        f"Unsupported FP8 scale layout for {name}: weight={tuple(weight.shape)}, scale={tuple(scale.shape)}"
+    )
+
 
 @triton.jit(do_not_specialize=["count"])
 def _decode_static_fp8(

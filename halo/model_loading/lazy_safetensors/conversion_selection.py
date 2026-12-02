@@ -14,8 +14,12 @@ from transformers.conversion_mapping import get_checkpoint_conversion_mapping
 from transformers.core_model_loading import PrefixChange, WeightConverter
 from transformers.integrations.bitsandbytes import Bnb4bitDeserialize
 
-from halo.checkpoint.tools.fp8_dequant import static_fp8_rules
-from halo.kernels.lowp.static_fp8 import decode_static_fp8_cuda
+from halo.kernels.lowp.block_fp8 import SCALE_SUFFIX
+from halo.kernels.lowp.static_fp8 import (
+    STATIC_ACTIVATION_SCALE_SUFFIXES,
+    decode_static_fp8_cuda,
+    dequantize_static_fp8,
+)
 from halo.model_loading.checkpoint_keys import build_key_plan, resolve_model_conversions
 from halo.model_loading.dtype import is_packed_4bit_parameter
 from halo.model_loading.lazy_safetensors.conversion import (
@@ -28,12 +32,10 @@ from halo.model_loading.lazy_safetensors.conversion import (
 from halo.models.introspection.config_access import text_config
 from halo.models.moe.family_specs import find_moe_family_spec
 
-_STATIC_FP8 = static_fp8_rules("")
-
 
 def static_fp8_activation_scale(key: str) -> bool:
     """A quantization sidecar used by FP8 inference, with no BF16 tensor to populate."""
-    return _STATIC_FP8.is_sidecar(key) and not key.endswith(_STATIC_FP8.scale_suffix)
+    return key.endswith(STATIC_ACTIVATION_SCALE_SUFFIXES)
 
 
 @dataclass(frozen=True)
@@ -48,7 +50,7 @@ class MistralStaticFp8Decode:
 
     def combine(self, first: torch.Tensor, siblings: Sequence[torch.Tensor]) -> torch.Tensor:
         (scale,) = siblings
-        name = self.siblings[0].removesuffix(_STATIC_FP8.scale_suffix)
+        name = self.siblings[0].removesuffix(SCALE_SUFFIX)
         matrix = first.ndim == 2 and scale.numel() == 1
         expert_bank = first.ndim == 3 and scale.shape == (first.shape[0], 1, 1)
         if first.dtype != torch.float8_e4m3fn or scale.dtype != torch.bfloat16 or not (matrix or expert_bank):
@@ -58,15 +60,15 @@ class MistralStaticFp8Decode:
             )
         if first.is_cuda:
             return decode_static_fp8_cuda(first.contiguous(), scale.contiguous())
-        return _STATIC_FP8.convert(name, first, scale)
+        return dequantize_static_fp8(first, scale, name)
 
 
 def _add_static_fp8_scales(disk_keys: list[str], mapping: dict[str, str], converted: dict[str, ConvertTargets]) -> None:
     """Pair the on-disk weights with their scale keys, after the family's usual checkpoint renames."""
     for scale in disk_keys:
-        if not scale.endswith(_STATIC_FP8.scale_suffix):
+        if not scale.endswith(SCALE_SUFFIX):
             continue
-        weight = scale.removesuffix(_STATIC_FP8.scale_suffix)
+        weight = scale.removesuffix(SCALE_SUFFIX)
         if weight not in mapping:
             raise ValueError(f"Mistral static FP8 scale {scale!r} has no checkpoint weight {weight!r}.")
         targets = converted.get(weight) or ((mapping[weight], ()),)

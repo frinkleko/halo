@@ -1,3 +1,4 @@
+#!/usr/bin/env python
 """Mistral EP lazy loads the release's paired FP8 weights and BF16 scales."""
 
 import json
@@ -92,3 +93,7 @@ def test_other_parallel_paths_refuse_native_static_fp8(checkpoint):
     config = Mistral4Config.from_pretrained(path)
     with pytest.raises(ValueError, match="without expert tensor or pipeline"):
         _plan(path, config, None)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
