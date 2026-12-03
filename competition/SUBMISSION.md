@@ -19,16 +19,15 @@ Batch raw text through the fast tokenizer during packed data preparation. Skip c
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+The complete pinned FineWeb-Edu sample went from **3,811.3 to 5,600.4 rows/s (1.4694×)** over five interleaved pairs on 16 CPU cores of an H100 host. The reference checks passed for every run, with identical ordered token IDs and sequence lengths. The measurement uses the host CPUs and the public Halo Hopper image. [Official report](evidence/nemotron-data-processing-h100/report.txt)
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Run from a clean checkout on a node with 16 CPU cores available. The slower of the two timed cold commands took 1.35 minutes, including preparation of the public data and tokenizer. [Cold receipts](evidence/nemotron-data-processing-h100)
 
 ## What it builds on
 
@@ -36,7 +35,7 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+This measures the packed-text preparation stage for this tokenizer and dataset. The reported rate covers that stage for the whole sample.
 
 ## Acknowledgment
 
