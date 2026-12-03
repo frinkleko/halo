@@ -1,0 +1,43 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 22:53:55
+Job ID:    7497190
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-02T22:53:55-05:00 installing Apptainer
+2026-12-02T22:54:12-05:00 pulling pinned Halo image
+2026-12-02T22:54:12-05:00 copying cached pinned SIF
+/tmp/halo-prep-7497190.6GA0Pp/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-02T22:54:33-05:00 running Halo experiment
+prepare-download-pinned-mistral-fp8-release-00-baseline 2026-12-03T03:54:34.045+00:00
+prepare-download-pinned-mistral-fp8-release-00-baseline pass 255.32s
+prepare-shipped-mistral-bf16-checkpoint-converter-00-baseline 2026-12-03T03:58:49.365+00:00
+prepare-shipped-mistral-bf16-checkpoint-converter-00-baseline pass 1212.27s
+measure-mistral-ep2-load-to-first-text-forward-01-baseline 2026-12-03T04:19:01.657+00:00
+measure-mistral-ep2-load-to-first-text-forward-01-baseline pass 120.12s
+measure-mistral-ep2-load-to-first-text-forward-01-candidate 2026-12-03T04:21:01.777+00:00
+measure-mistral-ep2-load-to-first-text-forward-01-candidate pass 82.07s
+measure-mistral-ep2-load-to-first-text-forward-02-candidate 2026-12-03T04:22:23.851+00:00
+measure-mistral-ep2-load-to-first-text-forward-02-candidate pass 67.00s
+measure-mistral-ep2-load-to-first-text-forward-02-baseline 2026-12-03T04:23:30.857+00:00
+measure-mistral-ep2-load-to-first-text-forward-02-baseline pass 108.15s
+measure-mistral-ep2-load-to-first-text-forward-03-baseline 2026-12-03T04:25:19.012+00:00
+measure-mistral-ep2-load-to-first-text-forward-03-baseline pass 108.80s
+measure-mistral-ep2-load-to-first-text-forward-03-candidate 2026-12-03T04:27:07.827+00:00
+measure-mistral-ep2-load-to-first-text-forward-03-candidate pass 59.04s
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 23:28:14
+Job ID:        7497190
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=8,gres/gpu:h200=2,mem=80G,node=1
+Rsrc Used:     cput=04:34:40,vmem=0,walltime=00:34:20,mem=83846208K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-015-2-0
+---------------------------------------

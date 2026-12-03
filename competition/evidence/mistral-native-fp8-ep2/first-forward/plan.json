@@ -1,0 +1,79 @@
+{
+  "description": "Same-node Mistral Small 4 119B EP2 checkpoint load through first finite text logits. Three interleaved pairs start with the same pinned release staged locally in the two formats. Public download and the stock one-time conversion precede the pairs and are accounted for separately.",
+  "kind": "Full checkpoint to first forward",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "download-pinned-mistral-fp8-release",
+      "parser": "json",
+      "timeout_s": 1500,
+      "argv": [
+        "python",
+        "/assets/mistral-full-weight-load.py",
+        "download",
+        "/pilot/input/mistral-fp8",
+        "${RESULT_DIR}/metrics.json",
+        "--indexed-only"
+      ],
+      "env": {
+        "HF_HUB_DISABLE_XET": "1"
+      }
+    },
+    {
+      "name": "shipped-mistral-bf16-checkpoint-converter",
+      "parser": "exit",
+      "timeout_s": 2400,
+      "argv": [
+        "python",
+        "scripts/before_training/convert_mistral4_bf16.py",
+        "--model_id",
+        "/pilot/input/mistral-fp8",
+        "--output_dir",
+        "/pilot/input/mistral-bf16"
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "name": "mistral-ep2-load-to-first-text-forward",
+      "argv": [
+        "torchrun",
+        "--standalone",
+        "--nproc-per-node=2",
+        "/assets/mistral-full-weight-load.py",
+        "load",
+        "${RESULT_DIR}/metrics.json",
+        "--first-forward"
+      ],
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "/pilot/input/mistral-bf16"
+          ],
+          "env": {
+            "EP_JIT_CACHE_DIR": "/pilot/cache/mistral-first-forward-baseline-deepep"
+          }
+        },
+        "candidate": {
+          "append_argv": [
+            "/pilot/input/mistral-fp8"
+          ],
+          "env": {
+            "EP_JIT_CACHE_DIR": "/pilot/cache/mistral-first-forward-candidate-deepep"
+          }
+        }
+      },
+      "timeout_s": 560,
+      "parser": "json",
+      "env": {
+        "NCCL_IB_DISABLE": "1",
+        "NCCL_NET": "Socket",
+        "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+        "OMP_NUM_THREADS": "8",
+        "HALO_DATA_ROOT": "/pilot/cache/halo-data"
+      },
+      "metric": "max_rank_first_logits_seconds",
+      "direction": "lower"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "scope": "Full pinned Mistral Small 4 119B, two H200s, staged checkpoint through first text logits",
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "cc6ca4fd1ad015a86d6effd4b69a376d96d2dfe4"
+  },
+  "pairs": [
+    {
+      "block": 1,
+      "fresh_deepep_cache": true,
+      "exact_logits_and_inputs_by_rank": [
+        true,
+        true
+      ],
+      "baseline": {
+        "max_rank_seconds": 77.3262419202365,
+        "max_rank_first_logits_seconds": 95.35891371406615,
+        "max_rank_entry_to_first_logits_seconds": 98.98279289575294,
+        "max_rank_allocated_gib": 117.7113242149353
+      },
+      "candidate": {
+        "max_rank_seconds": 42.83429636619985,
+        "max_rank_first_logits_seconds": 58.52676978893578,
+        "max_rank_entry_to_first_logits_seconds": 60.37944413488731,
+        "max_rank_allocated_gib": 117.6939902305603
+      },
+      "speedup": {
+        "max_rank_seconds": 1.8052413248289967,
+        "max_rank_first_logits_seconds": 1.6293213183976765,
+        "max_rank_entry_to_first_logits_seconds": 1.6393458786176631
+      }
+    },
+    {
+      "block": 2,
+      "fresh_deepep_cache": false,
+      "exact_logits_and_inputs_by_rank": [
+        true,
+        true
+      ],
+      "baseline": {
+        "max_rank_seconds": 79.85254755988717,
+        "max_rank_first_logits_seconds": 84.26555045694113,
+        "max_rank_entry_to_first_logits_seconds": 87.03844196815044,
+        "max_rank_allocated_gib": 117.7113242149353
+      },
+      "candidate": {
+        "max_rank_seconds": 37.97207282483578,
+        "max_rank_first_logits_seconds": 39.532071528956294,
+        "max_rank_entry_to_first_logits_seconds": 45.999777370132506,
+        "max_rank_allocated_gib": 117.6939902305603
+      },
+      "speedup": {
+        "max_rank_seconds": 2.102928326516305,
+        "max_rank_first_logits_seconds": 2.131574369818152,
+        "max_rank_entry_to_first_logits_seconds": 1.8921492003712217
+      }
+    },
+    {
+      "block": 3,
+      "fresh_deepep_cache": false,
+      "exact_logits_and_inputs_by_rank": [
+        true,
+        true
+      ],
+      "baseline": {
+        "max_rank_seconds": 75.46009204909205,
+        "max_rank_first_logits_seconds": 80.33791799191386,
+        "max_rank_entry_to_first_logits_seconds": 88.06430875509977,
+        "max_rank_allocated_gib": 117.7113242149353
+      },
+      "candidate": {
+        "max_rank_seconds": 35.019791550934315,
+        "max_rank_first_logits_seconds": 36.47098369104788,
+        "max_rank_entry_to_first_logits_seconds": 37.78153582615778,
+        "max_rank_allocated_gib": 117.6939902305603
+      },
+      "speedup": {
+        "max_rank_seconds": 2.1547841579622085,
+        "max_rank_first_logits_seconds": 2.202789995259533,
+        "max_rank_entry_to_first_logits_seconds": 2.3308821843639578
+      }
+    }
+  ],
+  "setup_wall_seconds": {
+    "download-pinned-mistral-fp8-release": 255.3164480170235,
+    "shipped-mistral-bf16-checkpoint-converter": 1212.2729438920505
+  },
+  "arm_medians": {
+    "baseline": {
+      "max_rank_seconds": 77.3262419202365,
+      "max_rank_first_logits_seconds": 84.26555045694113,
+      "max_rank_entry_to_first_logits_seconds": 88.06430875509977
+    },
+    "candidate": {
+      "max_rank_seconds": 37.97207282483578,
+      "max_rank_first_logits_seconds": 39.532071528956294,
+      "max_rank_entry_to_first_logits_seconds": 45.999777370132506
+    }
+  },
+  "median_paired_speedup": {
+    "max_rank_seconds": 2.102928326516305,
+    "max_rank_first_logits_seconds": 2.131574369818152,
+    "max_rank_entry_to_first_logits_seconds": 1.8921492003712217
+  }
+}

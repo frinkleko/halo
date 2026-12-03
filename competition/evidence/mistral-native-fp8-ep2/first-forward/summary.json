@@ -1,0 +1,45 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "cc6ca4fd1ad015a86d6effd4b69a376d96d2dfe4"
+  },
+  "status": "pass",
+  "attempts": 8,
+  "parity": {},
+  "workloads": {
+    "mistral-ep2-load-to-first-text-forward": {
+      "metric": "max_rank_first_logits_seconds",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 1.6293213183976765,
+        "2": 2.131574369818152,
+        "3": 2.202789995259533
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 2.131574369818152,
+        "mad": 0.07121562544138094,
+        "min": 1.6293213183976765,
+        "p95": 2.195668432715395,
+        "max": 2.202789995259533
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 84.26555045694113,
+        "mad": 3.9276324650272727,
+        "min": 80.33791799191386,
+        "p95": 94.24957738835364,
+        "max": 95.35891371406615
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 39.532071528956294,
+        "mad": 3.061087837908417,
+        "min": 36.47098369104788,
+        "p95": 56.627299962937826,
+        "max": 58.52676978893578
+      }
+    }
+  }
+}

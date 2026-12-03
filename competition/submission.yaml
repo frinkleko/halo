@@ -159,7 +159,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/evidence/mistral-native-fp8-ep2"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "Median paired speedup 1.8000x; all three pairs improved."
+notes: "Median paired load speedup 1.8000x. A separate three-pair first-output run measured 2.13157x with identical logit digests on both ranks."
 limitations: "Load-only custom benchmark on two H200s. The four-launch cold reproduction took 29 minutes including the one-time download and stock conversion."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
