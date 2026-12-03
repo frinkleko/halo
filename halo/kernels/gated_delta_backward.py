@@ -18,6 +18,7 @@ _STORE_HEADS = (16, 32)
 _STORE_WIDTH = 128
 _STORE_CHUNK = 64
 _STORE_BLOCK = 1024
+_PACK_GROUPS = (1, 2)
 _warmed_store_devices: set[torch.device] = set()
 
 
@@ -73,6 +74,61 @@ def _store_gradient(output, values, rows, valid) -> None:
     )
 
 
+@triton.jit(
+    do_not_specialize=["count", "st", "sh", "sd"],
+    do_not_specialize_on_alignment=["source", "rows", "valid", "output"],
+)
+def _pack_gradient_input_kernel(
+    source,
+    rows,
+    valid,
+    output,
+    count,
+    st,
+    sh,
+    sd,
+    HEADS: tl.constexpr,
+    WIDTH: tl.constexpr,
+    GROUP: tl.constexpr,
+    CHUNK: tl.constexpr,
+    BLOCK: tl.constexpr,
+):
+    offset = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+    chunk = offset // (HEADS * CHUNK * WIDTH)
+    head = (offset // (CHUNK * WIDTH)) % HEADS
+    token = (offset // WIDTH) % CHUNK
+    index = chunk * CHUNK + token
+    active = tl.load(valid + index, offset < count, other=False)
+    row = tl.load(rows + index, active, other=0).to(tl.int64)
+    source_offset = row * st + (head // GROUP) * sh + (offset % WIDTH) * sd
+    value = tl.load(source + source_offset, active, other=0)
+    tl.store(output + offset, value, offset < count)
+
+
+def _pack_gradient_input(source: torch.Tensor, rows: torch.Tensor, valid: torch.Tensor, group: int) -> torch.Tensor:
+    """Gather and mask rows in contiguous ``[chunks, value_heads, tokens, width]`` GEMM order."""
+    scalar = source.ndim == 2
+    if scalar:
+        source = source.unsqueeze(-1)
+    heads, width = source.shape[1:]
+    chunks, tokens = rows.shape
+    result = source.new_empty((chunks, heads * group, tokens, width))
+    _pack_gradient_input_kernel[(triton.cdiv(result.numel(), _STORE_BLOCK),)](
+        source,
+        rows,
+        valid,
+        result,
+        result.numel(),
+        *source.stride(),
+        heads * group,
+        width,
+        group,
+        tokens,
+        _STORE_BLOCK,
+    )
+    return result.squeeze(-1) if scalar else result
+
+
 @torch.no_grad()
 def warm_gated_gradient_stores(device: torch.device) -> None:
     """Prepare the fixed BF16 gated-backward layouts on a rank's Hopper device."""
@@ -85,6 +141,12 @@ def warm_gated_gradient_stores(device: torch.device) -> None:
             values = torch.zeros((1, _STORE_CHUNK, heads, width), device=device, dtype=torch.float32)
             output = torch.empty_like(values, dtype=dtype)
             _store_gradient(output, values, rows, valid)
+        for group in _PACK_GROUPS:
+            source = torch.zeros((_STORE_CHUNK, heads // group, _STORE_WIDTH), device=device, dtype=torch.bfloat16)
+            _pack_gradient_input(source, rows, valid, group)
+        for dtype in (torch.bfloat16, torch.float32):
+            gate = torch.zeros((_STORE_CHUNK, heads), device=device, dtype=dtype)
+            _pack_gradient_input(gate, rows, valid, 1)
     _warmed_store_devices.add(device)
 
 
@@ -161,6 +223,7 @@ def chunk_bwd_dqkwg_torch(
         and (dv is None or dv.dtype == torch.bfloat16)
         and torch.get_float32_matmul_precision() == "highest"
     )
+    use_packed_inputs = use_tensor_cores and group in _PACK_GROUPS and v.shape[-1] == _STORE_WIDTH
     index, valid = _chunk_layout(batch, length, chunk_size, cu_seqlens, chunk_indices, q.device)
     states = h.reshape(-1, value_heads, *h.shape[-2:])
     state_grads = dh.reshape(-1, value_heads, *dh.shape[-2:])
@@ -194,6 +257,7 @@ def chunk_bwd_dqkwg_torch(
                 state_v_first,
                 torch.promote_types(q.dtype, torch.float32),
                 use_tensor_cores=use_tensor_cores,
+                use_packed_inputs=use_packed_inputs,
             )
             if use_device_stores:
                 # Valid rows are unique even at packed boundaries. A device mask avoids nonzero and its host read.
@@ -223,13 +287,27 @@ def _batched_tensor_core_fp32(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
 
 
 def _chunk_bwd_slice(
-    flat, states, state_grads, rows, mask, group, scale, state_v_first, compute, *, use_tensor_cores=False
+    flat,
+    states,
+    state_grads,
+    rows,
+    mask,
+    group,
+    scale,
+    state_v_first,
+    compute,
+    *,
+    use_tensor_cores=False,
+    use_packed_inputs=False,
 ) -> dict:
     """One slice of chunks, computed ``[chunks, HV, BT, ...]`` in ``compute`` (fp32 or wider) and returned
     ``[chunks, BT, HV, ...]``; rows past a chunk's end are zero."""
     matmul = _batched_tensor_core_fp32 if use_tensor_cores else torch.matmul
 
     def gather(name: str, repeat: int = 1, cast: torch.dtype | None = None) -> torch.Tensor:
+        if use_packed_inputs:
+            # Eligibility ensures any requested value cast is already reflected in the source dtype.
+            return _pack_gradient_input(flat[name], rows, mask, repeat)
         tiles = flat[name][rows]
         tiles = tiles.masked_fill(~mask.view(*mask.shape, *([1] * (tiles.dim() - 2))), 0)
         if cast is not None:

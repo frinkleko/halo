@@ -200,6 +200,23 @@ def _check_tensor_core_matmuls(device) -> None:
     assert error < 2e-3, f"{name} differs from widened-operand matmul by {error:.2e} relative L2"
 
 
+def _check_packed_gradient_inputs(device) -> None:
+    call = _kernel_call(device)
+    # Start the second document inside a chunk and give its state an additional slot.
+    call["cu_seqlens"] = torch.tensor([0, 895, 2048, 3584, 4096], device=device)
+    for name in ("h", "dh"):
+        call[name] = torch.cat((call[name], call[name][:, :1]), dim=1)
+    with patch.object(gated_delta_backward, "_PACK_GROUPS", ()):
+        expected = chunk_bwd_dqkwg_torch(**call)
+    with patch.object(
+        gated_delta_backward, "_pack_gradient_input", wraps=gated_delta_backward._pack_gradient_input
+    ) as pack:
+        actual = chunk_bwd_dqkwg_torch(**call)
+    assert pack.call_count == 12, f"expected six packed operands from each slice, got {pack.call_count}"
+    for name, left, right in zip(("dq", "dk", "dw", "dg"), expected, actual, strict=True):
+        assert torch.equal(left, right), f"{name} differs with packed gradient inputs"
+
+
 @gpu_test_main(exact_world_size=1, partial_state=False, prefix="test_gated_delta_torch_backward")
 def run(ctx) -> dict:
     checks: dict[str, bool] = {}
@@ -213,6 +230,7 @@ def run(ctx) -> dict:
         log("\n--- fla refuses its Triton kernel here: the op trains through the torch backward ---")
         record_check(checks, "warmed_stores_match_torch", lambda: _check_warmed_device_stores(ctx.device))
         record_check(checks, "tensor_core_matmuls_match_widened", lambda: _check_tensor_core_matmuls(ctx.device))
+        record_check(checks, "packed_gradient_inputs_match_torch", lambda: _check_packed_gradient_inputs(ctx.device))
         record_check(checks, "refused_op_matches_recurrence", lambda: _check_op_against_recurrence(leaves, reference))
         return {"checks": checks}
     log("\n--- torch backward vs fla's Triton kernel ---")
