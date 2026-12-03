@@ -74,6 +74,12 @@ Both `Mistral3ForConditionalGeneration` and `Mistral4ForCausalLM` are registered
 
 Inside the multimodal wrapper the text backbone is at `model.model.language_model`. The EP / CP / TP / FSDP plumbing checks that path first (then its `.layers`), falling back to `model.model.layers` for the standalone causal LM, so VLM checkpoints get the same selective TP / FSDP2 treatment.
 
+On single-node EP2, `frozen_quantized_experts: true` can keep the static E4M3 release's routed expert banks and their
+per-expert BF16 scales in their original format. Use explicit text-attention LoRA targets and BF16 grouped GEMM.
+The other weights decode at load. Expert projections decode one local bank at a time into the normal BF16 matmul
+layout for each forward and input-gradient calculation. This saves resident memory and adds decode time. Save only
+the attention adapters with this option.
+
 ## Configs
 
 Mistral-Small-4-119B (`mistralai/Mistral-Small-4-119B-2603`) trains under EP at 32K max length. The expert count (128 routed + 1 shared, top-4) divides evenly across 8 and 16 ranks, so EP=8 (16 experts/rank) and EP=16 are the natural fits. Example: `examples/sft/mistral4/mistral-small-4-119b-ultrachat-ep.yaml`, whose fit is computed, not measured: this shape has not run on the full-size model.

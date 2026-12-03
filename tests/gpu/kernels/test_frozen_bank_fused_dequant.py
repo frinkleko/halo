@@ -7,14 +7,16 @@ the fused one on Spark's banks at EP8 and EP4."""
 
 import torch
 
+from halo.kernels.grouped_mm import grouped_mm
 from halo.kernels.lowp.dequant_triton import (
     _mxfp8_bank_kernel,
     _nvfp4_bank_kernel,
     dequantize_bank_triton,
     supports_fused_dequant,
 )
-from halo.kernels.lowp.frozen_bank import FrozenExpertBank, warm_fused_dequant_kernels
+from halo.kernels.lowp.frozen_bank import FrozenExpertBank, frozen_bank_grouped_mm, warm_fused_dequant_kernels
 from halo.kernels.lowp.quantization import FORMAT_BLOCK_SIZE, BlockScaledTensor, dequantize
+from halo.kernels.lowp.static_fp8 import _decode_static_fp8_transposed, dequantize_static_fp8
 from tests.common.harness import gpu_test_main, record_check
 from tests.common.rank_log import log
 
@@ -135,6 +137,35 @@ def check_per_half_global_bitwise() -> None:
         log(f"  nvfp4 [{n}, {k}] x {groups} global groups: bit-identical to eager")
 
 
+def check_mistral_static_fp8() -> None:
+    """Mistral's frozen grouped GEMM and input gradient match the stock contiguous BF16 bank."""
+    generator = torch.Generator(device=DEV).manual_seed(14)
+    experts, n, k = 3, 4096, 2048
+    values = torch.randn((experts, n, k), device=DEV, generator=generator).to(torch.float8_e4m3fn)
+    scales = torch.tensor([0.03125, 0.15625, 0.625], dtype=torch.bfloat16, device=DEV).view(-1, 1, 1)
+    bank = FrozenExpertBank("static_fp8", values, scales)
+    _decode_static_fp8_transposed.device_caches.clear()
+    warm_fused_dequant_kernels([bank])
+    cache = _decode_static_fp8_transposed.device_caches[torch.cuda.current_device()][0]
+    assert len(cache) == 1
+
+    expected = dequantize_static_fp8(values, scales, "down_proj").transpose(1, 2).contiguous()
+    for start, end in ((0, 3), (1, 2), (2, 3)):
+        got = bank.dequantize_linear(start, end).transpose(1, 2)
+        assert got.is_contiguous() and torch.equal(got.view(torch.int16), expected[start:end].view(torch.int16))
+
+    x = torch.randn((9, k), dtype=torch.bfloat16, device=DEV, generator=generator).requires_grad_()
+    offsets = torch.tensor([3, 3, 9], dtype=torch.int32, device=DEV)
+    stock = grouped_mm(x, expected, offs=offsets)
+    actual = frozen_bank_grouped_mm(x, bank, offs=offsets)
+    gradient = torch.randn(stock.shape, dtype=torch.bfloat16, device=DEV, generator=generator)
+    (stock_grad,) = torch.autograd.grad(stock, (x,), gradient)
+    (actual_grad,) = torch.autograd.grad(actual, (x,), gradient)
+    assert torch.equal(stock.view(torch.int16), actual.view(torch.int16))
+    assert torch.equal(stock_grad.view(torch.int16), actual_grad.view(torch.int16))
+    assert len(cache) == 1, "The whole bank and offset slices compiled after warm-up"
+
+
 def _compiled_binaries() -> int:
     device = torch.cuda.current_device()
     return sum(len(kernel.device_caches[device][0]) for kernel in (_nvfp4_bank_kernel, _mxfp8_bank_kernel))
@@ -232,6 +263,7 @@ def run(ctx) -> dict:
     record_check(checks, "bitwise", check_bitwise)
     record_check(checks, "bank_slices", check_bank_slices)
     record_check(checks, "per_half_global_bitwise", check_per_half_global_bitwise)
+    record_check(checks, "mistral_static_fp8", check_mistral_static_fp8)
     record_check(checks, "warm_up_leaves_no_compile", check_warm_up_leaves_no_compile)
     record_check(checks, "speed", check_speed)
     record_check(checks, "spark_speed", lambda: check_spark_speed(metrics))

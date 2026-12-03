@@ -116,6 +116,7 @@ def load_ep_model_lazy(
         ep_config,
         dtype=dtype,
         meta_init_phase="ep_lazy_meta_init",
+        frozen_quantized_experts=frozen_quantized_experts,
         build_meta_shell=lambda _incomplete: _meta_shell(
             model_name_or_path,
             model_class,

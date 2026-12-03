@@ -57,3 +57,35 @@ def decode_static_fp8_cuda(weight: torch.Tensor, scale: torch.Tensor) -> torch.T
             block,
         )
     return result
+
+
+@triton.jit(do_not_specialize_on_alignment=["scale"])
+def _decode_static_fp8_transposed(encoding, scale, output, rows: tl.constexpr, cols: tl.constexpr):
+    expert = tl.program_id(2)
+    row = tl.program_id(0) * 32 + tl.arange(0, 32)
+    col = tl.program_id(1) * 64 + tl.arange(0, 64)
+    raw = tl.load(encoding + expert * rows * cols + row[:, None] * cols + col[None, :])
+    factor = tl.load(scale + expert).to(tl.float32)
+    value = raw.to(tl.float8e4nv, bitcast=True).to(tl.float32) * factor
+    tl.store(output + expert * rows * cols + col[:, None] * rows + row[None, :], tl.trans(value))
+
+
+def supports_static_fp8_matmul_decode(weight: torch.Tensor) -> bool:
+    return weight.is_cuda and weight.shape[-2] % 32 == 0 and weight.shape[-1] % 64 == 0
+
+
+def decode_static_fp8_matmul(weight: torch.Tensor, scale: torch.Tensor) -> torch.Tensor:
+    """Emit the stock contiguous ``[experts, in, out]`` grouped-matmul layout from FP8 linear matrices."""
+    weight, scale = weight.contiguous(), scale.contiguous()
+    if not supports_static_fp8_matmul_decode(weight):
+        decoded = (
+            decode_static_fp8_cuda(weight, scale) if weight.is_cuda else dequantize_static_fp8(weight, scale, "expert")
+        )
+        return decoded.transpose(1, 2).contiguous()
+    experts, rows, cols = weight.shape
+    result = torch.empty((experts, cols, rows), dtype=torch.bfloat16, device=weight.device)
+    with torch.cuda.device(weight.device):
+        _decode_static_fp8_transposed[(rows // 32, cols // 64, experts)](
+            weight.view(torch.uint8), scale, result, rows, cols
+        )
+    return result

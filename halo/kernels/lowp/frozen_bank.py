@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 import torch
 import torch.nn as nn
@@ -20,6 +20,7 @@ from halo.kernels.grouped_mm import grouped_mm_grads
 from halo.kernels.lowp.dequant_triton import FUSED_DEQUANT_BLOCK, dequantize_bank_triton, supports_fused_dequant
 from halo.kernels.lowp.quantization import FORMAT_BLOCK_SIZE, BlockScaledTensor, dequantize
 from halo.kernels.lowp.spec import QuantFormat
+from halo.kernels.lowp.static_fp8 import decode_static_fp8_matmul
 from halo.log import warn_once
 
 logger = logging.getLogger(__name__)
@@ -40,12 +41,24 @@ class FrozenExpertBank:
     ``K``; ``global_scale``: NVFP4's fp32 scale per expert, ``[E]``, or per expert and row group, ``[E, G]``, which
     splits each expert's ``N`` rows into ``G`` equal groups in order (a fused gate/up's two halves)."""
 
-    quant_format: QuantFormat
+    quant_format: QuantFormat | Literal["static_fp8"]
     data: torch.Tensor
     scales: torch.Tensor
     global_scale: torch.Tensor | None = None
 
     def __post_init__(self) -> None:
+        if self.quant_format == "static_fp8":
+            if (
+                self.data.ndim != 3
+                or self.data.dtype != torch.float8_e4m3fn
+                or self.scales.dtype != torch.bfloat16
+                or self.scales.shape != (self.num_experts, 1, 1)
+                or self.global_scale is not None
+            ):
+                raise ValueError(
+                    "A static FP8 expert bank needs E4M3 [E,N,K] weights and one BF16 scale [E,1,1] per expert."
+                )
+            return
         if self.quant_format not in ("nvfp4", "mxfp8"):
             raise ValueError(f"frozen expert banks hold nvfp4 or mxfp8, got {self.quant_format!r}")
         expected_scales = (*self.data.shape[:-1], self.in_features // FORMAT_BLOCK_SIZE[self.quant_format])
@@ -83,6 +96,9 @@ class FrozenExpertBank:
     def dequantize_linear(self, start: int = 0, end: int | None = None) -> torch.Tensor:
         """Experts ``[start, end)`` as bf16 ``[E, N, K]``."""
         end = self.num_experts if end is None else end
+        if self.quant_format == "static_fp8":
+            # Mistral's normal EP weights are contiguous [E, K, N]. Keep that layout in both GEMMs.
+            return decode_static_fp8_matmul(self.data[start:end], self.scales[start:end]).transpose(1, 2)
         # One fused kernel on CUDA, bit-identical to the eager path below.
         if supports_fused_dequant(self.data, self.in_features):
             with torch.profiler.record_function(f"frozen_bank.dequantize_fused[{self.quant_format}]"):
@@ -131,8 +147,13 @@ def warm_fused_dequant_kernels(banks: Iterable[FrozenExpertBank]) -> None:
     compiles it. A bank on the eager path launches nothing."""
     warmed = set()
     for bank in banks:
-        variant = (bank.quant_format, bank.in_features)
-        if variant not in warmed and supports_fused_dequant(bank.data, bank.in_features):
+        if bank.quant_format == "static_fp8":
+            variant = (bank.quant_format, bank.out_features, bank.in_features)
+            supported = bank.data.is_cuda
+        else:
+            variant = (bank.quant_format, bank.in_features)
+            supported = supports_fused_dequant(bank.data, bank.in_features)
+        if variant not in warmed and supported:
             warmed.add(variant)
             bank.dequantize_linear(0, 1)
 
@@ -153,7 +174,10 @@ def build_frozen_banks(
             if slot.global_denominator is not None:
                 global_scale = global_scale / experts._buffers[slot.global_denominator].float()
             global_scale = global_scale.contiguous()
-        quant_format = "nvfp4" if data.dtype == torch.uint8 else "mxfp8"
+        if slot.sidecars.quant_method == "fp8":
+            quant_format = "static_fp8"
+        else:
+            quant_format = "nvfp4" if data.dtype == torch.uint8 else "mxfp8"
         banks[slot.weight] = FrozenExpertBank(
             quant_format, data[rows].contiguous(), scales[rows].contiguous(), global_scale
         )

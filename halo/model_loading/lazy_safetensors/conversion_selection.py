@@ -38,6 +38,20 @@ def static_fp8_activation_scale(key: str) -> bool:
     return key.endswith(STATIC_ACTIVATION_SCALE_SUFFIXES)
 
 
+def is_mistral_static_fp8(config: dict) -> bool:
+    """Whether this is a Mistral4 text tower with per-matrix and per-expert static FP8 scales."""
+    model_type = config.get("model_type")
+    if model_type == "mistral3":
+        model_type = (config.get("text_config") or {}).get("model_type")
+    quantization = config.get("quantization_config") or {}
+    return (
+        model_type == "mistral4"
+        and quantization.get("quant_method") == "fp8"
+        and quantization.get("activation_scheme") == "static"
+        and quantization.get("weight_block_size") is None
+    )
+
+
 @dataclass(frozen=True)
 class MistralStaticFp8Decode:
     """Combine a static weight with its paired scale after both keys were read with the same expert slice."""
@@ -63,7 +77,9 @@ class MistralStaticFp8Decode:
         return dequantize_static_fp8(first, scale, name)
 
 
-def _add_static_fp8_scales(disk_keys: list[str], mapping: dict[str, str], converted: dict[str, ConvertTargets]) -> None:
+def _add_static_fp8_scales(
+    disk_keys: list[str], mapping: dict[str, str], converted: dict[str, ConvertTargets], packed: frozenset[str]
+) -> None:
     """Pair the on-disk weights with their scale keys, after the family's usual checkpoint renames."""
     for scale in disk_keys:
         if not scale.endswith(SCALE_SUFFIX):
@@ -72,6 +88,9 @@ def _add_static_fp8_scales(disk_keys: list[str], mapping: dict[str, str], conver
         if weight not in mapping:
             raise ValueError(f"Mistral static FP8 scale {scale!r} has no checkpoint weight {weight!r}.")
         targets = converted.get(weight) or ((mapping[weight], ()),)
+        if all(target in packed for target, _ in targets):
+            # The frozen shell has a distinct buffer for each scale. The lazy planner shards it with the weight.
+            continue
         if any(isinstance(op, FanIn) for _, ops in targets for op in ops):
             raise ValueError(f"Mistral static FP8 weight {weight!r} also needs to combine other source weights.")
         decode = MistralStaticFp8Decode((scale,))
@@ -162,5 +181,6 @@ def family_key_mapping(
     )
     mapping, converted = lazy_key_mapping(plan, model.config)
     if native_static_fp8:
-        _add_static_fp8_scales(disk_keys, mapping, converted)
+        packed = frozenset(name for name, value in model.named_buffers() if value.dtype == torch.float8_e4m3fn)
+        _add_static_fp8_scales(disk_keys, mapping, converted, packed)
     return mapping, converted

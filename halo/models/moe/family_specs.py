@@ -75,7 +75,7 @@ class FrozenSidecarScheme:
     quant_method: str
     block_scale: str
     block_scale_target: str
-    global_scale: str
+    global_scale: str | None
     global_denominator: str | None = None
     unread: tuple[str, ...] = ()
 
@@ -91,6 +91,7 @@ AMAX_DENOMINATOR_SIDECARS = FrozenSidecarScheme(
 MODELOPT_SIDECARS = FrozenSidecarScheme(
     MODELOPT_QUANT_METHOD, "_weight_scale", "_weight_scale", "_weight_scale_2", unread=("_input_scale",)
 )
+MISTRAL_STATIC_FP8_SIDECARS = FrozenSidecarScheme("fp8", "_scale_inv", "_scale_inv", None)
 
 
 @dataclass(frozen=True)
@@ -107,8 +108,9 @@ class FrozenExpertSlot:
         return f"{self.weight}{self.sidecars.block_scale_target}"
 
     @property
-    def global_scale(self) -> str:
-        return f"{self.hub_stem}{self.sidecars.global_scale}"
+    def global_scale(self) -> str | None:
+        suffix = self.sidecars.global_scale
+        return None if suffix is None else f"{self.hub_stem}{suffix}"
 
     @property
     def global_denominator(self) -> str | None:
@@ -395,6 +397,11 @@ MISTRAL4 = MoEFamilySpec(
     # under it resolves to no family (:func:`find_moe_family_spec_for_config`).
     model_types=("mistral4", "mistral3"),
     shared_expert_attrs=("shared_experts",),
+    frozen_expert_slots=(
+        FrozenExpertSlot("gate_up_proj", "gate_up_proj", MISTRAL_STATIC_FP8_SIDECARS),
+        FrozenExpertSlot("down_proj", "down_proj", MISTRAL_STATIC_FP8_SIDECARS),
+    ),
+    frozen_expert_lora_refusal="the static-FP8 release supports text attention adapters only",
     # Ministral 3 (tests/gpu/trainers/grpo/test_weight_push_exact.py --family mistral3, Ministral 3 3B). Devstral Small 2
     # is the same tower, admitted by type with no row run on it.
     synced_dense_towers=("ministral3",),
@@ -626,7 +633,7 @@ def frozen_expert_sidecar_attrs() -> tuple[str, ...]:
     """The per-expert sidecars of every declared frozen slot (block scales, NVFP4's global scale), which shard on the
     expert axis with their weight; a scalar denominator replicates."""
     slots = (slot for spec in MOE_FAMILY_SPECS for slot in spec.frozen_expert_slots)
-    return tuple(dict.fromkeys(name for slot in slots for name in (slot.scale, slot.global_scale)))
+    return tuple(dict.fromkeys(name for slot in slots for name in (slot.scale, slot.global_scale) if name is not None))
 
 
 @lru_cache(maxsize=1)

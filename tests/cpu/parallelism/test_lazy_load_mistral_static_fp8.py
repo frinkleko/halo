@@ -10,8 +10,14 @@ from safetensors.torch import save_file
 from transformers import Mistral4Config, Mistral4ForCausalLM
 
 from halo.checkpoint.tools.fp8_dequant import static_fp8_rules
+from halo.kernels.lowp.frozen_bank import build_frozen_banks
 from halo.model_loading.lazy_safetensors.materialization import SafetensorsWeightLoader
+from halo.model_loading.parallel.frozen_experts import (
+    apply_frozen_bank_slots,
+    reject_packed_release_without_frozen_experts,
+)
 from halo.model_loading.parallel.lazy_plan import LAZY_QUANTIZED, lazy_load_blocker, lazy_load_prologue
+from halo.models.moe.family_specs import MISTRAL4
 from tests.common.models import TINY_MISTRAL4_CONFIG
 
 _EXPERT = "model.layers.0.mlp.experts.gate_up_proj"
@@ -47,7 +53,11 @@ def checkpoint(tmp_path):
 
 def _plan(path, config, ep_config):
     return lazy_load_prologue(
-        str(path), config, ep_config, dtype=torch.bfloat16, meta_init_phase="test_mistral_static_fp8",
+        str(path),
+        config,
+        ep_config,
+        dtype=torch.bfloat16,
+        meta_init_phase="test_mistral_static_fp8",
         build_meta_shell=lambda _: _shell(config),
     )
 
@@ -70,8 +80,12 @@ def test_lazy_load_matches_the_shipped_bf16_converter_on_each_rank(checkpoint, r
     experts = TINY_MISTRAL4_CONFIG["n_routed_experts"]
     start, end = rank * experts // 2, (rank + 1) * experts // 2
     ep_config = SimpleNamespace(
-        ep_size=2, expert_tp_size=1, num_rank_blocks=1,
-        num_experts=experts, expert_start_idx=start, expert_end_idx=end,
+        ep_size=2,
+        expert_tp_size=1,
+        num_rank_blocks=1,
+        num_experts=experts,
+        expert_start_idx=start,
+        expert_end_idx=end,
     )
     plan = _plan(path, config, ep_config)
     assert not hasattr(plan.model.config, "quantization_config")
@@ -93,6 +107,69 @@ def test_other_parallel_paths_refuse_native_static_fp8(checkpoint):
     config = Mistral4Config.from_pretrained(path)
     with pytest.raises(ValueError, match="without expert tensor or pipeline"):
         _plan(path, config, None)
+
+
+def test_static_release_still_loads_without_frozen_experts(checkpoint):
+    path, _ = checkpoint
+    reject_packed_release_without_frozen_experts(Mistral4Config.from_pretrained(path))
+
+
+@pytest.mark.parametrize("rank", (0, 1))
+def test_frozen_static_fp8_keeps_local_bank_bytes_and_decodes_the_other_weights(checkpoint, rank):
+    path, weights = checkpoint
+    config = Mistral4Config.from_pretrained(path)
+    model_keys = _shell(config).state_dict()
+    for name, tensor in model_keys.items():
+        if not name.endswith((".experts.gate_up_proj", ".experts.down_proj")) or name in weights:
+            continue
+        weights[name] = torch.full(tensor.shape, 0.5).to(torch.float8_e4m3fn)
+        weights[name + "_scale_inv"] = torch.linspace(0.125, 0.875, tensor.shape[0], dtype=torch.bfloat16).view(
+            -1, 1, 1
+        )
+    save_file(weights, str(path / "model.safetensors"))
+
+    experts = TINY_MISTRAL4_CONFIG["n_routed_experts"]
+    start, end = rank * experts // 2, (rank + 1) * experts // 2
+    ep_config = SimpleNamespace(
+        ep_size=2,
+        expert_tp_size=1,
+        num_rank_blocks=1,
+        num_experts=experts,
+        expert_start_idx=start,
+        expert_end_idx=end,
+        grouped_gemm_enabled=True,
+    )
+
+    def frozen_shell(_):
+        shell = _shell(config)
+        apply_frozen_bank_slots(shell, str(path))
+        return shell
+
+    plan = lazy_load_prologue(
+        str(path),
+        config,
+        ep_config,
+        dtype=torch.bfloat16,
+        meta_init_phase="test_mistral_frozen_static_fp8",
+        build_meta_shell=frozen_shell,
+        frozen_quantized_experts=True,
+    )
+    SafetensorsWeightLoader(str(path), plan.weight_map).load_into_model(plan.model, plan.plans, plan.dtype)
+    module_path = _EXPERT.rpartition(".")[0]
+    local_experts = plan.model.get_submodule(module_path)
+    banks = build_frozen_banks(local_experts, MISTRAL4.frozen_expert_slots, start, end, already_sharded=True)
+    oracle = static_fp8_rules(str(path))
+    for name, bank in banks.items():
+        key = f"{module_path}.{name}"
+        raw = weights[key][start:end]
+        scales = weights[key + "_scale_inv"][start:end]
+        assert bank.data.dtype == torch.float8_e4m3fn
+        assert torch.equal(bank.data.view(torch.uint8), raw.view(torch.uint8))
+        assert torch.equal(bank.scales, scales)
+        assert torch.equal(bank.dequantize_linear(), oracle.convert(key, raw, scales))
+    assert not tuple(local_experts.parameters())
+    actual_dense = plan.model.state_dict()[_DENSE]
+    assert torch.equal(actual_dense, oracle.convert(_DENSE, weights[_DENSE], weights[_DENSE + "_scale_inv"]))
 
 
 if __name__ == "__main__":

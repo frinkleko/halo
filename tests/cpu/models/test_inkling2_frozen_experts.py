@@ -25,6 +25,7 @@ from halo.models.moe.expert_lora_spec import ExpertLoraSpec
 from halo.models.moe.family_specs import (
     INKLING2,
     INKLING2_LOOP,
+    MISTRAL4,
     MUSE_SPARK,
     MUSE_SPARK_ATTENTION_TARGETS,
     frozen_expert_sidecar_attrs,
@@ -338,7 +339,7 @@ def test_frozen_quantized_experts_take_low_precision_on_the_dense_mlp_alone():
 
 
 def test_the_frozen_bank_families_are_the_ep_layers_that_declare_them():
-    assert set(frozen_bank_families()) == {INKLING2, INKLING2_LOOP, MUSE_SPARK}
+    assert set(frozen_bank_families()) == {INKLING2, INKLING2_LOOP, MISTRAL4, MUSE_SPARK}
     for cls in ep_layer_classes():
         assert not cls.SUPPORTS_FROZEN_BANKS or cls.FAMILY.frozen_expert_slots, cls.__name__
 
