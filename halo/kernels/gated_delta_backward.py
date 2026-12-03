@@ -10,6 +10,8 @@ from fla.backends import BaseBackend, register
 from fla.ops.common import chunk_o as fla_chunk_o
 from fla.ops.common.backends.tilelang import CommonTileLangBackend
 
+from halo.kernels.fp32_matmul import bmm_fp32
+
 # Chunks per slice: bounds the fp32 transients (per value head, two [K, V] states and four [BT, K|V] tiles a chunk).
 _CHUNKS_PER_SLICE = 64
 _STORE_HEADS = (16, 32)
@@ -153,6 +155,12 @@ def chunk_bwd_dqkwg_torch(
         and key_dim == _STORE_WIDTH
         and chunk_size == _STORE_CHUNK
     )
+    use_tensor_cores = (
+        use_device_stores
+        and v.dtype == do.dtype == torch.bfloat16
+        and (dv is None or dv.dtype == torch.bfloat16)
+        and torch.get_float32_matmul_precision() == "highest"
+    )
     index, valid = _chunk_layout(batch, length, chunk_size, cu_seqlens, chunk_indices, q.device)
     states = h.reshape(-1, value_heads, *h.shape[-2:])
     state_grads = dh.reshape(-1, value_heads, *dh.shape[-2:])
@@ -185,6 +193,7 @@ def chunk_bwd_dqkwg_torch(
                 scale,
                 state_v_first,
                 torch.promote_types(q.dtype, torch.float32),
+                use_tensor_cores=use_tensor_cores,
             )
             if use_device_stores:
                 # Valid rows are unique even at packed boundaries. A device mask avoids nonzero and its host read.
@@ -209,46 +218,57 @@ def chunk_bwd_dqkwg_torch(
     return dq, dk, None if dw is None else dw.view_as(w), dg.view_as(g)
 
 
-def _chunk_bwd_slice(flat, states, state_grads, rows, mask, group, scale, state_v_first, compute) -> dict:
+def _batched_tensor_core_fp32(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+    return bmm_fp32(a.flatten(0, 1), b.flatten(0, 1)).unflatten(0, a.shape[:2])
+
+
+def _chunk_bwd_slice(
+    flat, states, state_grads, rows, mask, group, scale, state_v_first, compute, *, use_tensor_cores=False
+) -> dict:
     """One slice of chunks, computed ``[chunks, HV, BT, ...]`` in ``compute`` (fp32 or wider) and returned
     ``[chunks, BT, HV, ...]``; rows past a chunk's end are zero."""
+    matmul = _batched_tensor_core_fp32 if use_tensor_cores else torch.matmul
 
     def gather(name: str, repeat: int = 1, cast: torch.dtype | None = None) -> torch.Tensor:
         tiles = flat[name][rows]
         tiles = tiles.masked_fill(~mask.view(*mask.shape, *([1] * (tiles.dim() - 2))), 0)
         if cast is not None:
             tiles = tiles.to(cast)
-        return tiles.repeat_interleave(repeat, dim=2).transpose(1, 2).to(compute)
+        tiles = tiles.repeat_interleave(repeat, dim=2).transpose(1, 2)
+        return tiles if use_tensor_cores else tiles.to(compute)
 
     def transposed_state(state: torch.Tensor, dtype: torch.dtype) -> torch.Tensor:
         """``[chunks, HV, V, K]`` rounded to ``dtype``, as the kernel casts a state before each matmul."""
-        return (state if state_v_first else state.transpose(-1, -2)).to(dtype).to(compute)
+        state = (state if state_v_first else state.transpose(-1, -2)).to(dtype)
+        return state if use_tensor_cores else state.to(compute)
 
     q, k = gather("q", group), gather("k", group)
-    v, do, g = gather("v"), gather("do"), gather("g")
+    v, do, g = gather("v"), gather("do"), gather("g").to(compute)
     value_dtype, k_dtype = flat["v"].dtype, flat["k"].dtype
     last = (mask.sum(1) - 1).view(-1, 1, 1).expand(-1, g.shape[1], 1)
     g_last = g.gather(2, last)
 
     dg_last = (states.to(compute) * state_grads.to(compute)).sum((-2, -1)) * torch.exp2(g_last.squeeze(2))
-    dq = do @ transposed_state(states, flat["do"].dtype) * torch.exp2(g)[..., None] * scale
-    dk = v @ transposed_state(state_grads, value_dtype) * torch.exp2(g_last - g)[..., None]
+    dq = matmul(do, transposed_state(states, flat["do"].dtype)) * torch.exp2(g)[..., None] * scale
+    dk = matmul(v, transposed_state(state_grads, value_dtype)) * torch.exp2(g_last - g)[..., None]
     dg_last = dg_last + (dk * k).sum((-2, -1))
 
     causal = torch.ones(mask.shape[1], mask.shape[1], dtype=torch.bool, device=mask.device).tril()
     # Validity too: a padding row's zeroed gate against a strongly decayed one overflows exp2.
     scores_mask = causal & mask[:, None, :, None] & mask[:, None, None, :]
-    scores = do @ v.transpose(-1, -2)
+    scores = matmul(do, v.transpose(-1, -2))
     scores = torch.where(scores_mask, scores * torch.exp2(g[..., :, None] - g[..., None, :]), 0) * scale
-    scores = scores.to(k_dtype).to(compute)
-    dq = dq + scores @ k
-    dk = dk + scores.transpose(-1, -2) @ q
+    scores = scores.to(k_dtype)
+    if not use_tensor_cores:
+        scores = scores.to(compute)
+    dq = dq + matmul(scores, k)
+    dk = dk + matmul(scores.transpose(-1, -2), q)
 
     dg = ((dq * q).sum(-1) - (dk * k).sum(-1)).scatter_add(2, last, dg_last[..., None])
     result = {"dq": dq.transpose(1, 2), "dk": dk.transpose(1, 2), "dg": dg.transpose(1, 2)}
     if "dv" in flat:
         dv = gather("dv", cast=value_dtype)
-        result["dw"] = -(dv @ transposed_state(states, value_dtype)).transpose(1, 2)
+        result["dw"] = -matmul(dv, transposed_state(states, value_dtype)).transpose(1, 2)
     return result
 
 

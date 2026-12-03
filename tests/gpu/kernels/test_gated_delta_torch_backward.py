@@ -170,7 +170,10 @@ def _check_warmed_device_stores(device) -> None:
     layouts = (dict(call, state_v_first=False), dict(call, state_v_first=True, w=None, dv=None))
     expected = [chunk_bwd_dqkwg_torch(**inputs) for inputs in layouts]
     warm_gated_gradient_stores(device)
-    with patch.object(gated_delta_backward, "_store_gradient", wraps=gated_delta_backward._store_gradient) as store:
+    with (
+        patch.object(torch, "get_float32_matmul_precision", return_value="high"),
+        patch.object(gated_delta_backward, "_store_gradient", wraps=gated_delta_backward._store_gradient) as store,
+    ):
         actual = [chunk_bwd_dqkwg_torch(**inputs) for inputs in layouts]
     assert store.call_count == 14, (
         f"expected all gradients from both slices to use device stores, got {store.call_count}"
@@ -178,6 +181,23 @@ def _check_warmed_device_stores(device) -> None:
     for stock, warmed in zip(expected, actual, strict=True):
         for a, b in zip(stock, warmed, strict=True):
             torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+
+def _check_tensor_core_matmuls(device) -> None:
+    call = _kernel_call(device)
+    with patch.object(torch, "get_float32_matmul_precision", return_value="high"):
+        expected = chunk_bwd_dqkwg_torch(**call)
+    with patch.object(
+        gated_delta_backward, "_batched_tensor_core_fp32", wraps=gated_delta_backward._batched_tensor_core_fp32
+    ) as matmul:
+        actual = chunk_bwd_dqkwg_torch(**call)
+    assert matmul.call_count > 0, "the BF16 tensor-core matmul did not execute"
+    error, name = worst_relative_l2(
+        dict(zip(("dq", "dk", "dw", "dg"), actual, strict=True)),
+        dict(zip(("dq", "dk", "dw", "dg"), expected, strict=True)),
+    )
+    log(f"  tensor-core GEMM: worst relative L2 vs widened operands {error:.2e} ({name})")
+    assert error < 2e-3, f"{name} differs from widened-operand matmul by {error:.2e} relative L2"
 
 
 @gpu_test_main(exact_world_size=1, partial_state=False, prefix="test_gated_delta_torch_backward")
@@ -192,6 +212,7 @@ def run(ctx) -> dict:
     if uses_torch_gated_backward():
         log("\n--- fla refuses its Triton kernel here: the op trains through the torch backward ---")
         record_check(checks, "warmed_stores_match_torch", lambda: _check_warmed_device_stores(ctx.device))
+        record_check(checks, "tensor_core_matmuls_match_widened", lambda: _check_tensor_core_matmuls(ctx.device))
         record_check(checks, "refused_op_matches_recurrence", lambda: _check_op_against_recurrence(leaves, reference))
         return {"checks": checks}
     log("\n--- torch backward vs fla's Triton kernel ---")

@@ -26,7 +26,7 @@ On Hopper the standard detector picks FA3 when installed, else FA2.
 
 A gated delta-rule recurrent attention with a sequence-axis causal Conv1d on the input. The fast path is gated on the `fla` / `causal-conv1d` imports (both pinned in `pyproject.toml` and installed in the images, so it is on by default).
 
-On the Hopper fallback, loaded models with 128-wide BF16 key gradients and 16 or 32 value heads use prewarmed device-masked gradient stores for 64-token chunks. These stores keep the fallback's slice math and FP32 decay gradient while removing host synchronization from the writes at packed document boundaries.
+On the Hopper fallback, loaded models with 128-wide BF16 key gradients and 16 or 32 value heads use prewarmed device-masked gradient stores for 64-token chunks. These stores remove host synchronization from the writes at packed document boundaries. With the default `highest` FP32 matmul policy and BF16 operands, the slice’s GEMMs keep their inputs in BF16 and accumulate to FP32 on the tensor cores. The decay reductions stay in FP32 and the slice keeps the original operand rounding points.
 
 The imports reach the layer through transformers' hub-kernel funnel, whose package resolution attribute-walks a bare package import. `fla` exports nothing at root, so upstream alone silently captures the torch scan, far slower than the kernel.
 
