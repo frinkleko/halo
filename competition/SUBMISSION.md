@@ -15,12 +15,11 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Raw text is encoded in offset-free Rust batches. The existing packer receives the same ordered token IDs and sequence lengths.
+The fast tokenizer encodes raw text in batches and skips character offsets and attention masks when preparing packed rows. The existing packer receives the same ordered token IDs and sequence lengths.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+The complete pinned FineWeb-Edu sample went from **2,823.4 to 4,105.1 rows/s (1.4539×)** across four interleaved pairs on 16 CPU cores of an H100 host. All reference checks passed. The ordered packed IDs and sequence lengths agree in the separate cold replay. [Reference report](evidence/gemma-data-processing-h100/report.txt)
 
 ## How to reproduce
 
@@ -28,7 +27,7 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Run in the public Halo Hopper image on a node with 16 CPU cores available. The slower independently timed cold command completed within 1.52 minutes. [Cold receipts and test results](evidence/gemma-data-processing-h100)
 
 ## What it builds on
 
@@ -36,7 +35,7 @@ python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-proce
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The result measures the packed raw-text preparation stage for this tokenizer and dataset.
 
 ## Acknowledgment
 
