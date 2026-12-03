@@ -1,0 +1,22 @@
+{
+  "repo": "/Users/xshen332/hub/halo-competition-prep/worktrees/nemotron-data-processing-db5",
+  "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "head": "234ec4cd072b2a128805c90fdfaf00a4eabf6408",
+  "row": "nemotron-3.5-lightning-data-processing-cpu16",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "points": "all",
+  "gpu": "h100:1",
+  "cpus": 16,
+  "repeats": 3,
+  "time": "00:22:00",
+  "gpu_test": "",
+  "cpu_test": "tests/cpu/conventions",
+  "incremental_base": "",
+  "operator_only": false,
+  "cold_measure": true,
+  "partial_cold_measure": false,
+  "reproduction_proof": false,
+  "paired_proof": false,
+  "exclude_node": "",
+  "env": ""
+}

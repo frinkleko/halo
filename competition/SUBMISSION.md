@@ -21,6 +21,8 @@ Batch raw text through the fast tokenizer during packed data preparation. Skip c
 
 The complete pinned FineWeb-Edu sample went from **3,811.3 to 5,600.4 rows/s (1.4694×)** over five interleaved pairs on 16 CPU cores of an H100 host. The reference checks passed for every run, with identical ordered token IDs and sequence lengths. The measurement uses the host CPUs and the public Halo Hopper image. [Official report](evidence/nemotron-data-processing-h100/report.txt)
 
+Two other allocations reproduced the gain with the same source and kit. [Independent receipts](evidence/nemotron-data-processing-db5/README.md)
+
 ## How to reproduce
 
 ```bash

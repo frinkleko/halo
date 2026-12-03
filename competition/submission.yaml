@@ -31,10 +31,10 @@ track: "opt-nemotron"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Batch the Nemotron packed-text tokenizer"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Batch text in the fast tokenizer and omit offsets and masks when the packed bake needs ordered token IDs and lengths."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -161,8 +161,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/evidence/nemotron-data-processing-h100"]
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+artifacts: ["competition/evidence/nemotron-data-processing-h100", "competition/evidence/nemotron-data-processing-db5"]
+agents: [{name: "Codex", model: "GPT-6"}]
 notes: ""           # free form: anything else the judges should know
 limitations: "Measures only packed-text data preparation. The benchmark uses 16 host CPU cores on one H100 node and performs no GPU work."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
