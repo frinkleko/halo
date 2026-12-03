@@ -1,0 +1,44 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "aa05d4b156749b6e67f2f4397f93b34a61f180bc"
+  },
+  "status": "pass",
+  "attempts": 6,
+  "parity": {},
+  "workloads": {
+    "mistral-full-ep2-load-with-page-eviction-requested": {
+      "metric": "max_rank_seconds",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 1.8381621417971905,
+        "2": 2.454984768358997
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 2,
+        "median": 2.1465734550780935,
+        "mad": 0.3084113132809032,
+        "min": 1.8381621417971905,
+        "p95": 2.4241436370309066,
+        "max": 2.454984768358997
+      },
+      "baseline": {
+        "samples": 2,
+        "median": 56.67192676733248,
+        "mad": 0.06555709731765091,
+        "min": 56.60636967001483,
+        "p95": 56.73092815491837,
+        "max": 56.73748386465013
+      },
+      "candidate": {
+        "samples": 2,
+        "median": 26.95311268349178,
+        "mad": 3.841977903386578,
+        "min": 23.111134780105203,
+        "p95": 30.410892796539702,
+        "max": 30.79509058687836
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 20:56:10
+Job ID:    7495109
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-02T20:56:11-05:00 installing Apptainer
+2026-12-02T20:56:27-05:00 pulling pinned Halo image
+2026-12-02T20:56:27-05:00 copying cached pinned SIF
+/tmp/halo-prep-7495109.rOzEvc/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-02T20:56:47-05:00 running Halo experiment
+prepare-download-pinned-mistral-fp8-release-00-baseline 2026-12-03T01:56:48.122+00:00
+prepare-download-pinned-mistral-fp8-release-00-baseline pass 242.55s
+prepare-shipped-mistral-bf16-checkpoint-converter-00-baseline 2026-12-03T02:00:50.680+00:00
+prepare-shipped-mistral-bf16-checkpoint-converter-00-baseline pass 1174.94s
+measure-mistral-full-ep2-load-with-page-eviction-requested-01-baseline 2026-12-03T02:20:25.647+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-01-baseline pass 84.07s
+measure-mistral-full-ep2-load-with-page-eviction-requested-01-candidate 2026-12-03T02:21:49.728+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-01-candidate pass 53.68s
+measure-mistral-full-ep2-load-with-page-eviction-requested-02-candidate 2026-12-03T02:22:43.411+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-02-candidate pass 49.83s
+measure-mistral-full-ep2-load-with-page-eviction-requested-02-baseline 2026-12-03T02:23:33.244+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-02-baseline pass 83.81s
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 21:25:09
+Job ID:        7495109
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=32,gres/gpu:h200=2,mem=180G,node=1
+Rsrc Used:     cput=15:28:00,vmem=0,walltime=00:29:00,mem=188699540K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-015-30-0
+---------------------------------------

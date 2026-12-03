@@ -54,11 +54,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "bash -c 'PYTHONPATH=\"$PWD\" CUDA_DEVICE_MAX_CONNECTIONS=1 torchrun --standalone --nproc-per-node=2 \"$MISTRAL_LOAD_PROBE\" load \"$(mktemp)\" \"$MISTRAL_LOAD_CHECKPOINT\"'"
   config: ""        # path of the configuration it uses, if any
   gpus: 2
   hardware: "H200"
-  minutes: null     # how long the command takes on that hardware
+  minutes: 1.401
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -160,7 +160,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: ["competition/evidence/mistral-native-fp8-ep2"]
 agents: [{name: "Codex", model: "GPT-6"}]
 notes: "Median paired speedup 1.8000x; all three pairs improved."
-limitations: "Load-only custom benchmark on two H200s. The complete cold reproduction budget is pending."
+limitations: "Load-only custom benchmark on two H200s. The four-launch cold reproduction took 29 minutes including the one-time download and stock conversion."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

@@ -1,0 +1,20 @@
+{
+  "max_rank_seconds": 23.111134780105203,
+  "ranks": [
+    {
+      "seconds": 23.111134780105203,
+      "peak_allocated_bytes": 126068201984,
+      "peak_reserved_bytes": 126204510208,
+      "tokenizer": "c78bdb1b52bc213ded00b9643e89e9d79f047bf02b21a46f8361aee4c4cbc66e"
+    },
+    {
+      "seconds": 23.11100811511278,
+      "peak_allocated_bytes": 126068201984,
+      "peak_reserved_bytes": 126204510208,
+      "tokenizer": "c78bdb1b52bc213ded00b9643e89e9d79f047bf02b21a46f8361aee4c4cbc66e"
+    }
+  ],
+  "source": "mistralai/Mistral-Small-4-119B-2603",
+  "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+  "requested_page_eviction": true
+}

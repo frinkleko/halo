@@ -15,7 +15,7 @@ Full checkpoint load on two H200s dropped from **59.05 to 32.81 seconds**, a **1
 
 ## Reproduction
 
-Use the pinned release and run the attached same-allocation load plan in the Hopper image. The plan stages the BF16 conversion for stock, checks the full tensor digests and preserves the six measured launches. [Plan and scripts](evidence/mistral-native-fp8-ep2)
+In the Hopper image, stage the benchmark script at a path outside both checkouts. Download the shards named by the pinned public index once and prepare the stock BF16 source with Halo's offline converter. Set `MISTRAL_LOAD_PROBE` to the staged script and `MISTRAL_LOAD_CHECKPOINT` to the BF16 directory on stock or the FP8 directory on the candidate. The full clean-cache run reproduced four loads in **29 minutes**, including setup and conversion. [Clean-cache plan and receipts](evidence/mistral-native-fp8-ep2/reproduction)
 
 ## Acknowledgment
 
