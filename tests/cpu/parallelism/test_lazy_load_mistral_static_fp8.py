@@ -12,11 +12,13 @@ from transformers import Mistral4Config, Mistral4ForCausalLM
 from halo.checkpoint.tools.fp8_dequant import static_fp8_rules
 from halo.kernels.lowp.frozen_bank import build_frozen_banks
 from halo.model_loading.lazy_safetensors.materialization import SafetensorsWeightLoader
+from halo.model_loading.parallel import ep as ep_loading
 from halo.model_loading.parallel.frozen_experts import (
     apply_frozen_bank_slots,
     reject_packed_release_without_frozen_experts,
 )
 from halo.model_loading.parallel.lazy_plan import LAZY_QUANTIZED, lazy_load_blocker, lazy_load_prologue
+from halo.model_loading.parallel.model_source import ModelSource
 from halo.models.moe.family_specs import MISTRAL4
 from tests.common.models import TINY_MISTRAL4_CONFIG
 
@@ -112,6 +114,32 @@ def test_other_parallel_paths_refuse_native_static_fp8(checkpoint):
 def test_static_release_still_loads_without_frozen_experts(checkpoint):
     path, _ = checkpoint
     reject_packed_release_without_frozen_experts(Mistral4Config.from_pretrained(path))
+
+
+@pytest.mark.parametrize("frozen", (False, True))
+def test_ep_entry_dispatches_static_fp8_to_the_lazy_loader(checkpoint, monkeypatch, frozen):
+    path, _ = checkpoint
+    ep_config = SimpleNamespace(ep_size=2)
+    source = ModelSource(str(path), None, str(path))
+    pc = SimpleNamespace(
+        ep_config=lambda: ep_config,
+        ep_lazy_loading=True,
+        fp32_non_ep_params=False,
+        frozen_quantized_experts=frozen,
+        is_expert_tp_mode=False,
+        is_tp_mode=False,
+        is_cp_mode=False,
+    )
+    result = object()
+
+    def lazy_load(location, layout, *, frozen_quantized_experts, **_):
+        assert location == str(path) and layout is ep_config
+        assert frozen_quantized_experts is frozen
+        return result
+
+    monkeypatch.setattr(ep_loading, "load_ep_model_lazy", lazy_load)
+    monkeypatch.setattr(ep_loading, "timed_global_load", lambda family, mode, fn: fn())
+    assert ep_loading.load_ep_model(source, pc, None, {}, preserve_checkpoint_precision=False) is result
 
 
 @pytest.mark.parametrize("rank", (0, 1))

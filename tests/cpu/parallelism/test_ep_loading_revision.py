@@ -34,6 +34,9 @@ def _ep_pc(**overrides) -> SimpleNamespace:
         "ep_lazy_loading": True,
         "fp32_non_ep_params": False,
         "frozen_quantized_experts": False,
+        "is_expert_tp_mode": False,
+        "is_tp_mode": False,
+        "is_cp_mode": False,
     }
     return SimpleNamespace(**{**fields, "max_concurrent_loading": 1, **overrides})
 

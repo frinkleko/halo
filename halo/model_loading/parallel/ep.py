@@ -270,6 +270,12 @@ def load_ep_model(
     # First: ep_config() builds the EP groups on every rank, which no per-rank filesystem probe may precede.
     ep_config = pc.ep_config()
     main = is_global_main_process()
+    allow_mistral_static_fp8 = (
+        source.random_init_seed is None
+        and pc.ep_lazy_loading
+        and ep_config.ep_size > 1
+        and not (pc.is_expert_tp_mode or pc.is_tp_mode or pc.is_cp_mode)
+    )
     if source.random_init_seed is not None:
         blocker = None if pc.ep_lazy_loading else "ep_lazy_loading_off"
         blocker = blocker or random_init_blocker(from_pretrained_kwargs["config"])
@@ -296,8 +302,7 @@ def load_ep_model(
     elif agree_lazy_load(
         source,
         frozen_quantized_experts=pc.frozen_quantized_experts,
-        allow_mistral_static_fp8=ep_config.ep_size > 1
-        and not (pc.is_expert_tp_mode or pc.is_tp_mode or pc.is_cp_mode or pc.frozen_quantized_experts),
+        allow_mistral_static_fp8=allow_mistral_static_fp8,
     ):
         if main:
             logger.info(f"[Rank 0] Using lazy safetensors loader from {source.local_dir}")
@@ -320,7 +325,11 @@ def load_ep_model(
         if not has_whole_model_weight_file(source.local_dir, safetensors_only=True):
             fallback_reason, log = "no_safetensors", logger.warning
         else:
-            blocker = lazy_load_blocker(source.local_dir, frozen_quantized_experts=pc.frozen_quantized_experts)
+            blocker = lazy_load_blocker(
+                source.local_dir,
+                frozen_quantized_experts=pc.frozen_quantized_experts,
+                allow_mistral_static_fp8=allow_mistral_static_fp8,
+            )
             fallback_reason, log = blocker or LAZY_NESTED_EXPERT_KEYS, logger.info
         if pc.frozen_quantized_experts:
             raise ValueError(
