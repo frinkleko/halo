@@ -11,7 +11,7 @@ from halo.kernels.lowp import dequant_triton
 # e2m1 codes 0..15, low nibble first, bit 3 the sign.
 _E2M1 = (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, -0.0, -0.5, -1.0, -1.5, -2.0, -3.0, -4.0, -6.0)
 # (experts, rows, K, global-scale groups); 0 groups is a per-expert ``[E]`` global.
-_CASES = ((3, 8, 256, 0), (3, 8, 256, 1), (3, 8, 256, 2), (2, 8, 512, 4))
+_CASES = ((3, 8, 256, 0), (3, 8, 256, 1), (3, 8, 256, 2), (2, 8, 512, 4), (2, 8, 1152, 0))
 
 
 @triton.jit
