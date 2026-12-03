@@ -1,0 +1,124 @@
+{
+  "description": "Same-allocation full Mistral Small 4 EP2 checkpoint loading. Stock starts from the shipped BF16 conversion; native loading starts from the identical source release. Load timings, allocation peaks, exact per-rank parameter digests, and conversion time are distinct.",
+  "kind": "Full checkpoint load",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "download-pinned-mistral-fp8-release",
+      "parser": "json",
+      "timeout_s": 1500,
+      "argv": [
+        "python",
+        "/assets/mistral-full-weight-load.py",
+        "download",
+        "/pilot/input/mistral-fp8",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "env": {
+        "HF_HUB_DISABLE_XET": "1"
+      }
+    },
+    {
+      "name": "shipped-mistral-bf16-checkpoint-converter",
+      "parser": "exit",
+      "timeout_s": 2400,
+      "argv": [
+        "python",
+        "scripts/before_training/convert_mistral4_bf16.py",
+        "--model_id",
+        "/pilot/input/mistral-fp8",
+        "--output_dir",
+        "/pilot/input/mistral-bf16"
+      ]
+    }
+  ],
+  "correctness": [
+    {
+      "name": "mistral-full-ep2-parameter-checksums",
+      "argv": [
+        "torchrun",
+        "--standalone",
+        "--nproc-per-node=2",
+        "/assets/mistral-full-weight-load.py",
+        "load",
+        "${RESULT_DIR}/metrics.json",
+        "--hash"
+      ],
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "/pilot/input/mistral-bf16"
+          ]
+        },
+        "candidate": {
+          "append_argv": [
+            "/pilot/input/mistral-fp8"
+          ]
+        }
+      },
+      "timeout_s": 560,
+      "parser": "json",
+      "env": {
+        "NCCL_IB_DISABLE": "1",
+        "NCCL_NET": "Socket",
+        "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+        "OMP_NUM_THREADS": "8",
+        "HALO_DATA_ROOT": "/pilot/cache/halo-data"
+      },
+      "parity": {
+        "rank0_sha128": {
+          "atol": 0,
+          "rtol": 0
+        },
+        "rank1_sha128": {
+          "atol": 0,
+          "rtol": 0
+        },
+        "rank0_bytes": {
+          "atol": 0,
+          "rtol": 0
+        },
+        "rank1_bytes": {
+          "atol": 0,
+          "rtol": 0
+        }
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "mistral-full-ep2-load-with-page-eviction-requested",
+      "argv": [
+        "torchrun",
+        "--standalone",
+        "--nproc-per-node=2",
+        "/assets/mistral-full-weight-load.py",
+        "load",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "/pilot/input/mistral-bf16"
+          ]
+        },
+        "candidate": {
+          "append_argv": [
+            "/pilot/input/mistral-fp8"
+          ]
+        }
+      },
+      "timeout_s": 560,
+      "parser": "json",
+      "env": {
+        "NCCL_IB_DISABLE": "1",
+        "NCCL_NET": "Socket",
+        "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+        "OMP_NUM_THREADS": "8",
+        "HALO_DATA_ROOT": "/pilot/cache/halo-data"
+      },
+      "metric": "max_rank_seconds",
+      "direction": "lower"
+    }
+  ]
+}

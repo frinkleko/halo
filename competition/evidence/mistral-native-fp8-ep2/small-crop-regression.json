@@ -1,0 +1,45 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "68f5f99979a3b5ab1cf2ed23c078cdbb0bfa2c15"
+  },
+  "status": "pass",
+  "attempts": 8,
+  "parity": {},
+  "workloads": {
+    "mistral-native-real-fp8-ep2": {
+      "metric": "median_slowest_rank_ms",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 0.6932399293652455,
+        "2": 0.6809607574751779,
+        "3": 0.6813979577205347
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 0.6813979577205347,
+        "mad": 0.0004372002453567614,
+        "min": 0.6809607574751779,
+        "p95": 0.6920557322007744,
+        "max": 0.6932399293652455
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 1.644175499677658,
+        "mad": 0.0014291144907474518,
+        "min": 1.6427463851869106,
+        "p95": 1.650098362006247,
+        "max": 1.6507564578205347
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 2.4123950861394405,
+        "mad": 0.0005494803190231323,
+        "min": 2.3812195286154747,
+        "p95": 2.4128896184265614,
+        "max": 2.4129445664584637
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "commits": {
+    "baseline": "65a4fa0bb0c45a475ff615d0eca736588af18eef",
+    "candidate": "65a4fa0bb0c45a475ff615d0eca736588af18eef"
+  },
+  "status": "pass",
+  "attempts": 15,
+  "parity": {},
+  "workloads": {
+    "reference-vs-eager-rank-fp8": {
+      "metric": "warm_median_ms",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 2.4404999739689006,
+        "2": 2.403366274627148,
+        "3": 2.2995052799868256
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 2.403366274627148,
+        "mad": 0.03713369934175281,
+        "min": 2.2995052799868256,
+        "p95": 2.4367866040347255,
+        "max": 2.4404999739689006
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 95.487678,
+        "mad": 3.3275880000000058,
+        "min": 92.16009,
+        "p95": 99.7633917,
+        "max": 100.238471
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 40.078225,
+        "mad": 0.9519480000000016,
+        "min": 39.126277,
+        "p95": 41.5445995,
+        "max": 41.70753
+      }
+    },
+    "reference-vs-fused-rank-fp8": {
+      "metric": "warm_median_ms",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 2.377764816976876,
+        "2": 2.7117242687766603,
+        "3": 1.9363936522840939
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 2.377764816976876,
+        "mad": 0.33395945179978437,
+        "min": 1.9363936522840939,
+        "p95": 2.678328323596682,
+        "max": 2.7117242687766603
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 102.797728,
+        "mad": 0.5966249999999889,
+        "min": 100.455496,
+        "p95": 103.3346905,
+        "max": 103.394353
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 43.232925,
+        "mad": 5.104286999999999,
+        "min": 38.128638,
+        "p95": 51.0131514,
+        "max": 51.877621
+      }
+    }
+  }
+}

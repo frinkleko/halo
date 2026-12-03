@@ -1,0 +1,76 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "aa05d4b156749b6e67f2f4397f93b34a61f180bc"
+  },
+  "status": "pass",
+  "attempts": 10,
+  "parity": {
+    "mistral-full-ep2-parameter-checksums": {
+      "rank0_sha128": {
+        "baseline": 244159120227766783251550466380254371434,
+        "candidate": 244159120227766783251550466380254371434,
+        "absolute_error": 0,
+        "limit": 0,
+        "pass": true
+      },
+      "rank1_sha128": {
+        "baseline": 126131530330696994465394576905932736152,
+        "candidate": 126131530330696994465394576905932736152,
+        "absolute_error": 0,
+        "limit": 0,
+        "pass": true
+      },
+      "rank0_bytes": {
+        "baseline": 122838480896,
+        "candidate": 122838480896,
+        "absolute_error": 0,
+        "limit": 0,
+        "pass": true
+      },
+      "rank1_bytes": {
+        "baseline": 122838480896,
+        "candidate": 122838480896,
+        "absolute_error": 0,
+        "limit": 0,
+        "pass": true
+      }
+    }
+  },
+  "workloads": {
+    "mistral-full-ep2-load-with-page-eviction-requested": {
+      "metric": "max_rank_seconds",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 1.8000360350150075,
+        "2": 2.558618735418168,
+        "3": 1.5791344382648718
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.8000360350150075,
+        "mad": 0.22090159675013576,
+        "min": 1.5791344382648718,
+        "p95": 2.482760465377852,
+        "max": 2.558618735418168
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 59.0528714871034,
+        "mad": 5.711420411244035,
+        "min": 52.57677353313193,
+        "p95": 64.19314985722303,
+        "max": 64.76429189834744
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 32.80649405810982,
+        "mad": 0.48818450700491667,
+        "min": 25.312208889052272,
+        "p95": 33.24586011441424,
+        "max": 33.29467856511474
+      }
+    }
+  }
+}
