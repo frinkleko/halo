@@ -10,13 +10,22 @@ from collections.abc import Callable, Mapping
 from typing import ClassVar
 
 import torch
+import torch.distributed as dist
+from torch import nn
 
 from halo.distributed.expert_parallel.config import EPConfig
 from halo.models.introspection.param_roles import persistent_buffers
+from halo.models.kernel_warmups import register_kernel_warmup
 from halo.models.moe.expert_layout import ExpertLayout, to_hub_expert_tensors
 from halo.models.moe.expert_lora_spec import expert_lora_delta
-from halo.models.moe.family_specs import MoEFamilySpec
-from halo.runtime.collectives import all_gather_cat, gather_cat_to_rank, group_holds_rank
+from halo.models.moe.family_specs import GPT_OSS, MoEFamilySpec
+from halo.runtime.collectives import (
+    all_gather_cat,
+    gather_cat_to_rank,
+    gather_interleaved_pairs_to_rank,
+    group_holds_rank,
+    warm_interleaved_gather,
+)
 from halo.runtime.dtensor import full_cpu_tensor, materialize_dtensor
 from halo.runtime.ranks import get_global_rank
 
@@ -61,6 +70,7 @@ class EPGatherMixin:
     _expert_lora_attrs: frozenset[str]
     _base_expert_named_params: Callable[[], list]
     expert_named_params: Callable[[], list]
+    _gate_up_gather_vote: torch.Tensor | None = None
 
     # The axis expert TP shards each runtime attribute along; ``down_proj_bias`` stays whole on expert-TP rank 0.
     EXPERT_TP_SHARD_DIMS: ClassVar[Mapping[str, int]] = {
@@ -72,12 +82,18 @@ class EPGatherMixin:
     }
 
     def gather_expert_tensors(
-        self, local: Mapping[str, torch.Tensor], *, retain: bool = True, dst: int | None = None
+        self,
+        local: Mapping[str, torch.Tensor],
+        *,
+        retain: bool = True,
+        dst: int | None = None,
+        pack_gate_up: bool = False,
     ) -> dict:
         """COLLECTIVE over the expert-TP and dispatch-EP groups. ``local`` (this rank's tensors by runtime attribute,
         matmul convention) with every expert and expert-TP shard, in ``local``'s order; ``{}`` without ``retain``.
         With ``dst`` (a global rank) only that rank receives, and a rank outside the EP group holding it joins
         nothing; within it the expert-TP shards still gather across their group.
+        ``pack_gate_up`` lets an eligible forwarding gather produce the interleaved hub bank directly.
 
         Only a retaining rank holds earlier attributes through a later receive, so it is the rank that runs out. It
         drops them and joins the collective anyway, raising past the last one, so its peers never pair with the wrong
@@ -100,7 +116,27 @@ class EPGatherMixin:
                 return collective(False)
 
         group, ep_size = self.ep_config.dispatch_ep_group, self.ep_config.ep_size
+        handled = set()
+        if pack_gate_up and self._gate_up_gather_vote is not None and dst is not None and group_holds_rank(group, dst):
+            names = [("gate_proj_gmm", "up_proj_gmm", "gate_up_proj")]
+            if "gate_proj_gmm_bias" in local or "up_proj_gmm_bias" in local:
+                names.append(("gate_proj_gmm_bias", "up_proj_gmm_bias", "gate_up_proj_bias"))
+            pairs = tuple((local[gate], local[up]) for gate, up, _ in names if gate in local and up in local)
+            packed = gather_interleaved_pairs_to_rank(
+                pairs if len(pairs) == len(names) else (),
+                group,
+                dst=dst,
+                receive=retain,
+                vote=self._gate_up_gather_vote,
+            )
+            if packed is not None:
+                handled.update(attr for gate, up, _ in names for attr in (gate, up))
+                gathered.update((names[i][2], tensor) for i, tensor in enumerate(packed))
+            del packed
+
         for attr, tensor in local.items():
+            if attr in handled:
+                continue
             if attr in self.EXPERT_TP_SHARD_DIMS:
                 dim = self.EXPERT_TP_SHARD_DIMS[attr]
                 tensor = in_step(
@@ -158,7 +194,9 @@ class EPGatherMixin:
                     lora_b = materialize_dtensor(getattr(self, f"{attr}_lora_B").data)
                     delta = expert_lora_delta(lora_a, lora_b, self.expert_lora_scaling)
                     local[attr] = (local[attr].float() + delta).to(local[attr].dtype)
-            gathered = self.gather_expert_tensors(local, retain=retain, dst=dst)
+            gathered = self.gather_expert_tensors(
+                local, retain=retain, dst=dst, pack_gate_up=torch.device(device).type == "cuda"
+            )
             del local
             ready = None
             if stream is not None:
@@ -201,3 +239,29 @@ class EPGatherMixin:
             else:
                 materialize_dtensor(tensor.data)  # the same collective, without the host copy
         return gathered
+
+
+def _warm_gptoss_interleaved_export(model: nn.Module) -> None:
+    warmed = set()
+    for layer in model.modules():
+        if (
+            not isinstance(layer, EPGatherMixin)
+            or layer.FAMILY is not GPT_OSS
+            or layer.ep_config.ep_size != 2
+            or layer.expert_tp_size != 1
+            or not dist.is_initialized()
+            or dist.get_backend(layer.ep_config.dispatch_ep_group) != dist.Backend.NCCL
+        ):
+            continue
+        gate = getattr(layer, "gate_proj_gmm", None)
+        if gate is None or gate.dtype != torch.bfloat16 or not gate.is_cuda:
+            continue
+        if gate.device not in warmed:
+            warm_interleaved_gather(gate.device)
+            warmed.add(gate.device)
+        # Available before either rank tries to reserve the send/receive buffer.
+        if layer._gate_up_gather_vote is None:
+            layer._gate_up_gather_vote = torch.empty((), dtype=torch.int32, device=gate.device)
+
+
+register_kernel_warmup(_warm_gptoss_interleaved_export)

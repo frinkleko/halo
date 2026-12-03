@@ -2,12 +2,15 @@
 
 import functools
 import itertools
+import logging
 import pickle
 from collections.abc import Callable, Iterator
 from typing import Any, TypeVar
 
 import torch
 import torch.distributed as dist
+import triton
+import triton.language as tl
 
 from halo.env import nccl_timeout
 from halo.hardware import current_device
@@ -17,6 +20,8 @@ from halo.runtime.ranks import has_process_group, is_multi_rank_run
 _NCCL_UNSUPPORTED_DTYPES = (torch.int16, torch.uint16)
 # Per-round bytes :func:`gather_on_rank0` holds on each rank's collective device; a larger gather takes more rounds.
 _GATHER_WINDOW_BYTES = 64 * 1024 * 1024
+
+logger = logging.getLogger(__name__)
 
 _Combined = TypeVar("_Combined")
 
@@ -216,6 +221,102 @@ def _broadcast_remote_shard(
     for start in range(0, size, _GATHER_WINDOW_BYTES):
         count = min(size - start, _GATHER_WINDOW_BYTES)
         dist.broadcast(wire.narrow(0, 0 if discarding else start, count), src=src, group=group)
+
+
+@triton.jit(
+    do_not_specialize=["length"],
+    do_not_specialize_on_alignment=["gate", "up", "target"],
+)
+def _interleave_bf16(gate, up, target, length, block: tl.constexpr):
+    lane = tl.program_id(0) * block + tl.arange(0, block)
+    present = lane < length
+    gate_bits = tl.load(gate + lane, present, other=0).to(tl.uint32)
+    up_bits = tl.load(up + lane, present, other=0).to(tl.uint32)
+    tl.store(target + lane, gate_bits | (up_bits << 16), present)
+
+
+def _write_interleave(gate: torch.Tensor, up: torch.Tensor, target: torch.Tensor) -> None:
+    block = 4096
+    length = target.numel()
+    _interleave_bf16[(triton.cdiv(length, block),)](gate, up, target, length, block, num_warps=8)
+
+
+def warm_interleaved_gather(device: torch.device) -> None:
+    """Load the device's interleaving kernel before any gather can be issued."""
+    source = torch.empty(32, dtype=torch.uint16, device=device)
+    target = torch.empty(source.shape, dtype=torch.uint32, device=device)
+    _write_interleave(source, source, target)
+
+
+def _interleave_buffers(pairs, device, window, retain):
+    if retain:
+        outputs = tuple(
+            gate.new_empty((gate.shape[0] * 2, *gate.shape[1:-1], gate.shape[-1] * 2)) for gate, _ in pairs
+        )
+        return outputs, None
+    return (), torch.empty(window, dtype=torch.uint32, device=device)
+
+
+@functools.cache
+def _warn_interleave_fallback() -> None:
+    logger.warning("A rank could not prepare its bounded interleave buffers. Using the ordinary EP2 gather.")
+
+
+def gather_interleaved_pairs_to_rank(
+    pairs: tuple[tuple[torch.Tensor, torch.Tensor], ...],
+    group: dist.ProcessGroup | None,
+    *,
+    dst: int,
+    receive: bool,
+    vote: torch.Tensor,
+) -> tuple[torch.Tensor, ...] | None:
+    """COLLECTIVE on a two-rank NCCL group. Interleave BF16 pairs into the receiver's final tensors in group-rank
+    order. Both ranks supply the same pair count and shapes. The peer reuses one byte window across pairs.
+    A preallocated scalar `vote` lets both ranks return None before sending if either cannot prepare its buffers.
+    On success only the retaining rank gets the tensors."""
+    group = dist.group.WORLD if group is None else group
+    position = dist.get_group_rank(group, dst)
+    src = dist.get_global_rank(group, 1 - position)
+    rank = dist.get_rank()
+    retain = receive and rank == dst
+    fits = bool(pairs) and all(
+        gate.ndim >= 2
+        and gate.shape == up.shape
+        and gate.numel() > 0
+        and all(t.dtype == torch.bfloat16 and t.device == vote.device and t.is_contiguous() for t in (gate, up))
+        for gate, up in pairs
+    )
+    outputs: tuple[torch.Tensor, ...] = ()
+    scratch = None
+    if fits:
+        window = min(_GATHER_WINDOW_BYTES // 4, max(gate.numel() for gate, _ in pairs))
+        try:
+            outputs, scratch = _interleave_buffers(pairs, vote.device, window, retain)
+        except torch.cuda.OutOfMemoryError:
+            fits = False
+    vote.fill_(not fits)
+    dist.all_reduce(vote, op=dist.ReduceOp.MAX, group=group)
+    if vote.item():
+        _warn_interleave_fallback()
+        return None
+
+    for i, (gate, up) in enumerate(pairs):
+        gate = gate.view(torch.uint16).view(-1)
+        up = up.view(torch.uint16).view(-1)
+        length = gate.numel()
+        if retain:
+            slots = outputs[i].view(torch.uint32).view(2, length)
+            _write_interleave(gate, up, slots[position])
+            wire = slots[1 - position]
+        else:
+            wire = scratch
+        for start in range(0, length, window):
+            stop = min(start + window, length)
+            piece = wire[start:stop] if retain else wire[: stop - start]
+            if rank == src:
+                _write_interleave(gate[start:stop], up[start:stop], piece)
+            dist.broadcast(piece.view(torch.uint8), src=src, group=group)
+    return outputs
 
 
 def gather_cat_to_rank(

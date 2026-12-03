@@ -108,6 +108,11 @@ k+1's gather is issued on a side stream before layer k is forwarded (`HALO_WEIGH
 for strictly in turn), in the same collective order on every rank. Each layer ahead keeps one more assembled layer on
 the forwarding GPU. Gathered checkpoint saves keep the all-rank gather.
 
+On the two-rank NCCL GPT-OSS path with de-interleaved BF16 experts, the forwarding rank assembles the gate and up
+tensors directly in the hub layout. The peer writes one window at a time, reusing up to 64 MiB for both weights and
+biases. Both ranks agree on buffer readiness before sending a window and fall back together if either cannot
+prepare its buffers. The load-time warm-up compiles the interleave before a push can use it.
+
 The forwarding rank's peak during a sync is the assembled EP layer being sent (about 13 GB for one 397B
 layer, and the same again for the layer issued ahead), plus the snapshot of the chunk being sent and the engine path's
 staged copy of it. Each of the last two is the size of that chunk: SGLang's arena, grown to the largest chunk, or
