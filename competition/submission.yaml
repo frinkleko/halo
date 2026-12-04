@@ -31,10 +31,10 @@ track: "opt-meta"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Fuse frozen residual normalization in Muse Glimmer training"
+title: "Compact saved state for frozen Glimmer residual normalization"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Fuse the centered post-attention norm, residual addition and pre-MLP norm with the original BF16 boundaries on single-rank Hopper."
+description: "Keep the original eager reductions around the attention residual with one compact autograd tape and operation-ordered gradients."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it

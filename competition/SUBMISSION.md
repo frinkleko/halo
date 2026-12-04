@@ -8,7 +8,7 @@
 
 ## Change
 
-Fuse the frozen centered norm after attention, its residual addition and the centered norm before the MLP on single-rank Hopper. The kernel preserves the FP32 reductions and the original BF16 boundaries.
+Use a compact autograd tape for the frozen centered norms around the attention residual on single-rank Hopper. The forward keeps the stock eager reductions. The backward keeps their FP32 operation order and reuses temporary buffers.
 
 ## Result
 

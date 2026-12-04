@@ -9,7 +9,10 @@ import torch
 from peft import LoraConfig, get_peft_model
 from torch.utils.checkpoint import checkpoint
 from transformers import MuseGlimmerTextConfig
-from transformers.models.muse_glimmer.modeling_muse_glimmer import MuseGlimmerTextDecoderLayer
+from transformers.models.muse_glimmer.modeling_muse_glimmer import (
+    MuseGlimmerTextCenteredRMSNorm,
+    MuseGlimmerTextDecoderLayer,
+)
 
 from halo.model_loading.finalization import finalize_loaded_model
 from halo.models.families import muse_glimmer
@@ -25,6 +28,28 @@ def _compare(expected, actual, *, exact=False):
     relative_l2 = float((actual.float() - wanted).norm() / wanted.norm().clamp_min(1e-12))
     assert relative_l2 < 2e-4, relative_l2
     return relative_l2
+
+
+def _exercise_exact_pair(device, width):
+    torch.manual_seed(42131)
+    config = MuseGlimmerTextConfig(hidden_size=width)
+    post, pre = (
+        MuseGlimmerTextCenteredRMSNorm(config).to(device=device, dtype=torch.bfloat16).requires_grad_(False)
+        for _ in range(2)
+    )
+    for norm in (post, pre):
+        norm.weight.copy_(torch.randn_like(norm.weight) * 0.17)
+    values, residual = (
+        torch.randn((142, width), dtype=torch.bfloat16, device=device, requires_grad=True) for _ in range(2)
+    )
+    summed = residual + post(values)
+    expected = summed, pre(summed)
+    actual = muse_glimmer.frozen_sandwich_norm(values, residual, post.weight, pre.weight, post.eps, pre.eps)
+    dy = torch.randn_like(summed), (summed.detach().float() / (1.0 + pre.weight.float())).bfloat16()
+    expected_grads = torch.autograd.grad(expected, (values, residual), dy)
+    actual_grads = torch.autograd.grad(actual, (values, residual), dy)
+    for a, b in zip((*expected, *expected_grads), (*actual, *actual_grads), strict=True):
+        torch.testing.assert_close(a, b, atol=0, rtol=0)
 
 
 def _exercise(device, metrics, layer_idx, reentrant, freeze):
@@ -105,6 +130,8 @@ def run(ctx):
     if torch.cuda.get_device_capability(ctx.device) != (9, 0):
         return {"checks": {"hopper_kernel_not_applicable": True}}
     checks, metrics = {}, {}
+    for width in (512, 6656):
+        record_check(checks, f"exact eager residual width={width}", partial(_exercise_exact_pair, ctx.device, width))
     for layer, reentrant, freeze in ((0, False, True), (1, False, True), (0, True, True), (0, False, False)):
         record_check(
             checks,
