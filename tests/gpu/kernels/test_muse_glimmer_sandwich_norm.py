@@ -1,0 +1,120 @@
+#!/usr/bin/env python
+"""Exercise the frozen Glimmer sandwich norm through checkpointed decoder LoRA."""
+
+from copy import deepcopy
+from functools import partial
+from unittest.mock import patch
+
+import torch
+from peft import LoraConfig, get_peft_model
+from torch.utils.checkpoint import checkpoint
+from transformers import MuseGlimmerTextConfig
+from transformers.models.muse_glimmer.modeling_muse_glimmer import MuseGlimmerTextDecoderLayer
+
+from halo.model_loading.finalization import finalize_loaded_model
+from halo.models.families import muse_glimmer
+from tests.common.harness import gpu_test_main, record_check
+
+
+def _compare(expected, actual, *, exact=False):
+    if exact:
+        assert torch.equal(expected, actual)
+        return 0.0
+    torch.testing.assert_close(actual, expected, rtol=0.02, atol=0.003)
+    wanted = expected.float()
+    relative_l2 = float((actual.float() - wanted).norm() / wanted.norm().clamp_min(1e-12))
+    assert relative_l2 < 2e-4, relative_l2
+    return relative_l2
+
+
+def _exercise(device, metrics, layer_idx, reentrant, freeze):
+    torch.manual_seed(33749)
+    config = MuseGlimmerTextConfig(
+        hidden_size=512,
+        intermediate_size=1536,
+        num_hidden_layers=2,
+        num_attention_heads=4,
+        num_key_value_heads=2,
+        head_dim=128,
+        sliding_window=31,
+        layer_types=["sliding_attention", "full_attention"],
+    )
+    config._attn_implementation = "sdpa"
+    base = MuseGlimmerTextDecoderLayer(config, layer_idx).to(device=device, dtype=torch.bfloat16)
+    with torch.no_grad():
+        for norm in (base.post_attention_layernorm, base.pre_feedforward_layernorm):
+            norm.weight.copy_(torch.randn_like(norm.weight) * 0.17)
+    candidate = deepcopy(base)
+    for layer in (base, candidate):
+        finalize_loaded_model(layer)
+        assert layer._halo_fused_sandwich_norm
+        layer.gradient_checkpointing = True
+        layer._gradient_checkpointing_func = partial(checkpoint, use_reentrant=reentrant)
+    base._halo_fused_sandwich_norm = False
+    assert set(base.state_dict()) == set(candidate.state_dict())
+    adapters = LoraConfig(
+        r=64,
+        lora_alpha=128,
+        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        init_lora_weights=False,
+    )
+    stock = get_peft_model(base, adapters)
+    optimized = get_peft_model(candidate, adapters)
+    optimized.load_state_dict(stock.state_dict())
+    if not freeze:
+        for layer in (base, candidate):
+            layer.post_attention_layernorm.weight.requires_grad_(True)
+    index = torch.arange(71, device=device)
+    offsets = index[:, None] - index[None, :]
+    allowed = (index[:, None] // 35 == index[None, :] // 35) & (offsets >= 0)
+    if layer_idx == 0:
+        allowed &= offsets < 31
+    mask = torch.zeros_like(allowed, dtype=torch.bfloat16).masked_fill_(~allowed, float("-inf"))[None, None]
+    phase = (index % 35).float()[:, None] * torch.logspace(0, -4, 64, device=device)[None, :]
+    phase = torch.cat((phase, phase), dim=-1)[None].expand(2, -1, -1)
+    rotary = (phase.cos().bfloat16(), phase.sin().bfloat16()) if layer_idx == 0 else None
+    hidden = torch.randn((2, len(index), 512), dtype=torch.bfloat16, device=device, requires_grad=True)
+    upstream = torch.randn_like(hidden)
+    outputs, gradients = [], []
+    with patch.object(muse_glimmer, "frozen_sandwich_norm", wraps=muse_glimmer.frozen_sandwich_norm) as operation:
+        for model in (stock, optimized):
+            output = model(hidden, position_embeddings=rotary, attention_mask=mask)
+            output.backward(upstream)
+            outputs.append(output.detach())
+            gradients.append([hidden.grad, *(p.grad for p in model.parameters() if p.requires_grad)])
+            hidden.grad = None
+        assert operation.call_count == (2 if freeze else 0), operation.call_count
+        with torch.no_grad():
+            torch.testing.assert_close(
+                stock.eval()(hidden, position_embeddings=rotary, attention_mask=mask),
+                optimized.eval()(hidden, position_embeddings=rotary, attention_mask=mask),
+                rtol=0,
+                atol=0,
+            )
+        assert operation.call_count == (2 if freeze else 0), operation.call_count
+    label = f"{layer_idx}_{reentrant}_{freeze}"
+    metrics[f"out_relative_l2_{label}"] = _compare(*outputs, exact=not freeze)
+    assert all(grad is not None for row in gradients for grad in row)
+    metrics[f"max_gradient_relative_l2_{label}"] = max(
+        _compare(expected, actual, exact=not freeze) for expected, actual in zip(*gradients, strict=True)
+    )
+
+
+@gpu_test_main(exact_world_size=1)
+def run(ctx):
+    if torch.cuda.get_device_capability(ctx.device) != (9, 0):
+        return {"checks": {"hopper_kernel_not_applicable": True}}
+    checks, metrics = {}, {}
+    for layer, reentrant, freeze in ((0, False, True), (1, False, True), (0, True, True), (0, False, False)):
+        record_check(
+            checks,
+            f"layer={layer} reentrant={reentrant} frozen_norms={freeze}",
+            lambda layer=layer, reentrant=reentrant, freeze=freeze: _exercise(
+                ctx.device, metrics, layer, reentrant, freeze
+            ),
+        )
+    return {"checks": checks, "metrics": metrics}
+
+
+if __name__ == "__main__":
+    run()
