@@ -19,6 +19,12 @@ A second three-pair job timed the load through the first synchronized text logit
 
 In the Hopper image, stage the benchmark script at a path outside both checkouts. Download the shards named by the pinned public index once and prepare the stock BF16 source with Halo's offline converter. Set `MISTRAL_LOAD_PROBE` to the staged script and `MISTRAL_LOAD_CHECKPOINT` to the BF16 directory on stock or the FP8 directory on the candidate. The full clean-cache run reproduced four loads in **29 minutes**, including setup and conversion. [Clean-cache plan and receipts](evidence/mistral-native-fp8-ep2/reproduction)
 
+The helper runs the same download, stock conversion and four-load order on two H200s. Mount both clean checkouts and an absolute node-local scratch directory with at least 450 GiB free.
+
+```bash
+bash competition/evidence/mistral-native-fp8-ep2/reproduction/reproduce.sh "$STOCK_CHECKOUT" "$PWD" "$HALO_SCRATCH"
+```
+
 ## Acknowledgment
 
 - Rules read and accepted by @frinkleko, 2026-12-01
