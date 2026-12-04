@@ -14,7 +14,7 @@ from transformers.models.muse_glimmer.modeling_muse_glimmer import (
     MuseGlimmerTextDecoderLayer,
 )
 
-from halo.kernels.frozen_sandwich_norm import frozen_sandwich_norm, warm_frozen_sandwich_norm
+from halo.kernels.frozen_sandwich_norm import frozen_residual_norm, frozen_sandwich_norm, warm_frozen_sandwich_norm
 from halo.kernels.tiled_cross_entropy import TiledCrossEntropy, resolve_cross_entropy_tile_rows
 from halo.models.gradient_checkpointing import patch_layer_forward
 from halo.models.upstream.upstream_guard import takes_legacy_cache_names, verify_upstream_parameters
@@ -145,7 +145,11 @@ def _sandwich_layer_forward(upstream):
         else:
             residual = residual + post(attention)
             hidden_states = pre(residual)
-        return residual + self.post_feedforward_layernorm(self.mlp(hidden_states))
+        mlp = self.mlp(hidden_states)
+        tail = self.post_feedforward_layernorm
+        if mlp.dtype == residual.dtype and mlp.is_contiguous() and _frozen_centered_norm(tail, residual.device):
+            return frozen_residual_norm(mlp, residual, tail.weight, tail.eps)
+        return residual + tail(mlp)
 
     forward._halo_fused_sandwich_norm = True
     return forward

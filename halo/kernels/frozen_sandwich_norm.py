@@ -16,8 +16,11 @@ def _pointwise(x, grad, weight, inverse, dmean, out, count, width: tl.constexpr,
     else:
         row, col = index // width, index % width
         scale = 1.0 + tl.load(weight + col, valid, 0).to(tl.float32)
-        if op == "normalize":
+        if op == "normalize" or op == "normalize_add":
             result = (values * tl.load(inverse + row, valid, 0)) * scale
+            if op == "normalize_add":
+                residual = tl.load(grad + index, valid, 0).to(tl.float32)
+                result = residual + result.to(tl.bfloat16).to(tl.float32)
         else:
             weighted = tl.load(grad + index, valid, 0).to(tl.float32) * scale
             if op == "inner":
@@ -40,16 +43,20 @@ def _is_aligned_cuda(*tensors):
     return all(t.is_cuda and t.dtype == torch.bfloat16 and t.is_contiguous() and t.data_ptr() % 16 == 0 for t in tensors)
 
 
-def _norm(values, weight, eps):
+def _norm(values, weight, eps, residual=None):
     if values.numel() < 2**31 and _is_aligned_cuda(values, weight):
         squared = _apply_pointwise(values, values, weight, values, values, torch.float32, "square")
         inverse = torch.rsqrt(squared.mean(-1, keepdim=True) + eps)
         del squared
-        return _apply_pointwise(values, values, weight, inverse, inverse, torch.bfloat16, "normalize"), inverse
-    fp32 = values.to(torch.float32, copy=True)
-    inverse = torch.rsqrt(fp32.pow(2).mean(-1, keepdim=True) + eps)
-    fp32.mul_(inverse).mul_(1.0 + weight.float())
-    return fp32.to(values.dtype), inverse
+        if residual is not None and residual.shape == values.shape and _is_aligned_cuda(residual):
+            return _apply_pointwise(values, residual, weight, inverse, inverse, torch.bfloat16, "normalize_add"), inverse
+        normalized = _apply_pointwise(values, values, weight, inverse, inverse, torch.bfloat16, "normalize")
+    else:
+        fp32 = values.to(torch.float32, copy=True)
+        inverse = torch.rsqrt(fp32.pow(2).mean(-1, keepdim=True) + eps)
+        fp32.mul_(inverse).mul_(1.0 + weight.float())
+        normalized = fp32.to(values.dtype)
+    return (normalized if residual is None else residual + normalized), inverse
 
 
 def _norm_backward(values, dy, weight, inverse):
@@ -73,8 +80,7 @@ def _norm_backward(values, dy, weight, inverse):
 class _SandwichNorm(torch.autograd.Function):
     @staticmethod
     def forward(ctx, x, residual, post_weight, pre_weight, post_eps, pre_eps):
-        post, post_inverse = _norm(x, post_weight, post_eps)
-        summed = residual + post
+        summed, post_inverse = _norm(x, post_weight, post_eps, residual)
         normalized, pre_inverse = _norm(summed, pre_weight, pre_eps)
         ctx.save_for_backward(x, summed, post_weight, pre_weight, post_inverse, pre_inverse)
         return summed, normalized
@@ -91,6 +97,26 @@ class _SandwichNorm(torch.autograd.Function):
 def frozen_sandwich_norm(x, residual, post_weight, pre_weight, post_eps, pre_eps):
     """Return the BF16 residual sum and its pre-MLP normalization with a compact autograd tape."""
     return _SandwichNorm.apply(x, residual, post_weight, pre_weight, post_eps, pre_eps)
+
+
+class _ResidualNorm(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x, residual, weight, eps):
+        summed, inverse = _norm(x, weight, eps, residual)
+        ctx.save_for_backward(x, weight, inverse)
+        return summed
+
+    @staticmethod
+    @once_differentiable
+    def backward(ctx, summed_grad):
+        x, weight, inverse = ctx.saved_tensors
+        dx = _norm_backward(x, summed_grad, weight, inverse) if ctx.needs_input_grad[0] else None
+        return dx, summed_grad, None, None
+
+
+def frozen_residual_norm(x, residual, weight, eps):
+    """Add a BF16 residual after a frozen centered RMSNorm with a compact tape."""
+    return _ResidualNorm.apply(x, residual, weight, eps)
 
 
 def warm_frozen_sandwich_norm(device: torch.device, width: int, post_eps: float, pre_eps: float) -> None:

@@ -51,7 +51,23 @@ def _exercise_exact_pair(device, width):
         torch.testing.assert_close(a, b, atol=0, rtol=0)
 
 
-def _exercise(device, metrics, layer_idx, reentrant, freeze):
+def _exercise_exact_tail(device, width):
+    torch.manual_seed(71511)
+    norm = MuseGlimmerTextCenteredRMSNorm(width).to(device=device, dtype=torch.bfloat16).requires_grad_(False)
+    norm.weight.copy_(torch.randn_like(norm.weight) * 0.17)
+    values, residual = (
+        torch.randn((142, width), dtype=torch.bfloat16, device=device, requires_grad=True) for _ in range(2)
+    )
+    expected = residual + norm(values)
+    actual = muse_glimmer.frozen_residual_norm(values, residual, norm.weight, norm.eps)
+    dy = (values.detach().float() / (1.0 + norm.weight.float())).bfloat16()
+    expected_grads = torch.autograd.grad(expected, (values, residual), dy)
+    actual_grads = torch.autograd.grad(actual, (values, residual), dy)
+    for want, got in zip((expected, *expected_grads), (actual, *actual_grads), strict=True):
+        assert torch.equal(want.view(torch.int16), got.view(torch.int16))
+
+
+def _exercise(device, metrics, layer_idx, reentrant, freeze, train_tail=False):
     torch.manual_seed(33749)
     config = MuseGlimmerTextConfig(
         hidden_size=512,
@@ -88,6 +104,9 @@ def _exercise(device, metrics, layer_idx, reentrant, freeze):
     if not freeze:
         for layer in (base, candidate):
             layer.post_attention_layernorm.weight.requires_grad_(True)
+    if train_tail:
+        for layer in (base, candidate):
+            layer.post_feedforward_layernorm.weight.requires_grad_(True)
     index = torch.arange(71, device=device)
     offsets = index[:, None] - index[None, :]
     allowed = (index[:, None] // 35 == index[None, :] // 35) & (offsets >= 0)
@@ -100,7 +119,10 @@ def _exercise(device, metrics, layer_idx, reentrant, freeze):
     hidden = torch.randn((2, len(index), 512), dtype=torch.bfloat16, device=device, requires_grad=True)
     upstream = torch.randn_like(hidden)
     outputs, gradients = [], []
-    with patch.object(muse_glimmer, "frozen_sandwich_norm", wraps=muse_glimmer.frozen_sandwich_norm) as operation:
+    with (
+        patch.object(muse_glimmer, "frozen_sandwich_norm", wraps=muse_glimmer.frozen_sandwich_norm) as operation,
+        patch.object(muse_glimmer, "frozen_residual_norm", wraps=muse_glimmer.frozen_residual_norm) as tail,
+    ):
         for model in (stock, optimized):
             output = model(hidden, position_embeddings=rotary, attention_mask=mask)
             output.backward(upstream)
@@ -108,6 +130,7 @@ def _exercise(device, metrics, layer_idx, reentrant, freeze):
             gradients.append([hidden.grad, *(p.grad for p in model.parameters() if p.requires_grad)])
             hidden.grad = None
         assert operation.call_count == (2 if freeze else 0), operation.call_count
+        assert tail.call_count == (2 if freeze and not train_tail else 0), tail.call_count
         with torch.no_grad():
             torch.testing.assert_close(
                 stock.eval()(hidden, position_embeddings=rotary, attention_mask=mask),
@@ -116,7 +139,8 @@ def _exercise(device, metrics, layer_idx, reentrant, freeze):
                 atol=0,
             )
         assert operation.call_count == (2 if freeze else 0), operation.call_count
-    label = f"{layer_idx}_{reentrant}_{freeze}"
+        assert tail.call_count == (2 if freeze and not train_tail else 0), tail.call_count
+    label = f"{layer_idx}_{reentrant}_{freeze}_{train_tail}"
     metrics[f"out_relative_l2_{label}"] = _compare(*outputs, exact=not freeze)
     assert all(grad is not None for row in gradients for grad in row)
     metrics[f"max_gradient_relative_l2_{label}"] = max(
@@ -131,13 +155,18 @@ def run(ctx):
     checks, metrics = {}, {}
     for width in (512, 6656):
         record_check(checks, f"exact eager residual width={width}", partial(_exercise_exact_pair, ctx.device, width))
-    for layer, reentrant, freeze in ((0, False, True), (1, False, True), (0, True, True), (0, False, False)):
+        record_check(checks, f"exact eager tail width={width}", partial(_exercise_exact_tail, ctx.device, width))
+    for layer, reentrant, freeze, train_tail in (
+        (0, False, True, False),
+        (1, False, True, False),
+        (0, True, True, False),
+        (0, False, False, False),
+        (0, False, True, True),
+    ):
         record_check(
             checks,
-            f"layer={layer} reentrant={reentrant} frozen_norms={freeze}",
-            lambda layer=layer, reentrant=reentrant, freeze=freeze: _exercise(
-                ctx.device, metrics, layer, reentrant, freeze
-            ),
+            f"layer={layer} reentrant={reentrant} frozen_norms={freeze} train_tail={train_tail}",
+            partial(_exercise, ctx.device, metrics, layer, reentrant, freeze, train_tail),
         )
     return {"checks": checks, "metrics": metrics}
 
