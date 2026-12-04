@@ -32,9 +32,8 @@ def _compare(expected, actual, *, exact=False):
 
 def _exercise_exact_pair(device, width):
     torch.manual_seed(42131)
-    config = MuseGlimmerTextConfig(hidden_size=width)
     post, pre = (
-        MuseGlimmerTextCenteredRMSNorm(config).to(device=device, dtype=torch.bfloat16).requires_grad_(False)
+        MuseGlimmerTextCenteredRMSNorm(width).to(device=device, dtype=torch.bfloat16).requires_grad_(False)
         for _ in range(2)
     )
     for norm in (post, pre):
