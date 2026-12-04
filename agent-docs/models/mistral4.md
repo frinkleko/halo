@@ -59,7 +59,7 @@ With `use_liger_kernel: true` it swaps `Mistral4RMSNorm` for Liger's fused RMSNo
 
 `mistral3` checkpoints load as `Mistral3ForConditionalGeneration`, whose own head runs, so the Liger dispatch forces the fused loss off for them and keeps CE ([Liger Kernels](../optimization/liger-kernels.md#fused-loss-under-a-multimodal-wrapper)).
 
-With frozen quantized experts, the Mistral Small 4 wrapper can score its BF16 training logits in FP32 row tiles. The causal shift, single reduction, explicit trainer denominator and output logits are preserved. Backward replays one tile at a time. The path reduces peak memory and can add compute cost for the extra cross-entropy pass.
+Set `HALO_MISTRAL_TILED_LIGER_CE=1` to score large BF16 training logits in FP32 row tiles. The causal shift, single reduction, explicit trainer denominator and output logits are preserved. Backward replays one tile at a time. This lowers peak memory at the cost of an extra cross-entropy pass.
 
 RoPE stays unfused, as Liger's `liger_rotary_pos_emb` does not model YaRN with the llama-4 logarithmic scale. The spec leaves `rope` off, and `rope: true` in `liger_kernel_config` raises `NotImplementedError`.
 

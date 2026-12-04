@@ -537,8 +537,9 @@ def _model_with_applied(applied):
     return types.SimpleNamespace(config=types.SimpleNamespace(_halo_liger_applied_config=applied))
 
 
-@pytest.mark.parametrize("has_frozen_experts", [False, True])
-def test_mistral_frozen_tiled_ce_installs_without_changing_cpu_loss(monkeypatch, has_frozen_experts):
+@pytest.mark.parametrize("tiled_ce", ["0", "1"])
+def test_mistral_tiled_ce_installs_without_changing_cpu_loss(monkeypatch, tiled_ce):
+    monkeypatch.setenv("HALO_MISTRAL_TILED_LIGER_CE", tiled_ce)
     model = torch.nn.Module()
     model.config = types.SimpleNamespace(
         model_type="mistral3",
@@ -546,11 +547,9 @@ def test_mistral_frozen_tiled_ce_installs_without_changing_cpu_loss(monkeypatch,
         _halo_liger_applied_config={"cross_entropy": True},
     )
     model.loss_function = loss_utils.ForCausalLMLoss
-    layer = types.SimpleNamespace(has_frozen_banks=has_frozen_experts)
-    monkeypatch.setattr(dispatch, "named_ep_layers", lambda _: [("experts", layer)])
     finalize_liger_after_direct_load(_training_config(None), True, model)
 
-    assert (model.loss_function is not loss_utils.ForCausalLMLoss) == has_frozen_experts
+    assert (model.loss_function is not loss_utils.ForCausalLMLoss) == (tiled_ce == "1")
     logits = torch.arange(12, dtype=torch.bfloat16).reshape(1, 3, 4).requires_grad_()
     labels = torch.tensor([[1, 2, 3]])
     expected = loss_utils.ForCausalLMLoss(logits, labels, 4, num_items_in_batch=2)
