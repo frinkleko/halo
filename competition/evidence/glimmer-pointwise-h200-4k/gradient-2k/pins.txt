@@ -1,0 +1,5 @@
+image=public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
+baseline=db5cca3f2f529557a50dc9c76d116469dfbbdb32
+candidate=86ca3ebf267f82281aba4c4a7e58ed0a7d573373
+row=muse-glimmer-30b-sft-lora-1gpu
+points=2048x8

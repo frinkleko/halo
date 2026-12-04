@@ -12,7 +12,7 @@ Fuse pointwise work around the frozen centered norms on single-rank Hopper. Reta
 
 ## Result
 
-The measured point passed released-image numerical checks and the official training checks. The complete reference matrix and cold reproduction remain open. [Paired evidence](evidence/glimmer-pointwise-h200-4k/README.md)
+The measured point passed released-image numerical checks and the official training checks. An independent first-step gradient comparison stayed within the stock repeat envelope. The complete reference matrix and cold reproduction remain open. [Paired evidence](evidence/glimmer-pointwise-h200-4k/README.md)
 
 ## Acknowledgment
 
