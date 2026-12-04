@@ -1,0 +1,144 @@
+{
+  "forward_backward_gpu_ms": 1.656607985496521,
+  "sample_ms": [
+    4.141823768615723,
+    1.661247968673706,
+    1.656383991241455,
+    1.6537599563598633,
+    1.6538560390472412,
+    1.6561599969863892,
+    1.65721595287323,
+    1.6569279432296753,
+    1.656607985496521
+  ],
+  "incremental_peak_allocated_bytes": 545357824,
+  "passed": 1,
+  "checks": {
+    "512/radial": {
+      "residual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "norm": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dx": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dresidual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      }
+    },
+    "512/small": {
+      "residual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "norm": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dx": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dresidual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      }
+    },
+    "512/view": {
+      "residual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "norm": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dx": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dresidual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      }
+    },
+    "6656/radial": {
+      "residual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "norm": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dx": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dresidual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      }
+    },
+    "6656/small": {
+      "residual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "norm": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dx": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dresidual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      }
+    },
+    "6656/view": {
+      "residual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "norm": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dx": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dresidual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      }
+    },
+    "measured_shape": {
+      "residual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "norm": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dx": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      },
+      "dresidual": {
+        "compact_changed_elements": 0,
+        "pointwise_changed_elements": 0
+      }
+    }
+  }
+}

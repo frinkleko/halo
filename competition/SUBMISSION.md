@@ -8,11 +8,11 @@
 
 ## Change
 
-Use a compact autograd tape for the frozen centered norms around the attention residual on single-rank Hopper. The forward keeps the stock eager reductions. The backward keeps their FP32 operation order and reuses temporary buffers.
+Fuse pointwise work around the frozen centered norms on single-rank Hopper. Retain the stock PyTorch FP32 reductions and their operation order. Save the BF16 residual inputs and inverse RMS values for backward.
 
 ## Result
 
-The separate residual normalization candidate awaits full-model gradient and throughput validation.
+The measured point passed released-image numerical checks and the official training checks. The complete reference matrix and cold reproduction remain open. [Paired evidence](evidence/glimmer-pointwise-h200-4k/README.md)
 
 ## Acknowledgment
 

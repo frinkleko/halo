@@ -1,0 +1,27 @@
+{
+  "kind": "Operator screen",
+  "description": "Compare the exact Glimmer compact residual tape to Triton pointwise fusion that keeps the same PyTorch FP32 reductions. Gate both using stock eager residual and gradient bits, including near-radial cancellation and strided gradients. Full-model measurements are separate.",
+  "blocks": 3,
+  "workloads": [
+    {
+      "name": "glimmer-ordered-pointwise-4096",
+      "argv": ["python", "/assets/muse-glimmer-sandwich-pointwise.py", "${RESULT_DIR}/metrics.json", "--rows", "4096"],
+      "parser": "json",
+      "metric": "forward_backward_gpu_ms",
+      "direction": "lower",
+      "bounds": {"passed": {"min": 1}},
+      "arm_overrides": {"candidate": {"append_argv": ["--mode", "pointwise"]}},
+      "timeout_s": 120
+    },
+    {
+      "name": "glimmer-ordered-pointwise-8192",
+      "argv": ["python", "/assets/muse-glimmer-sandwich-pointwise.py", "${RESULT_DIR}/metrics.json", "--rows", "8192"],
+      "parser": "json",
+      "metric": "forward_backward_gpu_ms",
+      "direction": "lower",
+      "bounds": {"passed": {"min": 1}},
+      "arm_overrides": {"candidate": {"append_argv": ["--mode", "pointwise"]}},
+      "timeout_s": 120
+    }
+  ]
+}

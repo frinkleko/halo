@@ -1,0 +1,4 @@
+JobID|State|Elapsed|ExitCode|NodeList|AllocTRES
+7547449|COMPLETED|00:05:25|0:0|atl1-1-02-003-19-1|billing=16,cpu=16,mem=80G,node=1
+7547449.batch|COMPLETED|00:05:25|0:0|atl1-1-02-003-19-1|cpu=16,mem=80G,node=1
+7547449.extern|COMPLETED|00:05:25|0:0|atl1-1-02-003-19-1|billing=16,cpu=16,mem=80G,node=1
