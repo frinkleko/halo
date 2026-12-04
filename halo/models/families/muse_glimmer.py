@@ -9,7 +9,7 @@ from transformers.models.muse_glimmer.modeling_muse_glimmer import (
     MuseGlimmerTextDecoderLayer,
 )
 
-from halo.kernels.frozen_sandwich_norm import frozen_sandwich_norm
+from halo.kernels.frozen_sandwich_norm import frozen_sandwich_norm, warm_frozen_sandwich_norm
 from halo.models.gradient_checkpointing import patch_layer_forward
 from halo.models.upstream.upstream_guard import takes_legacy_cache_names, verify_upstream_parameters
 from halo.runtime.ranks import launcher_global_world_size
@@ -75,6 +75,7 @@ def install_muse_glimmer_sandwich_norm(model: nn.Module) -> None:
     if launcher_global_world_size() != 1 or not torch.cuda.is_available():
         return
     installed = False
+    warmed = set()
     for module in model.modules():
         if type(module) is not MuseGlimmerTextDecoderLayer or not 0 < module.hidden_size <= 8192:
             continue
@@ -87,6 +88,10 @@ def install_muse_glimmer_sandwich_norm(model: nn.Module) -> None:
         post, pre = module.post_attention_layernorm, module.pre_feedforward_layernorm
         if type(post) is not MuseGlimmerTextCenteredRMSNorm or type(pre) is not MuseGlimmerTextCenteredRMSNorm:
             continue
+        key = (device, module.hidden_size)
+        if key not in warmed:
+            warm_frozen_sandwich_norm(device, module.hidden_size, post.eps, pre.eps)
+            warmed.add(key)
         module._halo_fused_sandwich_norm = True
         installed = True
     owner = MuseGlimmerTextDecoderLayer
