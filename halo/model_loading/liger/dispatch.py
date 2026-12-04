@@ -12,9 +12,10 @@ import torch
 from liger_kernel.transformers.auto_model import MODEL_TYPE_TO_APPLY_LIGER_FN
 from transformers import AutoConfig
 
+from halo.distributed.expert_parallel.moe_layer.layer import named_ep_layers
 from halo.kernels.jit_cache import pin_liger_impls
 from halo.model_loading.liger.applier import LigerApplier, build_liger_appliers
-from halo.model_loading.liger.cross_entropy import patch_loss_utils_cross_entropy
+from halo.model_loading.liger.cross_entropy import install_tiled_causal_loss, patch_loss_utils_cross_entropy
 from halo.model_loading.liger.family_specs import LIGER_FAMILY_SPECS
 from halo.model_loading.liger.upstream_outputs import ensure_folded_output_classes
 from halo.models.attention.prefix_lm import has_prefix_lm_attention
@@ -464,10 +465,17 @@ def finalize_liger_after_direct_load(training_config, original_use_liger: bool, 
     re-apply over the patches."""
     if not original_use_liger:
         return
+    applied = getattr(model.config, LIGER_APPLIED_CONFIG_ATTR, None) or {}
+    if (
+        applied.get("cross_entropy")
+        and _liger_model_types(model.config) == ("mistral3", "mistral4")
+        and any(layer.has_frozen_banks for _, layer in named_ep_layers(model))
+    ):
+        install_tiled_causal_loss(model)
+        if is_global_main_process():
+            logger.info("Liger tiled causal loss enabled for Mistral Small 4 frozen experts")
     if fused_loss_applied(model.config):
         training_config.use_liger_kernel = True
-        training_config.liger_kernel_config = trl_reapplication_config(
-            model.config, getattr(model.config, LIGER_APPLIED_CONFIG_ATTR)
-        )
+        training_config.liger_kernel_config = trl_reapplication_config(model.config, applied)
     else:
         training_config.use_liger_kernel = False

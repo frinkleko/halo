@@ -63,6 +63,76 @@ def liger_cross_entropy(
     return _default_ce()(input, target)
 
 
+class _TiledCausalLoss(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, logits, targets, normalizer, rows):
+        losses = torch.empty_like(targets, dtype=torch.float32)
+        for start in range(0, logits.size(0), rows):
+            stop = start + rows
+            losses[start:stop] = liger_cross_entropy(logits[start:stop].float(), targets[start:stop], reduction="none")
+        ctx.save_for_backward(logits, targets, normalizer)
+        ctx.rows = rows
+        return losses.sum() / normalizer
+
+    @staticmethod
+    @torch.autograd.function.once_differentiable
+    def backward(ctx, upstream):
+        logits, targets, normalizer = ctx.saved_tensors
+        grad = torch.empty_like(logits)
+        scale = upstream / normalizer
+        for start in range(0, logits.size(0), ctx.rows):
+            stop = start + ctx.rows
+            with torch.enable_grad():
+                local = logits[start:stop].detach().float().requires_grad_()
+                summed = liger_cross_entropy(local, targets[start:stop], reduction="sum")
+            (local_grad,) = torch.autograd.grad(summed, local, scale)
+            grad[start:stop].copy_(local_grad)
+            del local_grad, local, summed
+        return grad, None, None, None
+
+
+def _tiled_causal_loss(
+    logits: torch.Tensor,
+    labels: torch.Tensor | None,
+    vocab_size: int,
+    num_items_in_batch=None,
+    ignore_index: int = LABEL_IGNORE_INDEX,
+    shift_labels: torch.Tensor | None = None,
+    **kwargs,
+) -> torch.Tensor:
+    targets = labels if shift_labels is None else shift_labels
+    rows = logit_chunk_rows(vocab_size)
+    if (
+        num_items_in_batch is None
+        or ignore_index != LABEL_IGNORE_INDEX
+        or not torch.is_grad_enabled()
+        or not logits.requires_grad
+        or not logits.is_cuda
+        or logits.dtype != torch.bfloat16
+        or not logits.is_contiguous()
+        or logits.size(-1) != vocab_size
+        or logits.numel() <= rows * vocab_size
+        or targets is None
+        or targets.dtype != torch.long
+        or targets.numel() != logits.numel() // vocab_size
+    ):
+        return loss_utils.ForCausalLMLoss(
+            logits, labels, vocab_size, num_items_in_batch, ignore_index, shift_labels, **kwargs
+        )
+    if shift_labels is None:
+        targets = F.pad(targets, (0, 1), value=ignore_index)[..., 1:].contiguous()
+    normalizer = torch.as_tensor(num_items_in_batch, device=logits.device, dtype=torch.float32)
+    return _TiledCausalLoss.apply(logits.view(-1, vocab_size), targets.view(-1).to(logits.device), normalizer, rows)
+
+
+def install_tiled_causal_loss(model: nn.Module) -> None:
+    """Keep the model's BF16 logits and bound the FP32 cross-entropy workspace, including backward."""
+    policy = base_transformers_model(model)
+    if policy.loss_function not in (loss_utils.ForCausalLMLoss, _tiled_causal_loss):
+        raise ValueError("Tiled Liger causal loss requires the stock ForCausalLMLoss")
+    policy.loss_function = _tiled_causal_loss
+
+
 class _AttributeOverride:
     """Read-through view of a module with attributes replaced; writes reach the wrapped module, so a later writer
     through ``torch.nn`` (upstream Liger's appliers) mutates the real one."""
