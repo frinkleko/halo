@@ -1,0 +1,43 @@
+{
+  "kind": "Capacity diagnostic",
+  "description": "Exercise the exact stock Torch CE tiles on the canonical single-H200 Glimmer 32K×1 LoRA workload for three optimizer updates. Run training once as a preparation step. The runner's two measured arms only verify the saved capacity receipt.",
+  "blocks": 1,
+  "prepare": [
+    {
+      "name": "glimmer-capacity-h200-runtime-preflight",
+      "argv": ["python", "-c", "import torch; assert torch.cuda.device_count() == 1 and torch.cuda.is_bf16_supported(including_emulation=False); print(torch.cuda.get_device_name(0))"],
+      "parser": "exit",
+      "timeout_s": 45
+    },
+    {
+      "name": "glimmer-native-mean-ce-parity",
+      "argv": ["python", "/assets/muse-glimmer-stock-ce-tiles.py", "${RESULT_DIR}/metrics.json", "--tokens", "4096", "--mode", "bounded", "--native-mean"],
+      "parser": "json",
+      "bounds": {"exact": {"min": 1, "max": 1}},
+      "timeout_s": 95
+    },
+    {
+      "name": "glimmer-capacity-canonical-32k",
+      "argv": ["python", "scripts/benchmarks/reference/compare.py", "data", "muse-glimmer-30b-sft-lora-1gpu", "--root", "/pilot/cache/glimmer-ce-capacity", "--seq", "32768"],
+      "parser": "exit",
+      "timeout_s": 600
+    },
+    {
+      "name": "glimmer-capacity-tiled-ce-32k",
+      "argv": ["python", "/assets/muse-glimmer-record-stock-ce-tiles.py", "measure", "/pilot/cache/glimmer-ce-capacity", "${RESULT_DIR}/metrics.json"],
+      "parser": "json",
+      "bounds": {"steps": {"min": 3, "max": 3}, "tiled_ce_calls": {"min": 3, "max": 3}},
+      "timeout_s": 650
+    }
+  ],
+  "workloads": [
+    {
+      "name": "glimmer-capacity-training-receipt",
+      "argv": ["python", "-c", "import json, sys; from pathlib import Path; out = Path(sys.argv[1]); prior = out.parent.parent / 'prepare-glimmer-capacity-tiled-ce-32k-00-baseline' / 'metrics.json'; m = json.loads(prior.read_text()); out.write_text(json.dumps({'steps': m['steps']}))", "${RESULT_DIR}/metrics.json"],
+      "parser": "json",
+      "metric": "steps",
+      "direction": "higher",
+      "timeout_s": 15
+    }
+  ]
+}

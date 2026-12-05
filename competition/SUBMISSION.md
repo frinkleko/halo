@@ -12,7 +12,7 @@ Fuse pointwise work around the frozen centered norms on single-rank Hopper. Reta
 
 ## Result
 
-Both measured points passed the official training checks. The implementation passed the released-image tests, and an independent first-step gradient comparison stayed within the stock repeat envelope. The complete reference matrix and cold reproduction remain open. [Paired evidence](evidence/glimmer-pointwise-h200-4k/README.md)
+Both measured points passed the official training checks. The implementation passed the released-image tests, and an independent first-step gradient comparison stayed within the stock repeat envelope. A separate external diagnostic tested tiled Torch loss capacity on canonical data. The complete reference matrix and cold reproduction remain open. [Paired evidence](evidence/glimmer-pointwise-h200-4k/README.md) · [Capacity diagnostic](evidence/glimmer-tiled-ce-h200/README.md)
 
 ## Acknowledgment
 

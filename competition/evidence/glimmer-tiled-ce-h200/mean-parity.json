@@ -1,0 +1,58 @@
+{
+  "forward_backward_gpu_ms": 16.3799991607666,
+  "samples_ms": [
+    19.249727249145508,
+    16.45417594909668,
+    16.3799991607666,
+    16.38502311706543,
+    16.366559982299805,
+    16.36582374572754,
+    16.373632431030273
+  ],
+  "incremental_peak_allocated_bytes": 4968679424,
+  "checks": [
+    {
+      "upstream": 1.0,
+      "denominator": 2303,
+      "loss_bitwise": true,
+      "loss_max_abs": 0.0,
+      "gradient_bitwise": true
+    },
+    {
+      "upstream": 0.5,
+      "denominator": 2320,
+      "loss_bitwise": true,
+      "loss_max_abs": 0.0,
+      "gradient_bitwise": true
+    },
+    {
+      "upstream": 1.7,
+      "denominator": 2292,
+      "loss_bitwise": true,
+      "loss_max_abs": 0.0,
+      "gradient_bitwise": true
+    },
+    {
+      "upstream": 256.0,
+      "denominator": 2815,
+      "loss_bitwise": true,
+      "loss_max_abs": 0.0,
+      "gradient_bitwise": true
+    },
+    {
+      "upstream": 1.0,
+      "denominator": null,
+      "loss_bitwise": true,
+      "loss_max_abs": 0.0,
+      "gradient_bitwise": true
+    },
+    {
+      "upstream": 1.7,
+      "denominator": null,
+      "loss_bitwise": true,
+      "loss_max_abs": 0.0,
+      "gradient_bitwise": true
+    }
+  ],
+  "exact": 1
+}

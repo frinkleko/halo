@@ -1,0 +1,32 @@
+[
+  {
+    "shape": [
+      1,
+      32768,
+      202048
+    ],
+    "vocab": 202048,
+    "tile_rows": 1024,
+    "reduction": "mean"
+  },
+  {
+    "shape": [
+      1,
+      32768,
+      202048
+    ],
+    "vocab": 202048,
+    "tile_rows": 1024,
+    "reduction": "mean"
+  },
+  {
+    "shape": [
+      1,
+      32768,
+      202048
+    ],
+    "vocab": 202048,
+    "tile_rows": 1024,
+    "reduction": "mean"
+  }
+]

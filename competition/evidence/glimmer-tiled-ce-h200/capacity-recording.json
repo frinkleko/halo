@@ -1,0 +1,98 @@
+{
+ "num_steps": 3,
+ "measured_from_step": 6,
+ "step_times_s": [
+  24.55296121200081,
+  40.13544671499403,
+  44.3722120669845
+ ],
+ "losses": [
+  0.899444043636322,
+  0.898012101650238,
+  0.8957903385162354
+ ],
+ "grad_norms": [
+  3.5625,
+  0.65234375,
+  0.73046875
+ ],
+ "tokens_per_step_list": [
+  32768,
+  32768,
+  32768
+ ],
+ "samples_per_step_list": [
+  1,
+  1,
+  1
+ ],
+ "steady_wall_s": 0,
+ "steady_tokens": 0,
+ "steady_samples": 0,
+ "cluster_tokens_per_second": null,
+ "tokens_per_second_per_gpu": null,
+ "cluster_samples_per_second": null,
+ "samples_per_second_per_gpu": null,
+ "peak_mem_allocated_gib": 119.70184993743896,
+ "peak_mem_reserved_gib": 123.0390625,
+ "time_to_first_step_s": 121.22624015808105,
+ "time_to_window_s": null,
+ "world_size": 1,
+ "data_parallel_size": 1,
+ "batch_digests": {
+  "0": [
+   "a283933e7afa020d",
+   "453ca8f9195834c0",
+   "1c2a41de1189f284"
+  ]
+ },
+ "layout_digests": {
+  "0": [
+   "81a2f520aa6739be",
+   "81a2f520aa6739be",
+   "81a2f520aa6739be"
+  ]
+ },
+ "stepped_parameters": {
+  "0": [
+   728,
+   728,
+   728
+  ]
+ },
+ "parameter_steps": {
+  "0": [
+   1,
+   1,
+   1
+  ]
+ },
+ "signals": {},
+ "order_verification": {
+  "canonical_rows_by_rank": {
+   "0": [
+    0,
+    1,
+    2
+   ]
+  },
+  "expected": "every micro-batch row is a canonical row (-1 marks a miss), in the base's order"
+ },
+ "data_verification": {
+  "rows_checked": 3,
+  "rows_missing": 0,
+  "label_mismatches": 0,
+  "first_label_mismatches": [],
+  "result": "exact match"
+ },
+ "halo_commit": null,
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "transformers": "5.24.1",
+  "ngc_pytorch": "26.03"
+ },
+ "gpu_name": "NVIDIA H200",
+ "script": "scripts/training/sft.py",
+ "config_sha256": "9d41c4939ae9d2b02f2d6c98e555c4644dc5dbb36149dbddbf6eac484de3e298"
+}
