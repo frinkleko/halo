@@ -7,10 +7,13 @@ one Inkling-2-Small attention call at 8,192 tokens runs forward and backward fas
 at 2,048 tokens its bf16 gradients are no further from the fp64 eager attention's than the bf16 eager attention's."""
 
 import time
+from unittest.mock import patch
 
 import torch
 import transformers.models.inkling2.modeling_inkling2 as inkling2_modeling
 
+from halo.kernels.inkling_sink_epilogue import InklingSinkEpilogue, warm_inkling_sink_epilogue
+from halo.models.attention import inkling2_relative_flex
 from halo.models.attention.inkling2_relative_flex import (
     INKLING2_RELATIVE_FLEX,
     inkling2_relative_flex_attention,
@@ -229,6 +232,54 @@ def check_bf16_against_fp64() -> None:
     )
 
 
+def check_exact_hopper_sink() -> None:
+    heads, kv_heads, width, extent = 24, 4, 128, 128
+    warm_inkling_sink_epilogue(torch.device(DEV), heads, width)
+    generator = torch.Generator(device=DEV).manual_seed(79)
+
+    def tensor(shape, dtype=torch.bfloat16):
+        return torch.randn(shape, dtype=dtype, device=DEV, generator=generator).requires_grad_()
+
+    for batch, length, sink_dtype in ((1, 97, torch.bfloat16), (2, 257, torch.float32)):
+        inputs = (
+            tensor((batch, heads, length, width)),
+            tensor((batch, kv_heads, length, width)),
+            tensor((batch, kv_heads, length, width)),
+            tensor((batch, length, heads, extent)).transpose(1, 2),
+            tensor((batch, length, heads, 1), sink_dtype).transpose(1, 2),
+        )
+        positions = torch.arange(length, device=DEV).expand(batch, -1).clone()
+        positions[:, 31:] -= 31
+        mask = torch.ones_like(positions)
+        mask[:, :5] = 0
+        upstream = tensor((batch, length, heads, width)).detach()
+
+        def forward():
+            query, key, value, relative, sinks = inputs
+            return inkling2_relative_flex_attention(
+                _Layer(),
+                query,
+                key,
+                value,
+                mask,
+                width**-0.5,
+                sliding_window=extent,
+                position_bias=relative,
+                sinks=sinks,
+                position_ids=positions,
+            )[0]
+
+        with patch.object(inkling2_relative_flex, "supports_inkling_sink_epilogue", return_value=False):
+            expected = forward()
+            expected_gradients = torch.autograd.grad(expected, inputs, upstream)
+        actual = forward()
+        assert type(actual.grad_fn).__name__ == f"{InklingSinkEpilogue.__name__}Backward"
+        actual_gradients = torch.autograd.grad(actual, inputs, upstream)
+        assert actual.is_contiguous()
+        for reference, candidate in zip((expected, *expected_gradients), (actual, *actual_gradients), strict=True):
+            torch.testing.assert_close(reference, candidate, rtol=0, atol=0)
+
+
 @gpu_test_main(exact_world_size=1, prefix="inkling2_relative_flex", partial_state=False)
 def run(ctx) -> dict:
     apply_inkling2_patches()
@@ -243,6 +294,8 @@ def run(ctx) -> dict:
     )
     record_check(checks, "speed_and_memory", check_speed_and_memory)
     record_check(checks, "bf16_against_fp64", check_bf16_against_fp64)
+    if torch.cuda.get_device_capability() == (9, 0):
+        record_check(checks, "exact_hopper_sink", check_exact_hopper_sink)
     return {"checks": checks}
 
 

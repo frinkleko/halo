@@ -15,6 +15,12 @@ from torch.nn.attention.flex_attention import AuxRequest, BlockMask, create_bloc
 from transformers.masking_utils import ALL_MASK_ATTENTION_FUNCTIONS, eager_mask, flash_attention_mask
 from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 
+from halo.kernels.inkling_sink_epilogue import (
+    InklingSinkEpilogue,
+    supports_inkling_sink_epilogue,
+    warm_inkling_sink_epilogue,
+)
+
 logger = logging.getLogger(__name__)
 
 INKLING2_RELATIVE_FLEX = "inkling2_relative_flex"
@@ -226,8 +232,14 @@ def inkling2_relative_flex_attention(
             )
             outputs.append(out)
             normalizers.append(aux.lse)
-    out = torch.cat(outputs)[:, :, :length]
-    lse = torch.cat(normalizers)[:, :, :length]
+    if batch == 1:
+        out = outputs[0][:, :, :length]
+        lse = normalizers[0][:, :, :length]
+    else:
+        out = torch.cat(outputs)[:, :, :length]
+        lse = torch.cat(normalizers)[:, :, :length]
+    if supports_inkling_sink_epilogue(out, lse, sinks):
+        return InklingSinkEpilogue.apply(out, lse, sinks), None
     # A query with no key in reach has lse -inf, so a zero share: it attends to the sink alone, as on the eager path.
     sink_share = torch.sigmoid(lse - sinks.squeeze(-1).float())
     out = (out.float() * sink_share.unsqueeze(-1)).to(query.dtype)
@@ -270,6 +282,8 @@ def warm_inkling2_relative_flex_kernels(
     if device is None:
         device = torch.device(f"cuda:{torch.cuda.current_device()}")
     for call in sorted(calls, key=str):
+        if dtype == torch.bfloat16:
+            warm_inkling_sink_epilogue(device, call.heads, call.head_dim)
         span = max(call.extent, _TILE)
         seq = 2 * span + 3  # past the relative extent (a sliding layer's window), off the tile edge; two documents
         position_ids = torch.cat([torch.arange(span), torch.arange(seq - span)]).to(device).unsqueeze(0)
