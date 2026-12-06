@@ -12,6 +12,7 @@ from liger_kernel.transformers.auto_model import MODEL_TYPE_TO_APPLY_LIGER_FN
 from transformers.loss import loss_utils
 
 import halo.model_loading.liger.cross_entropy as ce_module
+from halo.model_loading.liger.causal_loss import flash_causal_lm_loss
 from halo.model_loading.liger.cross_entropy import (
     _TORCH_CROSS_ENTROPY,
     liger_cross_entropy,
@@ -22,11 +23,16 @@ from tests.common.repo import probe_findings
 
 
 @pytest.fixture
-def patched():
-    original = loss_utils.nn
+def patched(monkeypatch):
+    monkeypatch.setattr(loss_utils, "nn", loss_utils.nn)
+    monkeypatch.setitem(loss_utils.LOSS_MAPPING, "ForCausalLM", loss_utils.LOSS_MAPPING["ForCausalLM"])
     patch_loss_utils_cross_entropy()
-    yield
-    loss_utils.nn = original
+
+
+def test_default_causal_lm_mapping_is_scoped(patched):
+    assert loss_utils.LOSS_MAPPING["ForCausalLM"] is flash_causal_lm_loss
+    assert loss_utils.ForCausalLMLoss is not flash_causal_lm_loss
+    assert loss_utils.LOSS_MAPPING["ForConditionalGeneration"] is loss_utils.ForCausalLMLoss
 
 
 def test_process_wide_cross_entropy_is_untouched(patched):
@@ -196,7 +202,7 @@ def test_hf_loss_path_numerics_unchanged_on_cpu(patched):
     torch.manual_seed(0)
     logits = torch.randn(1, 6, 11)
     labels = torch.randint(0, 11, (1, 6))
-    patched_loss = loss_utils.ForCausalLMLoss(logits, labels, vocab_size=11)
+    patched_loss = loss_utils.LOSS_MAPPING["ForCausalLM"](logits, labels, vocab_size=11)
 
     loss_utils.nn = torch.nn  # Unpatched reference.
     reference = loss_utils.ForCausalLMLoss(logits, labels, vocab_size=11)
