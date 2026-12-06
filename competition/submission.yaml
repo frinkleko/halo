@@ -161,10 +161,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/evidence/gptoss-combined-tokenization", "competition/evidence/gptoss-h200-bounded-interleave-reference", "competition/evidence/gptoss-tokenization-dec02"]
+artifacts: ["competition/evidence/gptoss-combined-tokenization", "competition/evidence/gptoss-combined-weight-sync", "competition/evidence/gptoss-h200-bounded-interleave-reference", "competition/evidence/gptoss-tokenization-dec02"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "The primary CPU tokenization row is measured on the combined checkout. The independently validated two-rank NCCL weight-sync mechanism is supplementary."
-limitations: "The combined checkout has no measured SFT step-time improvement. Supplemental H200 weight-sync timings use their recorded source pin."
+notes: "The primary CPU tokenization row and the supplementary H200 weight-sync row are measured on the same combined source. The earlier H200 comparison retains its original pin."
+limitations: "The CPU score measures tokenization. The GPU receipts measure weight pushes and track launch and online RL diagnostics, whose generation lengths vary across arms."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

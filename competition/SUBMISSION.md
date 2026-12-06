@@ -12,7 +12,7 @@ Screen raw rows in Arrow batches and encode ordered documents in bounded Rust ba
 
 ## Result
 
-With 16 pinned CPUs, the complete tokenization row rose from **3,387,612.6 to 4,970,290.0 text tokens/s** in three paired launches. The sample and batch digests match. The weight-sync evidence is supplementary. [CPU report](evidence/gptoss-combined-tokenization/report.txt) · [H200 weight-sync evidence](evidence/gptoss-h200-bounded-interleave-reference)
+With 16 pinned CPUs, the complete tokenization row rose from **3,387,612.6 to 4,970,290.0 text tokens/s** in three paired launches. The sample and batch digests match. The full H200 sync run and exact serving checks cover the same combined source. The older H200 study retains its original source pin and whole-RL measurements. [CPU report](evidence/gptoss-combined-tokenization/report.txt) · [Combined H200 evidence](evidence/gptoss-combined-weight-sync/README.md) · [Earlier H200 evidence](evidence/gptoss-h200-bounded-interleave-reference)
 
 ## Reproduction
 

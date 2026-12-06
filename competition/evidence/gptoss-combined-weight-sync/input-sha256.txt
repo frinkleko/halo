@@ -1,0 +1,12 @@
+2948464a9ef4867ec6f892954824a6e6c4c71076e0336942b86576ac04957ad6  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/plan.json
+bea8bb54bf07c6f3b852f8e9eb95552349abf4fbb4248cb17c55686d4e30004e  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/ice/grpo.sbatch
+888f7822e50de197fa0a0a007446e359dfbd5ad84bae9278b8420fae55283874  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/probes/grpo-prepare.py
+39ba7e8092c9a5a3f7119e476f3d53253c9549943d641a90d9747ecddcbf8ba1  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/probes/grpo-profile.py
+87656c7ee5c7a931679398fb9f76ccd8ecd6efb73297c661a52f993efe44ce64  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/probes/grpo-report.py
+d1faaa0c03a3d6f930f4b43137363ffbe99a0fd11a789a49aba9848594d32d90  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/probes/grpo-singleton-pack.py
+e1c0573c9bb49f5b87ff7fa3d506b2dcf2c4bffb88b5e6b080f172dc8dab1523  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/probes/grpo-singleton-report.py
+5186d1c56e32b0bbbfbf06bd964a484490b2ad4f074d2f78ccf3cb86f8df07ce  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/probes/grpo-trajectory-row-expansion.py
+90391a29fe7f40c8a10a83f639a63cfda12b2f5b75dc65d7f8b5f101cf1dec07  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/probes/grpo-weight-delta-probe.py
+81471c26ea076fb9f6baa11562ed928316bf7813195f12a1fd43a4ff4ebf6a90  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/probes/grpo-weight-push-exact-hopper.py
+349b6624f739df20571c2ec5a4ba54d3ce3902bfef8d4ad91ebdf857b4aedd9c  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/grpo-8HRzXDhZ/candidate.bundle
+7b970cedeb9eef4e5b120f45f44fa06d4126a58253d0799c4539e66423d8f84a  /tmp/halo-grpo-7590224.kYQvUS/halo/scripts/benchmarks/reference/configs/gpt-oss-20b-online-grpo-ep2.yaml
