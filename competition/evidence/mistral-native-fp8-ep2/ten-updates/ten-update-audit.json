@@ -1,0 +1,120 @@
+{
+  "job": 7595600,
+  "scope": "Two H200s. Deterministic 1K EP2 attention LoRA. Three interleaved ten-update trainer-process pairs with staged checkpoint formats and data, after one prime per arm. The steady window is updates 6 to 10.",
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "da408d2f66d1b5cfc394b5c41c6c2cd43a3f5be2"
+  },
+  "dataset_preparation": {
+    "dataset": "HuggingFaceH4/ultrachat_200k",
+    "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+    "source_file": "data/train_sft-00000-of-00003-a3ecf92756993583.parquet",
+    "rows": 128,
+    "ordered_messages_sha256": "8956d7f2831d2db0b7921eb19ec6199cfc8d5552f6ad10cdd3fa484755b398eb"
+  },
+  "exact_recorded_fields_all_eight_launches": {
+    "num_steps": true,
+    "measured_from_step": true,
+    "world_size": true,
+    "data_parallel_size": true,
+    "batch_digests": true,
+    "layout_digests": true,
+    "losses": true,
+    "grad_norms": true,
+    "parameter_steps": true,
+    "stepped_parameters": true,
+    "tokens_per_step_list": true,
+    "samples_per_step_list": true,
+    "versions": true,
+    "gpu_name": true
+  },
+  "medians": {
+    "baseline": {
+      "trainer_process_s": 124.21878590900451,
+      "first_update_s": 106.23377513885498,
+      "steady_tokens_per_second_per_gpu": 1212.0751368055544,
+      "peak_allocated_gib": 118.75693416595459,
+      "peak_reserved_gib": 121.568359375
+    },
+    "candidate": {
+      "trainer_process_s": 81.41179014695808,
+      "first_update_s": 64.28643584251404,
+      "steady_tokens_per_second_per_gpu": 1214.6537583354148,
+      "peak_allocated_gib": 118.75693416595459,
+      "peak_reserved_gib": 121.548828125
+    }
+  },
+  "median_paired_ratios": {
+    "trainer_process_s": 1.5283142990015,
+    "first_update_s": 1.652506842953646,
+    "steady_tokens_per_second_per_gpu": 1.00212744363081
+  },
+  "pairs": [
+    {
+      "block": 1,
+      "baseline": {
+        "trainer_process_s": 124.42280298890546,
+        "first_update_s": 106.23377513885498,
+        "steady_tokens_per_second_per_gpu": 1223.5124936725013,
+        "peak_allocated_gib": 118.75693416595459,
+        "peak_reserved_gib": 121.568359375
+      },
+      "candidate": {
+        "trainer_process_s": 81.41179014695808,
+        "first_update_s": 64.28643584251404,
+        "steady_tokens_per_second_per_gpu": 1222.359126731327,
+        "peak_allocated_gib": 118.75693416595459,
+        "peak_reserved_gib": 121.548828125
+      },
+      "ratios": {
+        "trainer_process_s": 1.5283142990015,
+        "first_update_s": 1.652506842953646,
+        "steady_tokens_per_second_per_gpu": 0.9990573312923743
+      }
+    },
+    {
+      "block": 2,
+      "baseline": {
+        "trainer_process_s": 124.21878590900451,
+        "first_update_s": 106.96619629859924,
+        "steady_tokens_per_second_per_gpu": 1212.0751368055544,
+        "peak_allocated_gib": 118.75693416595459,
+        "peak_reserved_gib": 121.568359375
+      },
+      "candidate": {
+        "trainer_process_s": 64.94300059229136,
+        "first_update_s": 47.64106464385986,
+        "steady_tokens_per_second_per_gpu": 1214.6537583354148,
+        "peak_allocated_gib": 118.75693416595459,
+        "peak_reserved_gib": 121.548828125
+      },
+      "ratios": {
+        "trainer_process_s": 1.9127355492679392,
+        "first_update_s": 2.2452520131156515,
+        "steady_tokens_per_second_per_gpu": 1.00212744363081
+      }
+    },
+    {
+      "block": 3,
+      "baseline": {
+        "trainer_process_s": 123.76608500815928,
+        "first_update_s": 105.24918127059937,
+        "steady_tokens_per_second_per_gpu": 1201.2599955978699,
+        "peak_allocated_gib": 118.75693416595459,
+        "peak_reserved_gib": 121.568359375
+      },
+      "candidate": {
+        "trainer_process_s": 82.983740251977,
+        "first_update_s": 65.82732057571411,
+        "steady_tokens_per_second_per_gpu": 1211.2644225585084,
+        "peak_allocated_gib": 118.75693416595459,
+        "peak_reserved_gib": 121.548828125
+      },
+      "ratios": {
+        "trainer_process_s": 1.4914498265846807,
+        "first_update_s": 1.5988677702526646,
+        "steady_tokens_per_second_per_gpu": 1.0083282778060543
+      }
+    }
+  ]
+}

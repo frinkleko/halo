@@ -19,6 +19,8 @@ A second three-pair job timed the load through the first synchronized text logit
 
 With staged checkpoints on two H200s, the first synchronized SFT optimizer update took **104.25 and 61.75 seconds** at the arm medians, with a **1.7244×** median paired speedup. The deterministic EP2 attention-LoRA proof matched all local adapter gradients and updated values byte for byte. [First SFT update](evidence/mistral-native-fp8-ep2/first-update/README.md)
 
+Three independent ten-update pairs measured a **1.5283×** trainer-process speedup from staged checkpoints, with arm medians of **124.22 and 81.41 seconds**. The recorded traces matched. The steady window measured **1.0021×**. [Ten SFT updates](evidence/mistral-native-fp8-ep2/ten-updates/README.md)
+
 ## Reproduction
 
 In the Hopper image, stage the benchmark script at a path outside both checkouts. Download the shards named by the pinned public index once and prepare the stock BF16 source with Halo's offline converter. Set `MISTRAL_LOAD_PROBE` to the staged script and `MISTRAL_LOAD_CHECKPOINT` to the BF16 directory on stock or the FP8 directory on the candidate. The full clean-cache run reproduced four loads in **29 minutes**, including setup and conversion. [Clean-cache plan and receipts](evidence/mistral-native-fp8-ep2/reproduction)

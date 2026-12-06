@@ -1,0 +1,118 @@
+{
+  "description": "Full 119B Mistral Small 4 on two H200s at EP2. Ten deterministic SFT attention-LoRA updates with 1K-cap UltraChat rows and batch one per rank. Both arms materialize BF16 weights. Time the staged inputs through first update and complete launch, and retain the steady recorder window. Prepare the model formats and data once. One prime per arm precedes three alternating pairs.",
+  "kind": "Staged checkpoint through native SFT",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "stage-pinned-mistral-fp8-checkpoint",
+      "argv": [
+        "python",
+        "/assets/mistral-full-weight-load.py",
+        "download",
+        "/pilot/input/mistral",
+        "${RESULT_DIR}/metrics.json",
+        "--indexed-only"
+      ],
+      "parser": "json",
+      "timeout_s": 1200,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1"
+      }
+    },
+    {
+      "name": "stock-mistral-fp8-to-bf16",
+      "argv": [
+        "python",
+        "scripts/before_training/convert_mistral4_bf16.py",
+        "--model_id",
+        "/pilot/input/mistral",
+        "--output_dir",
+        "/pilot/input/mistral-bf16"
+      ],
+      "parser": "exit",
+      "timeout_s": 2400
+    },
+    {
+      "name": "stage-pinned-ultrachat-slice",
+      "argv": [
+        "python",
+        "/assets/mistral-frozen-lora.py",
+        "prepare",
+        "/pilot/input/ultrachat",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 180,
+      "bounds": {
+        "rows": {
+          "min": 128,
+          "max": 128
+        }
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "mistral-native-static-fp8-ep2-lora-1k-10steps",
+      "argv": [
+        "python",
+        "/assets/mistral-frozen-lora.py",
+        "train",
+        "/assets/mistral-native-load-ep2-lora-10steps.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--dense"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "prime": true,
+      "bounds": {
+        "num_steps": {
+          "min": 10,
+          "max": 10
+        },
+        "world_size": {
+          "min": 2,
+          "max": 2
+        },
+        "data_parallel_size": {
+          "min": 2,
+          "max": 2
+        },
+        "measured_from_step": {
+          "min": 6,
+          "max": 6
+        }
+      },
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "--checkpoint",
+            "/pilot/input/mistral-bf16"
+          ],
+          "env": {
+            "EP_JIT_CACHE_DIR": "/pilot/cache/mistral-10steps-baseline-deepep"
+          }
+        },
+        "candidate": {
+          "append_argv": [
+            "--checkpoint",
+            "/pilot/input/mistral"
+          ],
+          "env": {
+            "EP_JIT_CACHE_DIR": "/pilot/cache/mistral-10steps-candidate-deepep"
+          }
+        }
+      },
+      "timeout_s": 420,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "NCCL_IB_DISABLE": "1",
+        "NCCL_NET": "Socket",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "CUDA_DEVICE_MAX_CONNECTIONS": "1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "da408d2f66d1b5cfc394b5c41c6c2cd43a3f5be2"
+  },
+  "status": "pass",
+  "attempts": 11,
+  "parity": {},
+  "workloads": {
+    "mistral-native-static-fp8-ep2-lora-1k-10steps": {
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 0.9990573312923743,
+        "2": 1.00212744363081,
+        "3": 1.0083282778060543
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.00212744363081,
+        "mad": 0.003070112338435793,
+        "min": 0.9990573312923743,
+        "p95": 1.0077081943885298,
+        "max": 1.0083282778060543
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 1212.0751368055544,
+        "mad": 10.815141207684519,
+        "min": 1201.2599955978699,
+        "p95": 1222.3687579858065,
+        "max": 1223.5124936725013
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 1214.6537583354148,
+        "mad": 3.389335776906364,
+        "min": 1211.2644225585084,
+        "p95": 1221.5885898917359,
+        "max": 1222.359126731327
+      }
+    }
+  }
+}

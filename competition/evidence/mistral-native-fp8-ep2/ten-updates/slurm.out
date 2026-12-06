@@ -1,0 +1,49 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 14:47:49
+Job ID:    7595600
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T14:47:52-05:00 installing Apptainer
+2026-12-06T14:47:52-05:00 pulling pinned Halo image
+2026-12-06T14:47:52-05:00 copying cached pinned SIF
+/tmp/halo-prep-7595600.Ns7mAZ/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-06T14:48:14-05:00 running Halo experiment
+prepare-stage-pinned-mistral-fp8-checkpoint-00-baseline 2026-12-06T19:48:15.195+00:00
+prepare-stage-pinned-mistral-fp8-checkpoint-00-baseline pass 256.82s
+prepare-stock-mistral-fp8-to-bf16-00-baseline 2026-12-06T19:52:32.033+00:00
+prepare-stock-mistral-fp8-to-bf16-00-baseline pass 1216.85s
+prepare-stage-pinned-ultrachat-slice-00-baseline 2026-12-06T20:12:48.929+00:00
+prepare-stage-pinned-ultrachat-slice-00-baseline pass 6.14s
+prime-mistral-native-static-fp8-ep2-lora-1k-10steps-00-baseline 2026-12-06T20:12:55.069+00:00
+prime-mistral-native-static-fp8-ep2-lora-1k-10steps-00-baseline pass 151.36s
+prime-mistral-native-static-fp8-ep2-lora-1k-10steps-00-candidate 2026-12-06T20:15:26.449+00:00
+prime-mistral-native-static-fp8-ep2-lora-1k-10steps-00-candidate pass 105.40s
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-01-baseline 2026-12-06T20:17:11.872+00:00
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-01-baseline pass 124.42s
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-01-candidate 2026-12-06T20:19:16.345+00:00
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-01-candidate pass 81.41s
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-02-candidate 2026-12-06T20:20:37.806+00:00
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-02-candidate pass 64.94s
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-02-baseline 2026-12-06T20:21:42.761+00:00
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-02-baseline pass 124.22s
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-03-baseline 2026-12-06T20:23:46.992+00:00
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-03-baseline pass 123.77s
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-03-candidate 2026-12-06T20:25:50.773+00:00
+measure-mistral-native-static-fp8-ep2-lora-1k-10steps-03-candidate pass 82.98s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 15:27:28
+Job ID:        7595600
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=32,gres/gpu:h200=2,mem=180G,node=1
+Rsrc Used:     cput=21:09:20,vmem=0,walltime=00:39:40,mem=188700092K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-014-30-0
+---------------------------------------
