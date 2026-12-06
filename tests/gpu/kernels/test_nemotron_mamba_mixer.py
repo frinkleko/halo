@@ -12,8 +12,11 @@ from torch.utils.checkpoint import checkpoint
 from transformers import NemotronHConfig
 from transformers.models.nemotron_h import modeling_nemotron_h as nemotron_modeling
 
+from halo.kernels.mamba_chunk_carry import supports_chunk_state_carry
+from halo.kernels.mamba_diagonal_decay import prefix_decay_product, supports_diagonal_decay
 from halo.models.families import nemotron_h
 from halo.models.families.nemotron_h import apply_nemotron_h_patches
+from halo.models.kernel_warmups import warm_registered_kernels
 from tests.common.harness import gpu_test_main, record_check
 from tests.common.models import NEMOTRON_H_RELEASE_TEXT_CONFIG
 from tests.common.numerics import fro_rel_err, max_abs_rel_err
@@ -90,6 +93,40 @@ def test_the_conv_kernel_runs(device: torch.device) -> None:
     assert not any(name.startswith("Convolution") for name in names), sorted(names)
 
 
+def test_the_chunk_state_carry_runs(device: torch.device) -> None:
+    block = _block(device)
+    warm_registered_kernels(block)
+    names = _graph_names(block(_hidden(2048, device)))
+    assert ("_ChunkCarryBackward" in names) == supports_chunk_state_carry(device), sorted(names)
+
+
+def test_the_diagonal_decay_handles_wide_prefixes(device: torch.device) -> None:
+    block = _block(device)
+    warm_registered_kernels(block)
+    mixer = block.mixer
+    names = _graph_names(block(_hidden(2048, device)))
+    enabled = supports_diagonal_decay(device, mixer.num_heads, mixer.n_groups, mixer.chunk_size)
+    assert ("_PrefixDecayBackward" in names) == enabled, sorted(names)
+    if not enabled:
+        return
+
+    generator = torch.Generator(device=device).manual_seed(_SEED)
+    decay = torch.full((2, 4, 128), -1.6e-4, device=device)
+    decay[0, 0, 0] = -1e12
+    decay.requires_grad_()
+    contraction = torch.randn((2, 2, 128, 128), generator=generator, device=device, requires_grad=True)
+    stock_decay = torch.exp(nemotron_modeling.segment_sum(decay)).reshape(2, 2, 2, 128, 128)
+    expected = stock_decay * contraction.unsqueeze(2)
+    actual = prefix_decay_product(decay, contraction)
+    torch.testing.assert_close(actual, expected, atol=1e-6, rtol=1e-6)
+    probe = torch.randn(actual.shape, generator=generator, device=device)
+    inputs = (decay, contraction)
+    for gradient, reference in zip(
+        torch.autograd.grad(actual, inputs, probe), torch.autograd.grad(expected, inputs, probe), strict=True
+    ):
+        assert fro_rel_err(gradient, reference) <= _FP32_SCAN
+
+
 def test_a_document_equals_itself_alone(device: torch.device, lengths: tuple[int, ...]) -> None:
     block = _block(device)
     hidden = _hidden(sum(lengths), device)
@@ -129,11 +166,14 @@ def test_the_grouped_body_equals_upstreams(device: torch.device, stock_scan) -> 
     """On the kernel's fp32 path, where the CPU suite cannot reach a GEMM: output and gradients."""
     block = _block(device)
     captured: dict[str, torch.Tensor] = {}
+    arguments = {}
     scan = nemotron_modeling.mamba2_chunk_scan
 
     def capture(hidden_states, dt, A, B, C, **kwargs):
-        captured.update(hidden_states=hidden_states.detach(), dt=dt.detach(), B=B.detach(), C=C.detach())
-        captured.update(arguments=(A.detach(), kwargs))
+        captured.update(hidden_states=hidden_states.detach(), dt=dt.detach(), A=A.detach(), B=B.detach(), C=C.detach())
+        arguments.update(kwargs)
+        for name in ("D", "dt_bias"):
+            captured[name] = arguments.pop(name).detach()
         return scan(hidden_states, dt, A, B, C, **kwargs)
 
     nemotron_modeling.mamba2_chunk_scan = capture
@@ -142,12 +182,11 @@ def test_the_grouped_body_equals_upstreams(device: torch.device, stock_scan) -> 
             block(_hidden(_ROW_TOKENS, device))
     finally:
         nemotron_modeling.mamba2_chunk_scan = scan
-    A, kwargs = captured.pop("arguments")
     results = []
     for function in (stock_scan, nemotron_h._document_chunk_scan):
         # At fp32, where a leaf's stored gradient keeps what the body computed.
         inputs = {key: value.float().requires_grad_(True) for key, value in captured.items()}
-        output = function(**inputs, A=A, **kwargs)
+        output = function(**inputs, **arguments)
         output.float().pow(2).sum().backward()
         results.append((output.detach(), {key: value.grad for key, value in inputs.items()}))
     (upstream, upstream_grads), (ours, grads) = results
@@ -226,6 +265,12 @@ def run(ctx):
     device = ctx.device
     checks: dict[str, bool] = {}
     record_check(checks, "the_conv_kernel_runs", lambda: test_the_conv_kernel_runs(device))
+    record_check(checks, "the_chunk_state_carry_runs", lambda: test_the_chunk_state_carry_runs(device))
+    record_check(
+        checks,
+        "the_diagonal_decay_handles_wide_prefixes",
+        lambda: test_the_diagonal_decay_handles_wide_prefixes(device),
+    )
     for name, lengths in _DOCUMENTS.items():
         record_check(
             checks,

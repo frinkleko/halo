@@ -15,8 +15,11 @@ import transformers.models.nemotron_h_omni.modeling_nemotron_h_omni as omni_mode
 import transformers.models.radio.modeling_radio as radio_modeling
 from torch import nn
 
+from halo.kernels.mamba_chunk_carry import carry_chunk_states, supports_chunk_state_carry, warm_chunk_state_carry
+from halo.kernels.mamba_diagonal_decay import prefix_decay_product, supports_diagonal_decay, warm_diagonal_decay
 from halo.models.attention.tensor_memo import TensorMemo
 from halo.models.gradient_checkpointing import patch_layer_forward
+from halo.models.kernel_warmups import register_kernel_warmup
 from halo.models.row_documents import row_documents
 from halo.models.upstream.conversion_overrides import NEMOTRON_H_COMPOSITE_CLASS
 from halo.models.upstream.upstream_guard import verify_upstream_parameters
@@ -92,11 +95,18 @@ def _grouped_chunk_scan(hidden_states, dt, A, B, C, chunk_size, D, dt_bias, init
     A = A.permute(0, 3, 1, 2)
     A_cumsum = torch.cumsum(A, dim=-1)
 
-    L = torch.exp(nemotron_modeling.segment_sum(A))
-    G = torch.einsum("bclgn,bcsgn->bclsg", C, B)
-    M = G.repeat_interleave(heads_per_group, dim=-1) * L.permute(0, 2, 3, 4, 1)
-    del G, L
-    y_diag = torch.einsum("bclsh,bcshp->bclhp", M, x)
+    chunk_decay = A.transpose(1, 2).reshape(-1, heads, chunk_size)
+    G = torch.einsum("tlgn,tsgn->tgls", C.flatten(0, 1), B.flatten(0, 1))
+    if supports_diagonal_decay(chunk_decay.device, heads, groups, chunk_size):
+        M = prefix_decay_product(chunk_decay, G)
+    else:
+        L = torch.exp(nemotron_modeling.segment_sum(chunk_decay))
+        L = L.reshape(-1, groups, heads_per_group, chunk_size, chunk_size)
+        M = L * G.unsqueeze(2)
+        del L
+    del G
+    values = x.flatten(0, 1).transpose(1, 2).reshape(-1, groups, heads_per_group, chunk_size, head_dim)
+    y_diag = (M @ values).reshape(batch, chunks, heads, chunk_size, head_dim).transpose(2, 3)
     del M
 
     decay = torch.exp(A_cumsum[:, :, :, -1:] - A_cumsum).permute(0, 2, 3, 1)[..., None]
@@ -109,9 +119,13 @@ def _grouped_chunk_scan(hidden_states, dt, A, B, C, chunk_size, D, dt_bias, init
         if initial_states is None
         else initial_states[:, None].to(dtype=states.dtype, device=states.device)
     )
-    decay_chunk = nemotron_modeling.segment_sum(F.pad(A_cumsum[:, :, :, -1], (1, 0)))
-    joined = torch.cat([previous, states], dim=1)
-    new_states = torch.einsum("bzch,bzhpn->bchpn", torch.exp(decay_chunk).transpose(1, 3), joined)
+    chunk_log_decay = A_cumsum[:, :, :, -1]
+    if supports_chunk_state_carry(states.device):
+        new_states = carry_chunk_states(states, chunk_log_decay, previous.squeeze(1))
+    else:
+        decay_chunk = nemotron_modeling.segment_sum(F.pad(chunk_log_decay, (1, 0)))
+        joined = torch.cat([previous, states], dim=1)
+        new_states = torch.einsum("bzch,bzhpn->bchpn", torch.exp(decay_chunk).transpose(1, 3), joined)
     states, final_state = new_states[:, :-1], new_states[:, -1]
 
     grouped_states = states.reshape(batch, chunks, groups, heads_per_group, head_dim, state_size)
@@ -285,6 +299,17 @@ def set_composite_head_accessors(module: ModuleType) -> None:
 set_composite_head_accessors(omni_modeling)
 
 
+def _warm_mamba_kernels(model: nn.Module) -> None:
+    for mixer in model.modules():
+        if not isinstance(mixer, nemotron_modeling.NemotronHMamba2Mixer):
+            continue
+        device = mixer.A_log.device
+        if supports_chunk_state_carry(device):
+            warm_chunk_state_carry(device, mixer.num_heads, mixer.head_dim, mixer.ssm_state_size)
+        if supports_diagonal_decay(device, mixer.num_heads, mixer.n_groups, mixer.chunk_size):
+            warm_diagonal_decay(device, mixer.num_heads, mixer.n_groups, mixer.chunk_size)
+
+
 def apply_nemotron_h_patches() -> None:
     if nemotron_modeling.mamba2_chunk_scan is _document_chunk_scan:
         return
@@ -321,6 +346,7 @@ def apply_nemotron_h_patches() -> None:
     _patch_mamba_mixer()
     _patch_radio_layer_scale()
     _patch_peft_mamba_target_check(peft_mamba_check)
+    register_kernel_warmup(_warm_mamba_kernels)
     if is_global_main_process():
         logger.info(
             "Patched Nemotron-H's Mamba scan per group and document, its time-step limit, Radio's lambda1, and PEFT's "
