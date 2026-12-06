@@ -1,0 +1,23 @@
+{
+  "kind": "Glimmer 200-step numerical repeat diagnostic",
+  "description": "Measure within-arm and cross-arm numerical spread at official Muse Glimmer 30B 4K×1 LoRA SFT settings and 200 updates. The three paired comparisons use the same one-H200 allocation, stock recorder and canonical rows. No cold proof is repeated.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "glimmer-4k-canonical",
+      "argv": ["python", "scripts/benchmarks/reference/compare.py", "data", "muse-glimmer-30b-sft-lora-1gpu", "--seq", "4096", "--root", "/pilot/cache/glimmer-long-reference"],
+      "parser": "exit",
+      "timeout_s": 840
+    }
+  ],
+  "workloads": [
+    {
+      "name": "glimmer-4k-200-numerics",
+      "argv": ["python", "/assets/reference-proof-training.py", "muse-glimmer-30b-sft-lora-1gpu", "4096x1", "proof", "--root", "/pilot/cache/glimmer-long-reference", "--out", "${RESULT_DIR}", "--canonical-sha256", "0d63c5cee24e7df5cce219dc1bfcf7f5fb1d223522b8724782ddbd5a9d68253a"],
+      "parser": "exit",
+      "metric": "wall_s",
+      "direction": "lower",
+      "timeout_s": 1480
+    }
+  ]
+}

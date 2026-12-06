@@ -212,8 +212,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/evidence/glimmer-pointwise-h200-full", "competition/evidence/glimmer-pointwise-h200-4k"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "The full official H200 row, first-step gradient diagnostic and independent cold and 200-step checks are archived. The archival stock-repeat comparison records long-run gradient norm variability."
-limitations: "Single-rank Hopper with frozen norm weights. Both arms exhausted memory at 32K. Later gradient norm spikes exceed two observed stock runs despite passing the 200-step loss checks. Candidate selection is pending numerical review."
+notes: "The full official H200 row, first-step gradient diagnostic, independent cold command and three long paired checks are archived. The same-allocation 200-step validation matched ordered inputs, first loss and optimizer participation, and passed all cross-arm loss checks."
+limitations: "Single-rank Hopper with frozen norm weights. Both arms exhausted memory at 32K. Repeated long runs show rare gradient-norm spikes in both arms. Candidate maximum norm was 34.25 and stock maximum was 24.0 in the same-allocation follow-up."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

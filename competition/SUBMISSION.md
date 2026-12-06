@@ -12,7 +12,7 @@ Fuse pointwise work around the frozen centered norms on single-rank Hopper. Reta
 
 ## Result
 
-On one H200, the complete SFT LoRA reference result is **1.0483×**, with gains at all nine shared points. Both arms ran out of memory at 32K. The first-step gradient comparison passed the stock-derived envelope. The separate 200-step run passed all loss checks and showed later gradient norm spikes above those in two observed stock runs. Candidate selection is pending numerical review. [Official report](evidence/glimmer-pointwise-h200-full/report.txt) · [Evidence audit](evidence/glimmer-pointwise-h200-full/evidence-audit.json)
+On one H200, the complete SFT LoRA reference result is **1.0483×**, with gains at all nine shared points. Both arms ran out of memory at 32K. The first-step gradient comparison passed the stock-derived envelope. The 200-step follow-up matched first loss, input and update records, and passed every checked loss bound. Gradient-norm tails vary in repeated runs of both arms. [Official report](evidence/glimmer-pointwise-h200-full/report.txt) · [Evidence audit](evidence/glimmer-pointwise-h200-full/evidence-audit.json) · [Long-run audit](evidence/glimmer-pointwise-h200-full/long-numerics/long-numerics-audit.json)
 
 ## Reproduce
 
