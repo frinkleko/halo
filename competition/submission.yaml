@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Batch the Nemotron packed-text tokenizer"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Batch text in the fast tokenizer and omit offsets and masks when the packed bake needs ordered token IDs and lengths."
+description: "Batch the packed-text tokenizer, omit unused masks and offsets, and speed up Hopper Mamba scans with head-major layout, linear chunk carry and guarded diagonal decay."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -58,7 +58,7 @@ run:
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # This reference row measures host CPU performance.
-  minutes: 1.35     # slower independently timed cold command, in minutes
+  minutes: 1.9      # slower independently timed cold command, in minutes
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -71,21 +71,21 @@ result:
   metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
   unit: rows/s
   repeats: 5
-  baseline: 3811.3
-  value: 5600.4
+  baseline: 2405.8
+  value: 3993.5
   seed: null
   conditions: 'reference row nemotron-3.5-lightning-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only,
-    16 map workers on CPUs 48-63, a cold run of the whole sample per launch, one discarded warm-up launch per side, 5 interleaved
-    repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 1.4694 (+46.94%): the geometric mean of the speedups
+    16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 5 interleaved
+    repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 1.6600 (+66.00%): the geometric mean of the speedups
     of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
     repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
-    head''s warm-up launch: whole sample 42.9/34.5, 34.8. Seconds the head''s median saves in the clock and from launch to
-    exit: whole sample 8.4/8.4. The head''s warm-up launch in the clock over its measured median: whole sample 0.98. CPU seconds
-    in the clock per pinned CPU and second, the median base/head: whole sample 0.74/0.68 by process tree, -/- by cgroup.'
+    head''s warm-up launch: whole sample 67.2/50.8, 50.4. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 16.5/16.4. The head''s warm-up launch in the clock over its measured median: whole sample 0.99. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.72/0.72 by process tree, -/- by cgroup.'
   points:
   - label: whole sample
-    baseline: 3811.3
-    value: 5600.4
+    baseline: 2405.8
+    value: 3993.5
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -161,10 +161,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/evidence/nemotron-data-processing-h100", "competition/evidence/nemotron-data-processing-db5"]
+artifacts: ["competition/evidence/nemotron-combined-db5", "competition/evidence/nemotron-data-processing-h100", "competition/evidence/nemotron-data-processing-db5"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: ""           # free form: anything else the judges should know
-limitations: "Measures only packed-text data preparation. The benchmark uses 16 host CPU cores on one H100 node and performs no GPU work."
+notes: "The CPU primary ran on an Intel Xeon Gold 6226 CPU-only host. The earlier H100-host CPU result was 1.4694x on Xeon Platinum 8462Y+. On one H200 the combined source gave 1.19038x median paired training throughput in native EP1 LoRA at 4Kx1, with three pairs of 200 updates and passing pinned loss checks."
+limitations: "The primary result covers the pinned packed-text preparation workload. The supplementary training result covers one fixed EP1 LoRA shape. Its paired absolute differences stayed below 0.005055 in loss and 4.140406 in gradient norm."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

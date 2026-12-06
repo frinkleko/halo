@@ -15,13 +15,15 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Batch raw text through the fast tokenizer during packed data preparation. Skip character offsets and repeated masks when the bake only needs ordered token IDs and sequence lengths.
+Batch raw text through the fast tokenizer during packed data preparation. Skip character offsets and repeated masks when the bake needs ordered token IDs and sequence lengths. On Hopper the Mamba scan uses head-major layout, linear chunk carry and a guarded wide prefix for diagonal decay.
 
 ## Result
 
-Packed-text preparation throughput rose from **3,811.3 to 5,600.4 rows/s (1.4694×)** on the complete pinned FineWeb-Edu sample. Five interleaved pairs ran on 16 host CPU cores of an H100 node in the public Halo Hopper image. All reference checks passed, with identical ordered token IDs and sequence lengths. [Reference report](evidence/nemotron-data-processing-h100/report.txt)
+Packed-text preparation throughput rose from **2,405.8 to 3,993.5 rows/s (1.6600×)** across five interleaved pairs on 16 cores of an Intel Xeon Gold 6226 CPU-only host. Every reference check passed. [Primary CPU report](evidence/nemotron-combined-db5/cpu/report.txt)
 
-Two other allocations reproduced the gain with the same source and kit. [Independent receipts](evidence/nemotron-data-processing-db5/README.md)
+The same combined source also measured **1.19038×** median paired step throughput on one H200 at 4K×1 with EP1 LoRA. All three 200-update pairs matched input data, batch layout and optimizer update counts and passed the pinned loss checks. [Supplementary audit](evidence/nemotron-combined-db5/sft/paired-audit.json)
+
+An earlier independent CPU comparison on the H100 host measured **1.4694×**. [Earlier H100-host receipt](evidence/nemotron-data-processing-h100/report.txt)
 
 ## How to reproduce
 
@@ -29,7 +31,7 @@ Two other allocations reproduced the gain with the same source and kit. [Indepen
 python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16
 ```
 
-Run from a clean checkout on a node with 16 CPU cores available. The slower of the two timed cold commands took 1.35 minutes, including preparation of the public data and tokenizer. [Cold receipts](evidence/nemotron-data-processing-h100)
+Run from a clean checkout on a node with 16 CPU cores available. The slower of the two timed cold commands took 1.9 minutes, including preparation of the public data and tokenizer. [Cold receipts](evidence/nemotron-combined-db5/cpu)
 
 ## What it builds on
 
@@ -37,7 +39,7 @@ Run from a clean checkout on a node with 16 CPU cores available. The slower of t
 
 ## Limits
 
-The result covers packed-text preparation with the Nemotron tokenizer on the pinned FineWeb-Edu sample.
+The primary result covers packed-text preparation on the pinned FineWeb-Edu sample. The supplementary training result covers the stated single-H200 EP1 LoRA shape. Its paired absolute differences stayed below 0.005055 in loss and 4.140406 in gradient norm. [Numerical evidence](evidence/nemotron-combined-db5/README.md)
 
 ## Acknowledgment
 
