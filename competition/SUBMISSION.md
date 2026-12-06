@@ -20,7 +20,7 @@ With 16 pinned CPUs, the complete tokenization row rose from **3,387,612.6 to 4,
 python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-tokenization-cpu16
 ```
 
-The reference row uses the pinned FineWeb-Edu sample.
+The reference row uses the pinned FineWeb-Edu sample. Independent cold commands on a 16-worker CPU node took 123 seconds on stock and 103 seconds on the combined source, with identical ordered batch digests. [Cold receipts](evidence/gptoss-combined-tokenization/cold)
 
 ## Acknowledgment
 
