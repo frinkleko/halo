@@ -61,10 +61,18 @@ def _muse_glimmer_causal_loss(
         and torch.cuda.get_allocator_backend() == "native"
         and not torch.cuda.is_current_stream_capturing()
     ):
-        tile_rows = resolve_cross_entropy_tile_rows(logits, _available_torch_cuda_bytes(logits.device))
+        available = _available_torch_cuda_bytes(logits.device)
+        tile_rows = resolve_cross_entropy_tile_rows(logits, available)
         if tile_rows and torch.autograd.forward_ad.unpack_dual(logits).tangent is None:
             if not getattr(self, "_halo_tiled_cross_entropy_logged", False):
-                logger.info("Muse Glimmer uses %d-row Torch cross-entropy tiles under CUDA memory pressure", tile_rows)
+                logger.info(
+                    "Muse Glimmer uses %d-row Torch cross-entropy tiles with %d CUDA bytes available "
+                    "for %d logits at vocabulary width %d",
+                    tile_rows,
+                    available,
+                    logits.numel(),
+                    vocab_size,
+                )
                 self._halo_tiled_cross_entropy_logged = True
             if shift_labels is None:
                 targets = F.pad(targets, (0, 1), value=ignore_index)[..., 1:].contiguous()
