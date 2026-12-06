@@ -1,0 +1,186 @@
+{
+  "scope": "Synchronized time from trainer worker start to first attention-LoRA update, with both checkpoint formats staged. Gradient and adapter hashing is run separately from timing.",
+  "proof": {
+    "baseline": {
+      "gate": "stock-aa",
+      "commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "rank_hashes": {
+        "0": {
+          "before": "f4e2b34cfecdd6c7498ef3bd592e102cf1702ec06366c47336cdce90877addf4",
+          "gradients": "725d469a58fee9c6b39426abfc54f3fca132406b23ae7f01377397cbd5c5d8af",
+          "after": "a997e12733e3f70689742eaecc9b7326a14f8372068fa56eb951a637fcfa5f1f"
+        },
+        "1": {
+          "before": "a25f50b29ea6fddab366305fc6604ed6ffb6f154bd40b9394f1ba111e3d466e6",
+          "gradients": "424a20f41775e2c1991f400d5a80824214047a9732404044aba41d9457ba334c",
+          "after": "e68d82237a690cad722a98b80d4a029e39c41df13b6425e323f07bdd2b3eb726"
+        }
+      }
+    },
+    "candidate": {
+      "gate": "stock-candidate",
+      "commit": "3028f1fdc5ac256f5fb8a522a04a1de6cb4dab9a",
+      "rank_hashes": {
+        "0": {
+          "before": "f4e2b34cfecdd6c7498ef3bd592e102cf1702ec06366c47336cdce90877addf4",
+          "gradients": "725d469a58fee9c6b39426abfc54f3fca132406b23ae7f01377397cbd5c5d8af",
+          "after": "a997e12733e3f70689742eaecc9b7326a14f8372068fa56eb951a637fcfa5f1f"
+        },
+        "1": {
+          "before": "a25f50b29ea6fddab366305fc6604ed6ffb6f154bd40b9394f1ba111e3d466e6",
+          "gradients": "424a20f41775e2c1991f400d5a80824214047a9732404044aba41d9457ba334c",
+          "after": "e68d82237a690cad722a98b80d4a029e39c41df13b6425e323f07bdd2b3eb726"
+        }
+      }
+    }
+  },
+  "exact_training_signature": {
+    "config_sha256": "c5a4e4194fd6addee2babb09fc3d57d26298433c6b73ce7ce279a8c54d93164a",
+    "gpu_name": "NVIDIA H200",
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "transformers": "5.24.1",
+      "ngc_pytorch": "26.03"
+    },
+    "batch_digests": {
+      "0": [
+        "0ded7e3b0d031351"
+      ],
+      "1": [
+        "0af62d01c4cbfc17"
+      ]
+    },
+    "layout_digests": {
+      "0": [
+        "51f92f722e84daec"
+      ],
+      "1": [
+        "38dd926acd3b71d9"
+      ]
+    },
+    "tokens_per_step_list": [
+      1074
+    ],
+    "samples_per_step_list": [
+      2
+    ],
+    "losses": [
+      1.3502042293548584
+    ],
+    "grad_norms": [
+      4.555781841278076
+    ],
+    "parameter_steps": {
+      "0": [
+        1
+      ],
+      "1": [
+        1
+      ]
+    },
+    "stepped_parameters": {
+      "0": [
+        360
+      ],
+      "1": [
+        360
+      ]
+    }
+  },
+  "timed_launches": {
+    "baseline": {
+      "points": [
+        {
+          "time_to_first_step_s": 106.48113059997559,
+          "trainer_process_wall_s": 113.54596224799752,
+          "peak_mem_allocated_gib": 118.04623222351074
+        },
+        {
+          "time_to_first_step_s": 102.67207598686218,
+          "trainer_process_wall_s": 109.86585943307728,
+          "peak_mem_allocated_gib": 118.04623222351074
+        },
+        {
+          "time_to_first_step_s": 104.24934816360474,
+          "trainer_process_wall_s": 112.06826818874106,
+          "peak_mem_allocated_gib": 118.04623222351074
+        }
+      ],
+      "medians": {
+        "time_to_first_step_s": 104.24934816360474,
+        "trainer_process_wall_s": 112.06826818874106,
+        "peak_mem_allocated_gib": 118.04623222351074
+      }
+    },
+    "candidate": {
+      "points": [
+        {
+          "time_to_first_step_s": 61.74923396110535,
+          "trainer_process_wall_s": 68.42142866784707,
+          "peak_mem_allocated_gib": 118.04623222351074
+        },
+        {
+          "time_to_first_step_s": 46.77926540374756,
+          "trainer_process_wall_s": 52.768414221704006,
+          "peak_mem_allocated_gib": 118.04623222351074
+        },
+        {
+          "time_to_first_step_s": 62.32003331184387,
+          "trainer_process_wall_s": 69.38556859642267,
+          "peak_mem_allocated_gib": 118.04623222351074
+        }
+      ],
+      "medians": {
+        "time_to_first_step_s": 61.74923396110535,
+        "trainer_process_wall_s": 68.42142866784707,
+        "peak_mem_allocated_gib": 118.04623222351074
+      }
+    }
+  },
+  "summary": {
+    "commits": {
+      "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "candidate": "3028f1fdc5ac256f5fb8a522a04a1de6cb4dab9a"
+    },
+    "status": "pass",
+    "attempts": 13,
+    "parity": {},
+    "workloads": {
+      "mistral-staged-checkpoint-to-first-update": {
+        "metric": "time_to_first_step_s",
+        "direction": "lower",
+        "paired_blocks": {
+          "1": 1.7244121711217664,
+          "2": 2.194820185838937,
+          "3": 1.6728063613501347
+        },
+        "failed_or_incomplete_blocks": [],
+        "speedup": {
+          "samples": 3,
+          "median": 1.7244121711217664,
+          "mad": 0.05160580977163165,
+          "min": 1.6728063613501347,
+          "p95": 2.14777938436722,
+          "max": 2.194820185838937
+        },
+        "baseline": {
+          "samples": 3,
+          "median": 104.24934816360474,
+          "mad": 1.5772721767425537,
+          "min": 102.67207598686218,
+          "p95": 106.2579523563385,
+          "max": 106.48113059997559
+        },
+        "candidate": {
+          "samples": 3,
+          "median": 61.74923396110535,
+          "mad": 0.5707993507385254,
+          "min": 46.77926540374756,
+          "p95": 62.26295337677002,
+          "max": 62.32003331184387
+        }
+      }
+    }
+  }
+}

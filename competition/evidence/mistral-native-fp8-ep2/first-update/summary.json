@@ -1,0 +1,45 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "3028f1fdc5ac256f5fb8a522a04a1de6cb4dab9a"
+  },
+  "status": "pass",
+  "attempts": 13,
+  "parity": {},
+  "workloads": {
+    "mistral-staged-checkpoint-to-first-update": {
+      "metric": "time_to_first_step_s",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 1.7244121711217664,
+        "2": 2.194820185838937,
+        "3": 1.6728063613501347
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.7244121711217664,
+        "mad": 0.05160580977163165,
+        "min": 1.6728063613501347,
+        "p95": 2.14777938436722,
+        "max": 2.194820185838937
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 104.24934816360474,
+        "mad": 1.5772721767425537,
+        "min": 102.67207598686218,
+        "p95": 106.2579523563385,
+        "max": 106.48113059997559
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 61.74923396110535,
+        "mad": 0.5707993507385254,
+        "min": 46.77926540374756,
+        "p95": 62.26295337677002,
+        "max": 62.32003331184387
+      }
+    }
+  }
+}

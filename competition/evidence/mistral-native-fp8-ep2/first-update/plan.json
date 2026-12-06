@@ -1,0 +1,112 @@
+{
+  "description": "Mistral Small 4 119B on one two-H200 node. Compare synchronized time from the worker launch to the first attention-LoRA SFT update on staged checkpoints. Use the same 1K-cap UltraChat batch and deterministic EP2 on both arms. Stock A/A and the candidate byte proof precede one untimed prime per arm and three interleaved pairs. Checkpoint staging and proof hashing are outside the timing.",
+  "kind": "Checkpoint startup through first SFT update",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "stage-pinned-mistral-fp8-checkpoint",
+      "argv": [
+        "python", "/assets/mistral-full-weight-load.py", "download",
+        "/pilot/input/mistral", "${RESULT_DIR}/metrics.json", "--indexed-only"
+      ],
+      "parser": "json",
+      "timeout_s": 1200,
+      "env": {"HF_HUB_DISABLE_XET": "1"}
+    },
+    {
+      "name": "stock-mistral-fp8-to-bf16",
+      "argv": [
+        "python", "scripts/before_training/convert_mistral4_bf16.py",
+        "--model_id", "/pilot/input/mistral", "--output_dir", "/pilot/input/mistral-bf16"
+      ],
+      "parser": "exit",
+      "timeout_s": 2400
+    },
+    {
+      "name": "stage-pinned-ultrachat-slice",
+      "argv": [
+        "python", "/assets/mistral-frozen-lora.py", "prepare",
+        "/pilot/input/ultrachat", "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 180,
+      "bounds": {"rows": {"min": 128, "max": 128}}
+    }
+  ],
+  "correctness": [
+    {
+      "name": "mistral-first-update-proof",
+      "argv": [
+        "python", "/assets/mistral-first-update.py", "prove",
+        "/assets/mistral-frozen-lora-ep2.yaml", "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 720,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "NCCL_IB_DISABLE": "1",
+        "NCCL_NET": "Socket",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "CUDA_DEVICE_MAX_CONNECTIONS": "1"
+      },
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "--checkpoint", "/pilot/input/mistral-bf16", "--commit",
+            "db5cca3f2f529557a50dc9c76d116469dfbbdb32", "--stock-aa"
+          ],
+          "env": {"EP_JIT_CACHE_DIR": "/pilot/cache/mistral-first-update-baseline-deepep"}
+        },
+        "candidate": {
+          "append_argv": [
+            "--checkpoint", "/pilot/input/mistral", "--commit",
+            "3028f1fdc5ac256f5fb8a522a04a1de6cb4dab9a", "--reference",
+            "${RESULT_DIR}/../correctness-mistral-first-update-proof-00-baseline/metrics.json"
+          ],
+          "env": {"EP_JIT_CACHE_DIR": "/pilot/cache/mistral-first-update-candidate-deepep"}
+        }
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "mistral-staged-checkpoint-to-first-update",
+      "argv": [
+        "python", "/assets/mistral-first-update.py", "time",
+        "/assets/mistral-frozen-lora-ep2.yaml", "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "time_to_first_step_s",
+      "direction": "lower",
+      "prime": true,
+      "timeout_s": 420,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "NCCL_IB_DISABLE": "1",
+        "NCCL_NET": "Socket",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "CUDA_DEVICE_MAX_CONNECTIONS": "1"
+      },
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "--checkpoint", "/pilot/input/mistral-bf16", "--commit",
+            "db5cca3f2f529557a50dc9c76d116469dfbbdb32", "--reference",
+            "${RESULT_DIR}/../correctness-mistral-first-update-proof-00-baseline/metrics.json"
+          ],
+          "env": {"EP_JIT_CACHE_DIR": "/pilot/cache/mistral-first-update-baseline-deepep"}
+        },
+        "candidate": {
+          "append_argv": [
+            "--checkpoint", "/pilot/input/mistral", "--commit",
+            "3028f1fdc5ac256f5fb8a522a04a1de6cb4dab9a", "--reference",
+            "${RESULT_DIR}/../correctness-mistral-first-update-proof-00-candidate/metrics.json"
+          ],
+          "env": {"EP_JIT_CACHE_DIR": "/pilot/cache/mistral-first-update-candidate-deepep"}
+        }
+      }
+    }
+  ]
+}
