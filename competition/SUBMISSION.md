@@ -19,7 +19,7 @@ Batch raw text through the fast tokenizer during packed data preparation. Skip c
 
 ## Result
 
-The complete pinned FineWeb-Edu sample went from **3,811.3 to 5,600.4 rows/s (1.4694×)** over five interleaved pairs on 16 CPU cores of an H100 host. The reference checks passed for every run, with identical ordered token IDs and sequence lengths. The measurement uses the host CPUs and the public Halo Hopper image. [Official report](evidence/nemotron-data-processing-h100/report.txt)
+Packed-text preparation throughput rose from **3,811.3 to 5,600.4 rows/s (1.4694×)** on the complete pinned FineWeb-Edu sample. Five interleaved pairs ran on 16 host CPU cores of an H100 node in the public Halo Hopper image. All reference checks passed, with identical ordered token IDs and sequence lengths. [Reference report](evidence/nemotron-data-processing-h100/report.txt)
 
 Two other allocations reproduced the gain with the same source and kit. [Independent receipts](evidence/nemotron-data-processing-db5/README.md)
 
@@ -37,7 +37,7 @@ Run from a clean checkout on a node with 16 CPU cores available. The slower of t
 
 ## Limits
 
-This measures the packed-text preparation stage for this tokenizer and dataset. The reported rate covers that stage for the whole sample.
+The result covers packed-text preparation with the Nemotron tokenizer on the pinned FineWeb-Edu sample.
 
 ## Acknowledgment
 

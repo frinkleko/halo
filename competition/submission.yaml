@@ -57,7 +57,7 @@ run:
   command: "python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16"
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: ""      # This reference row measures host CPU performance.
   minutes: 1.35     # slower independently timed cold command, in minutes
 
 # ------------------------------------------------------------------------------------------------------------
