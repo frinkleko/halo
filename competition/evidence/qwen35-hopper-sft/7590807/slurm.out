@@ -1,0 +1,61 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 09:30:39
+Job ID:    7590807
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T09:30:41-05:00 installing Apptainer
+2026-12-06T09:30:41-05:00 pulling pinned Halo image
+2026-12-06T09:30:41-05:00 copying cached pinned SIF
+/tmp/halo-prep-7590807.HyCmgv/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-06T09:31:02-05:00 running Halo experiment
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline 2026-12-06T14:31:03.752+00:00
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline pass 101.14s
+correctness-fit-qwen35-1024x42-00-baseline 2026-12-06T14:32:44.913+00:00
+correctness-fit-qwen35-1024x42-00-baseline pass 139.93s
+correctness-fit-qwen35-1024x42-00-candidate 2026-12-06T14:35:04.844+00:00
+correctness-fit-qwen35-1024x42-00-candidate pass 161.11s
+correctness-fit-qwen35-2048x22-00-baseline 2026-12-06T14:37:45.967+00:00
+correctness-fit-qwen35-2048x22-00-baseline pass 58.40s
+correctness-fit-qwen35-2048x22-00-candidate 2026-12-06T14:38:44.380+00:00
+correctness-fit-qwen35-2048x22-00-candidate pass 79.83s
+correctness-fit-qwen35-4096x11-00-baseline 2026-12-06T14:40:04.210+00:00
+correctness-fit-qwen35-4096x11-00-baseline pass 55.43s
+correctness-fit-qwen35-4096x11-00-candidate 2026-12-06T14:40:59.650+00:00
+correctness-fit-qwen35-4096x11-00-candidate pass 74.11s
+correctness-fit-qwen35-8192x6-00-baseline 2026-12-06T14:42:13.781+00:00
+correctness-fit-qwen35-8192x6-00-baseline pass 66.84s
+correctness-fit-qwen35-8192x6-00-candidate 2026-12-06T14:43:20.639+00:00
+correctness-fit-qwen35-8192x6-00-candidate pass 100.93s
+correctness-fit-qwen35-16384x3-00-baseline 2026-12-06T14:45:01.570+00:00
+correctness-fit-qwen35-16384x3-00-baseline pass 54.13s
+correctness-fit-qwen35-16384x3-00-candidate 2026-12-06T14:45:55.705+00:00
+correctness-fit-qwen35-16384x3-00-candidate pass 79.24s
+measure-fit-qwen35-32768x2-01-baseline 2026-12-06T14:47:14.948+00:00
+measure-fit-qwen35-32768x2-01-baseline pass 66.09s
+measure-fit-qwen35-32768x2-01-candidate 2026-12-06T14:48:21.044+00:00
+measure-fit-qwen35-32768x2-01-candidate pass 66.84s
+measure-fit-qwen35-32768x2-02-candidate 2026-12-06T14:49:27.889+00:00
+measure-fit-qwen35-32768x2-02-candidate pass 54.88s
+measure-fit-qwen35-32768x2-02-baseline 2026-12-06T14:50:22.782+00:00
+measure-fit-qwen35-32768x2-02-baseline pass 54.68s
+measure-fit-qwen35-32768x2-03-baseline 2026-12-06T14:51:17.462+00:00
+measure-fit-qwen35-32768x2-03-baseline pass 54.79s
+measure-fit-qwen35-32768x2-03-candidate 2026-12-06T14:52:12.269+00:00
+measure-fit-qwen35-32768x2-03-candidate pass 54.64s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 09:53:09
+Job ID:        7590807
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=8,gres/gpu:h100=1,mem=80G,node=1
+Rsrc Used:     cput=03:00:08,vmem=0,walltime=00:22:31,mem=32075764K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

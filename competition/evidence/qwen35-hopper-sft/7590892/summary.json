@@ -1,0 +1,20 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "9c3b4bd9c738c7e5c0a6807dd87c8f455b06491a"
+  },
+  "status": "failed",
+  "attempts": 8,
+  "parity": {},
+  "workloads": {
+    "hf-gated-backward-and-optimizer-oracles": {
+      "metric": "validated",
+      "direction": "higher",
+      "paired_blocks": {},
+      "failed_or_incomplete_blocks": [
+        1
+      ],
+      "speedup": null
+    }
+  }
+}

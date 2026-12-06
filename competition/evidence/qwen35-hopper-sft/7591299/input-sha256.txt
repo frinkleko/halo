@@ -1,0 +1,7 @@
+701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-Uq7igqSG/ice/micromamba
+eaca27b405725f75b08f4ed87da181f8ba81ae45f09a7538596032912cb929ed  /tmp/halo-prep-7591299.EE9AUQ/runner.py
+a22e9fd433ab5929fb9731cfb54552db4ae4fec41326d7155cb5cd335d739b2c  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-Uq7igqSG/results/7591299/plan.json
+0bebd5c4fc5a015d9a5265fcafeb3886cdacaf8d6da6496687a057f6a7ceb88b  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-Uq7igqSG/ice/run.sbatch
+c23838308793deecaf790d13d21d77d94d27e9c4b018a88e70302b68e365a7ef  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-Uq7igqSG/assets/hf-ring-mini-native-eos-4k.yaml
+59e4a99ced1a9cd24a7781ec650f287dc440d45274313884271acbe2d44e3d0e  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-Uq7igqSG/assets/hf-ring-native-eos-chat.jinja
+03a865fc9a0866ebb26d42b9f858d04dd7ea11baf802b2934ce53a23535a5bdf  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-Uq7igqSG/assets/ring-mini-linear-native-lora.py

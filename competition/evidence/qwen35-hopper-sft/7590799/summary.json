@@ -1,0 +1,45 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "9c3b4bd9c738c7e5c0a6807dd87c8f455b06491a"
+  },
+  "status": "pass",
+  "attempts": 6,
+  "parity": {},
+  "workloads": {
+    "qwen35-4b-native-lora-4096x1": {
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.3031396269877147,
+        "2": 1.2992500222546408,
+        "3": 1.308422026315465
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.3031396269877147,
+        "mad": 0.0038896047330738703,
+        "min": 1.2992500222546408,
+        "p95": 1.3078937863826898,
+        "max": 1.308422026315465
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 8462.765241898845,
+        "mad": 15.566636439751164,
+        "min": 8365.451654576744,
+        "p95": 8476.775214694622,
+        "max": 8478.331878338597
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 11015.472881613652,
+        "mad": 12.69185899900549,
+        "min": 10945.541204925361,
+        "p95": 11026.895554712757,
+        "max": 11028.164740612658
+      }
+    }
+  }
+}

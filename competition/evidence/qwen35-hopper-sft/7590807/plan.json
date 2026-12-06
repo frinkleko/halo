@@ -1,0 +1,158 @@
+{
+  "kind": "SFT capacity boundary",
+  "description": "Test independent fit value of the five-part Qwen3.5 combination against db5 on one H100. Both arms try one batch above the released baseline fit. The 32Kx2 boundary has three interleaved pairs.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-qwen35-checkpoint-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "prepare",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--prepare-lengths",
+        "1024",
+        "2048",
+        "4096",
+        "8192",
+        "16384",
+        "32768",
+        "--max-batch-tokens",
+        "98304",
+        "--gpu",
+        "H100"
+      ],
+      "parser": "json",
+      "timeout_s": 1800,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "correctness": [
+    {
+      "name": "fit-qwen35-1024x42",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-boundary-fit.py",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "1024",
+        "42"
+      ],
+      "parser": "json",
+      "timeout_s": 450,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    },
+    {
+      "name": "fit-qwen35-2048x22",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-boundary-fit.py",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "2048",
+        "22"
+      ],
+      "parser": "json",
+      "timeout_s": 450,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    },
+    {
+      "name": "fit-qwen35-4096x11",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-boundary-fit.py",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "4096",
+        "11"
+      ],
+      "parser": "json",
+      "timeout_s": 450,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    },
+    {
+      "name": "fit-qwen35-8192x6",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-boundary-fit.py",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "8192",
+        "6"
+      ],
+      "parser": "json",
+      "timeout_s": 450,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    },
+    {
+      "name": "fit-qwen35-16384x3",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-boundary-fit.py",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "16384",
+        "3"
+      ],
+      "parser": "json",
+      "timeout_s": 450,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "fit-qwen35-32768x2",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-boundary-fit.py",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "32768",
+        "2"
+      ],
+      "parser": "json",
+      "timeout_s": 450,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "metric": "wall_s",
+      "direction": "lower",
+      "prime": false
+    }
+  ]
+}

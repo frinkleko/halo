@@ -1,0 +1,45 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "9c3b4bd9c738c7e5c0a6807dd87c8f455b06491a"
+  },
+  "status": "pass",
+  "attempts": 9,
+  "parity": {},
+  "workloads": {
+    "ring-mini-linear-native-lora-4096x1": {
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.19928186557435,
+        "2": 1.219289310560189,
+        "3": 1.1948183102671854
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.19928186557435,
+        "mad": 0.0044635553071645795,
+        "min": 1.1948183102671854,
+        "p95": 1.217288566061605,
+        "max": 1.219289310560189
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 15901.672079533106,
+        "mad": 26.26793467862626,
+        "min": 15678.235528233507,
+        "p95": 15925.313220743868,
+        "max": 15927.940014211732
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 19102.089615000186,
+        "mad": 14.21537301990611,
+        "min": 18999.608964490628,
+        "p95": 19114.8834507181,
+        "max": 19116.304988020092
+      }
+    }
+  }
+}

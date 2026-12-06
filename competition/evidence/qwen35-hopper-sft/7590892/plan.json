@@ -1,0 +1,37 @@
+{
+  "kind": "In-image qualification",
+  "description": "Gated backward, FlashAttention causal loss, and AdamWBF16 source tests for the five-part HF candidate.",
+  "blocks": 1,
+  "correctness": [
+    {
+      "name": "hf-source-ruff",
+      "argv": ["ruff", "check", "halo", "tests/cpu/conventions"],
+      "parser": "exit",
+      "timeout_s": 120
+    },
+    {
+      "name": "hf-source-cpu-targeted",
+      "argv": ["python", "-m", "pytest", "-q", "-m", "cpu", "tests/cpu/kernels/test_gated_delta_backward.py", "tests/cpu/model_loading/test_liger_patch_scoping.py", "tests/cpu/optimizers/test_adamw_bf16_fused_launch.py"],
+      "parser": "exit",
+      "timeout_s": 600,
+      "env": {"CUDA_VISIBLE_DEVICES": ""}
+    },
+    {
+      "name": "hf-source-cpu-conventions",
+      "argv": ["python", "-m", "pytest", "-q", "-m", "cpu", "tests/cpu/conventions"],
+      "parser": "exit",
+      "timeout_s": 1000,
+      "env": {"CUDA_VISIBLE_DEVICES": ""}
+    }
+  ],
+  "workloads": [
+    {
+      "name": "hf-gated-backward-and-optimizer-oracles",
+      "argv": ["python", "/assets/hf-qwen35-source-check.py", "${RESULT_DIR}/metrics.json"],
+      "parser": "json",
+      "metric": "validated",
+      "direction": "higher",
+      "timeout_s": 880
+    }
+  ]
+}

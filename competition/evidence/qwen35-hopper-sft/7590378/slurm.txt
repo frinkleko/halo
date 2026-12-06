@@ -1,0 +1,4 @@
+JobID|State|Elapsed|ExitCode|NodeList|AllocTRES
+7590378|TIMEOUT|02:00:11|0:0|atl1-1-03-010-25-0|billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=80G,node=1
+7590378.batch|CANCELLED|02:00:13|0:15|atl1-1-03-010-25-0|cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=80G,node=1
+7590378.extern|COMPLETED|02:00:13|0:0|atl1-1-03-010-25-0|billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=80G,node=1

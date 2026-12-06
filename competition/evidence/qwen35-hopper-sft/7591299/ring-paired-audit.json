@@ -1,0 +1,187 @@
+{
+  "scope": "Real inclusionAI/Ring-mini-linear-2.0, SFT LoRA, one H100, 4K x 1 and three pairs",
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "9c3b4bd9c738c7e5c0a6807dd87c8f455b06491a"
+  },
+  "point": {
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "batch": 1,
+    "capacity_screen": false,
+    "canonical_sha256": "72b205ca33db4b1694e5dd8f831a65b3f24cd8d8f6400fcdff932cb111ab13c6",
+    "matched_fields": [
+      "semantic_config_sha256",
+      "canonical_sha256",
+      "batch_digests",
+      "layout_digests",
+      "tokens_per_step_list",
+      "samples_per_step_list",
+      "order_verification",
+      "data_verification",
+      "stepped_parameters",
+      "parameter_steps",
+      "measured_from_step",
+      "steady_tokens",
+      "versions",
+      "gpu_name"
+    ],
+    "metric": "screen_tokens_per_second_per_gpu",
+    "measured_from_step": 9,
+    "matched_prior_prefix_rows": null,
+    "estimated_active_gpu_telemetry": {
+      "baseline": [
+        {
+          "samples_over_50pct_gpu_util": 24,
+          "estimated_utc_interval": [
+            "2026-12-06T16:30:23.398390+00:00",
+            "2026-12-06T16:30:29.570186+00:00"
+          ],
+          "sm_mhz_median": 1965.0,
+          "temperature_c_median": 57.0,
+          "temperature_c_max": 58.0,
+          "power_w_median": 517.105
+        },
+        {
+          "samples_over_50pct_gpu_util": 25,
+          "estimated_utc_interval": [
+            "2026-12-06T16:33:36.011152+00:00",
+            "2026-12-06T16:33:42.281246+00:00"
+          ],
+          "sm_mhz_median": 1965.0,
+          "temperature_c_median": 57.0,
+          "temperature_c_max": 59.0,
+          "power_w_median": 513.22
+        },
+        {
+          "samples_over_50pct_gpu_util": 24,
+          "estimated_utc_interval": [
+            "2026-12-06T16:34:41.250708+00:00",
+            "2026-12-06T16:34:47.432700+00:00"
+          ],
+          "sm_mhz_median": 1942.5,
+          "temperature_c_median": 57.0,
+          "temperature_c_max": 58.0,
+          "power_w_median": 517.415
+        }
+      ],
+      "candidate": [
+        {
+          "samples_over_50pct_gpu_util": 20,
+          "estimated_utc_interval": [
+            "2026-12-06T16:31:28.245667+00:00",
+            "2026-12-06T16:31:33.391910+00:00"
+          ],
+          "sm_mhz_median": 1920.0,
+          "temperature_c_median": 58.0,
+          "temperature_c_max": 59.0,
+          "power_w_median": 553.885
+        },
+        {
+          "samples_over_50pct_gpu_util": 20,
+          "estimated_utc_interval": [
+            "2026-12-06T16:32:31.978799+00:00",
+            "2026-12-06T16:32:37.121215+00:00"
+          ],
+          "sm_mhz_median": 1920.0,
+          "temperature_c_median": 58.0,
+          "temperature_c_max": 59.0,
+          "power_w_median": 547.96
+        },
+        {
+          "samples_over_50pct_gpu_util": 20,
+          "estimated_utc_interval": [
+            "2026-12-06T16:35:46.285991+00:00",
+            "2026-12-06T16:35:51.459992+00:00"
+          ],
+          "sm_mhz_median": 1927.5,
+          "temperature_c_median": 58.0,
+          "temperature_c_max": 59.0,
+          "power_w_median": 549.43
+        }
+      ]
+    },
+    "loss_checks": {
+      "step1": {
+        "head": [
+          2.293545961380005,
+          2.293545961380005,
+          2.293545961380005
+        ],
+        "band": [
+          2.270610501766205,
+          2.3164814209938047
+        ],
+        "outside": [],
+        "pass": true
+      },
+      "stepwise": [
+        {
+          "pass": true,
+          "outside": []
+        },
+        {
+          "pass": true,
+          "outside": []
+        },
+        {
+          "pass": true,
+          "outside": []
+        }
+      ],
+      "mean": {
+        "pass": true,
+        "base_mean": 1.9068876761262132,
+        "head_mean": 1.9062726177195068,
+        "allowed": 0.009534438380631066,
+        "outside": []
+      }
+    },
+    "first_losses": {
+      "baseline": [
+        2.293545961380005,
+        2.293545961380005,
+        2.293545961380005
+      ],
+      "candidate": [
+        2.293545961380005,
+        2.293545961380005,
+        2.293545961380005
+      ]
+    },
+    "max_paired_loss_delta": 0.030303478240966797,
+    "max_paired_grad_norm_delta": 2.5916948318481445,
+    "rates": {
+      "baseline": [
+        15927.940014211732,
+        15678.235528233507,
+        15901.672079533106
+      ],
+      "candidate": [
+        19102.089615000186,
+        19116.304988020092,
+        18999.608964490628
+      ]
+    },
+    "median_paired_speedup": 1.19928186557435,
+    "stock_noise_margin": 0.014033579580381286,
+    "within_stock_noise": false,
+    "median_metrics": {
+      "baseline": {
+        "tokens_per_second_per_gpu": 15890.091407552645,
+        "steady_wall_s": 6.959808925166726,
+        "whole_child_wall_s": 43.44141897326335,
+        "time_to_first_step_s": 33.234612226486206,
+        "peak_mem_allocated_gib": 34.61697959899902,
+        "peak_mem_reserved_gib": 35.7421875
+      },
+      "candidate": {
+        "tokens_per_second_per_gpu": 19114.89551133716,
+        "steady_wall_s": 5.785645018797368,
+        "whole_child_wall_s": 41.831318601965904,
+        "time_to_first_step_s": 33.1939263343811,
+        "peak_mem_allocated_gib": 34.61697959899902,
+        "peak_mem_reserved_gib": 35.7421875
+      }
+    }
+  }
+}

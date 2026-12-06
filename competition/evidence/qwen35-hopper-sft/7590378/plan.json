@@ -1,0 +1,176 @@
+{
+  "kind": "Native SFT factorial",
+  "description": "Qwen3.5-4B H100 on fd0733de in all arms. Compare the Qwen3 validated wide causal loss, grouped AdamWBF16, and their combination. Four shapes cover the short row, both saturated cases and 32K.",
+  "factorial": {
+    "first": "2c858388d48c18f6f00ea4c520050492f6111f77",
+    "second": "6738596d52cecd97162b63f4152aac47cce09802"
+  },
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-qwen35-checkpoint-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "prepare",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--prepare-lengths",
+        "1024",
+        "4096",
+        "32768",
+        "--max-batch-tokens",
+        "98304",
+        "--gpu",
+        "H100"
+      ],
+      "parser": "json",
+      "timeout_s": 1800,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "qwen35-4b-native-lora-1024x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "1024",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1",
+        "--record-wrapper",
+        "/assets/hf-qwen35-ce-factorial-record.py"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-4096x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1",
+        "--record-wrapper",
+        "/assets/hf-qwen35-ce-factorial-record.py"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-1024x41",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "1024",
+        "--measure-from",
+        "9",
+        "--batch",
+        "41",
+        "--record-wrapper",
+        "/assets/hf-qwen35-ce-factorial-record.py"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-32768x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "32768",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1",
+        "--record-wrapper",
+        "/assets/hf-qwen35-ce-factorial-record.py"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "Cross-model SFT transfer",
+  "description": "Ring-mini-linear-2.0 real checkpoint, one H100 and three pairs, unchanged candidate source compared to db5.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-ring-mini-checkpoint-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/ring-mini-linear-native-lora.py",
+        "prepare",
+        "/pilot/input/ring-mini-linear-native-lora",
+        "/assets/hf-ring-mini-native-eos-4k.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096",
+        "--gpu",
+        "H100"
+      ],
+      "parser": "json",
+      "timeout_s": 1800,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "ring-mini-linear-native-lora-4096x1",
+      "argv": [
+        "python",
+        "/assets/ring-mini-linear-native-lora.py",
+        "measure",
+        "/pilot/input/ring-mini-linear-native-lora",
+        "/assets/hf-ring-mini-native-eos-4k.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    }
+  ]
+}

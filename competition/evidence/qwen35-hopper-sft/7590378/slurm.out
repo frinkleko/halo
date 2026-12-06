@@ -1,0 +1,150 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 07:06:18
+Job ID:    7590378
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T07:06:19-05:00 installing Apptainer
+2026-12-06T07:06:20-05:00 pulling pinned Halo image
+2026-12-06T07:06:20-05:00 copying cached pinned SIF
+/tmp/halo-prep-7590378.TItoCG/halo.sif: OK
+2026-12-06T07:06:42-05:00 running Halo experiment
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline 2026-12-06T12:06:43.361+00:00
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline pass 91.03s
+prime-qwen35-4b-native-lora-1024x1-00-baseline 2026-12-06T12:08:14.397+00:00
+prime-qwen35-4b-native-lora-1024x1-00-baseline pass 144.04s
+prime-qwen35-4b-native-lora-1024x1-00-first 2026-12-06T12:10:38.445+00:00
+prime-qwen35-4b-native-lora-1024x1-00-first pass 142.49s
+prime-qwen35-4b-native-lora-1024x1-00-second 2026-12-06T12:13:00.948+00:00
+prime-qwen35-4b-native-lora-1024x1-00-second pass 142.49s
+prime-qwen35-4b-native-lora-1024x1-00-candidate 2026-12-06T12:15:23.437+00:00
+prime-qwen35-4b-native-lora-1024x1-00-candidate pass 141.75s
+measure-qwen35-4b-native-lora-1024x1-01-baseline 2026-12-06T12:17:45.185+00:00
+measure-qwen35-4b-native-lora-1024x1-01-baseline pass 57.33s
+measure-qwen35-4b-native-lora-1024x1-01-first 2026-12-06T12:18:42.529+00:00
+measure-qwen35-4b-native-lora-1024x1-01-first pass 56.68s
+measure-qwen35-4b-native-lora-1024x1-01-candidate 2026-12-06T12:19:39.211+00:00
+measure-qwen35-4b-native-lora-1024x1-01-candidate pass 55.83s
+measure-qwen35-4b-native-lora-1024x1-01-second 2026-12-06T12:20:35.050+00:00
+measure-qwen35-4b-native-lora-1024x1-01-second pass 56.53s
+measure-qwen35-4b-native-lora-1024x1-02-first 2026-12-06T12:21:31.601+00:00
+measure-qwen35-4b-native-lora-1024x1-02-first pass 56.75s
+measure-qwen35-4b-native-lora-1024x1-02-second 2026-12-06T12:22:28.358+00:00
+measure-qwen35-4b-native-lora-1024x1-02-second pass 56.44s
+measure-qwen35-4b-native-lora-1024x1-02-baseline 2026-12-06T12:23:24.804+00:00
+measure-qwen35-4b-native-lora-1024x1-02-baseline pass 57.23s
+measure-qwen35-4b-native-lora-1024x1-02-candidate 2026-12-06T12:24:22.049+00:00
+measure-qwen35-4b-native-lora-1024x1-02-candidate pass 55.84s
+measure-qwen35-4b-native-lora-1024x1-03-second 2026-12-06T12:25:17.892+00:00
+measure-qwen35-4b-native-lora-1024x1-03-second pass 56.43s
+measure-qwen35-4b-native-lora-1024x1-03-candidate 2026-12-06T12:26:14.336+00:00
+measure-qwen35-4b-native-lora-1024x1-03-candidate pass 55.98s
+measure-qwen35-4b-native-lora-1024x1-03-first 2026-12-06T12:27:10.331+00:00
+measure-qwen35-4b-native-lora-1024x1-03-first pass 56.79s
+measure-qwen35-4b-native-lora-1024x1-03-baseline 2026-12-06T12:28:07.175+00:00
+measure-qwen35-4b-native-lora-1024x1-03-baseline pass 57.79s
+prime-qwen35-4b-native-lora-4096x1-00-baseline 2026-12-06T12:29:04.984+00:00
+prime-qwen35-4b-native-lora-4096x1-00-baseline pass 67.76s
+prime-qwen35-4b-native-lora-4096x1-00-first 2026-12-06T12:30:12.763+00:00
+prime-qwen35-4b-native-lora-4096x1-00-first pass 65.34s
+prime-qwen35-4b-native-lora-4096x1-00-second 2026-12-06T12:31:18.112+00:00
+prime-qwen35-4b-native-lora-4096x1-00-second pass 65.30s
+prime-qwen35-4b-native-lora-4096x1-00-candidate 2026-12-06T12:32:23.430+00:00
+prime-qwen35-4b-native-lora-4096x1-00-candidate pass 64.55s
+measure-qwen35-4b-native-lora-4096x1-01-baseline 2026-12-06T12:33:28.001+00:00
+measure-qwen35-4b-native-lora-4096x1-01-baseline pass 59.65s
+measure-qwen35-4b-native-lora-4096x1-01-first 2026-12-06T12:34:27.652+00:00
+measure-qwen35-4b-native-lora-4096x1-01-first pass 58.84s
+measure-qwen35-4b-native-lora-4096x1-01-candidate 2026-12-06T12:35:26.492+00:00
+measure-qwen35-4b-native-lora-4096x1-01-candidate pass 58.05s
+measure-qwen35-4b-native-lora-4096x1-01-second 2026-12-06T12:36:24.560+00:00
+measure-qwen35-4b-native-lora-4096x1-01-second pass 58.84s
+measure-qwen35-4b-native-lora-4096x1-02-first 2026-12-06T12:37:23.423+00:00
+measure-qwen35-4b-native-lora-4096x1-02-first pass 58.90s
+measure-qwen35-4b-native-lora-4096x1-02-second 2026-12-06T12:38:22.341+00:00
+measure-qwen35-4b-native-lora-4096x1-02-second pass 58.85s
+measure-qwen35-4b-native-lora-4096x1-02-baseline 2026-12-06T12:39:21.214+00:00
+measure-qwen35-4b-native-lora-4096x1-02-baseline pass 59.53s
+measure-qwen35-4b-native-lora-4096x1-02-candidate 2026-12-06T12:40:20.763+00:00
+measure-qwen35-4b-native-lora-4096x1-02-candidate pass 58.19s
+measure-qwen35-4b-native-lora-4096x1-03-second 2026-12-06T12:41:18.958+00:00
+measure-qwen35-4b-native-lora-4096x1-03-second pass 58.84s
+measure-qwen35-4b-native-lora-4096x1-03-candidate 2026-12-06T12:42:17.807+00:00
+measure-qwen35-4b-native-lora-4096x1-03-candidate pass 58.20s
+measure-qwen35-4b-native-lora-4096x1-03-first 2026-12-06T12:43:16.022+00:00
+measure-qwen35-4b-native-lora-4096x1-03-first pass 58.94s
+measure-qwen35-4b-native-lora-4096x1-03-baseline 2026-12-06T12:44:14.971+00:00
+measure-qwen35-4b-native-lora-4096x1-03-baseline pass 59.55s
+prime-qwen35-4b-native-lora-1024x41-00-baseline 2026-12-06T12:45:14.534+00:00
+prime-qwen35-4b-native-lora-1024x41-00-baseline pass 183.53s
+prime-qwen35-4b-native-lora-1024x41-00-first 2026-12-06T12:48:18.073+00:00
+prime-qwen35-4b-native-lora-1024x41-00-first pass 180.53s
+prime-qwen35-4b-native-lora-1024x41-00-second 2026-12-06T12:51:18.607+00:00
+prime-qwen35-4b-native-lora-1024x41-00-second pass 183.02s
+prime-qwen35-4b-native-lora-1024x41-00-candidate 2026-12-06T12:54:21.652+00:00
+prime-qwen35-4b-native-lora-1024x41-00-candidate pass 180.28s
+measure-qwen35-4b-native-lora-1024x41-01-baseline 2026-12-06T12:57:21.951+00:00
+measure-qwen35-4b-native-lora-1024x41-01-baseline pass 156.64s
+measure-qwen35-4b-native-lora-1024x41-01-first 2026-12-06T12:59:58.614+00:00
+measure-qwen35-4b-native-lora-1024x41-01-first pass 154.70s
+measure-qwen35-4b-native-lora-1024x41-01-candidate 2026-12-06T13:02:33.320+00:00
+measure-qwen35-4b-native-lora-1024x41-01-candidate pass 154.04s
+measure-qwen35-4b-native-lora-1024x41-01-second 2026-12-06T13:05:07.374+00:00
+measure-qwen35-4b-native-lora-1024x41-01-second pass 156.45s
+measure-qwen35-4b-native-lora-1024x41-02-first 2026-12-06T13:07:43.838+00:00
+measure-qwen35-4b-native-lora-1024x41-02-first pass 154.45s
+measure-qwen35-4b-native-lora-1024x41-02-second 2026-12-06T13:10:18.293+00:00
+measure-qwen35-4b-native-lora-1024x41-02-second pass 156.50s
+measure-qwen35-4b-native-lora-1024x41-02-baseline 2026-12-06T13:12:54.811+00:00
+measure-qwen35-4b-native-lora-1024x41-02-baseline pass 156.94s
+measure-qwen35-4b-native-lora-1024x41-02-candidate 2026-12-06T13:15:31.767+00:00
+measure-qwen35-4b-native-lora-1024x41-02-candidate pass 154.05s
+measure-qwen35-4b-native-lora-1024x41-03-second 2026-12-06T13:18:05.817+00:00
+measure-qwen35-4b-native-lora-1024x41-03-second pass 156.51s
+measure-qwen35-4b-native-lora-1024x41-03-candidate 2026-12-06T13:20:42.353+00:00
+measure-qwen35-4b-native-lora-1024x41-03-candidate pass 154.11s
+measure-qwen35-4b-native-lora-1024x41-03-first 2026-12-06T13:23:16.461+00:00
+measure-qwen35-4b-native-lora-1024x41-03-first pass 154.41s
+measure-qwen35-4b-native-lora-1024x41-03-baseline 2026-12-06T13:25:50.874+00:00
+measure-qwen35-4b-native-lora-1024x41-03-baseline pass 156.65s
+prime-qwen35-4b-native-lora-32768x1-00-baseline 2026-12-06T13:28:27.549+00:00
+prime-qwen35-4b-native-lora-32768x1-00-baseline pass 196.59s
+prime-qwen35-4b-native-lora-32768x1-00-first 2026-12-06T13:31:44.145+00:00
+prime-qwen35-4b-native-lora-32768x1-00-first pass 194.74s
+prime-qwen35-4b-native-lora-32768x1-00-second 2026-12-06T13:34:58.885+00:00
+prime-qwen35-4b-native-lora-32768x1-00-second pass 196.31s
+prime-qwen35-4b-native-lora-32768x1-00-candidate 2026-12-06T13:38:15.205+00:00
+prime-qwen35-4b-native-lora-32768x1-00-candidate pass 194.65s
+measure-qwen35-4b-native-lora-32768x1-01-baseline 2026-12-06T13:41:29.867+00:00
+measure-qwen35-4b-native-lora-32768x1-01-baseline pass 171.61s
+measure-qwen35-4b-native-lora-32768x1-01-first 2026-12-06T13:44:21.488+00:00
+measure-qwen35-4b-native-lora-32768x1-01-first pass 170.00s
+measure-qwen35-4b-native-lora-32768x1-01-candidate 2026-12-06T13:47:11.508+00:00
+measure-qwen35-4b-native-lora-32768x1-01-candidate pass 170.21s
+measure-qwen35-4b-native-lora-32768x1-01-second 2026-12-06T13:50:01.719+00:00
+measure-qwen35-4b-native-lora-32768x1-01-second pass 172.66s
+measure-qwen35-4b-native-lora-32768x1-02-first 2026-12-06T13:52:54.383+00:00
+measure-qwen35-4b-native-lora-32768x1-02-first pass 171.21s
+measure-qwen35-4b-native-lora-32768x1-02-second 2026-12-06T13:55:45.609+00:00
+measure-qwen35-4b-native-lora-32768x1-02-second pass 173.88s
+measure-qwen35-4b-native-lora-32768x1-02-baseline 2026-12-06T13:58:39.490+00:00
+measure-qwen35-4b-native-lora-32768x1-02-baseline pass 173.88s
+measure-qwen35-4b-native-lora-32768x1-02-candidate 2026-12-06T14:01:33.382+00:00
+measure-qwen35-4b-native-lora-32768x1-02-candidate pass 170.93s
+measure-qwen35-4b-native-lora-32768x1-03-second 2026-12-06T14:04:24.319+00:00
+[2026-12-06T09:06:28.004] error: *** JOB 7590378 ON atl1-1-03-010-25-0 CANCELLED AT 2026-12-06T09:06:28 DUE TO TIME LIMIT ***
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 09:06:31
+Job ID:        7590378
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=8,gres/gpu:h100=1,mem=80G,node=1
+Rsrc Used:     cput=16:01:28,vmem=0,walltime=02:00:11,mem=32224056K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

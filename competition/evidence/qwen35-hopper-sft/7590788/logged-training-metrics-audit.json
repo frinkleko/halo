@@ -1,0 +1,734 @@
+{
+  "1024x1": {
+    "candidate": {
+      "num_supervised_tokens": 25996,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            1.152,
+            1.152,
+            1.152
+          ],
+          "candidate": [
+            1.152,
+            1.152,
+            1.152
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.6608,
+            0.6608,
+            0.6608
+          ],
+          "candidate": [
+            0.6608,
+            0.6608,
+            0.6608
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "1024xmax": {
+    "candidate": {
+      "num_supervised_tokens": 978308,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            0.9946,
+            0.9946,
+            0.9946
+          ],
+          "candidate": [
+            0.9946,
+            0.9946,
+            0.9946
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.6821,
+            0.6821,
+            0.6821
+          ],
+          "candidate": [
+            0.6821,
+            0.6821,
+            0.6821
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "16384x1": {
+    "candidate": {
+      "num_supervised_tokens": 407167,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            1.005,
+            1.005,
+            1.005
+          ],
+          "candidate": [
+            1.005,
+            1.005,
+            1.005
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.7035,
+            0.7035,
+            0.7035
+          ],
+          "candidate": [
+            0.7035,
+            0.7035,
+            0.7035
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "16384xmax": {
+    "candidate": {
+      "num_supervised_tokens": 805742,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            0.9762,
+            0.9762,
+            0.9762
+          ],
+          "candidate": [
+            0.9762,
+            0.9762,
+            0.9762
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.7069,
+            0.7069,
+            0.7069
+          ],
+          "candidate": [
+            0.7069,
+            0.7069,
+            0.7069
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "2048x1": {
+    "candidate": {
+      "num_supervised_tokens": 51205,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            1.347,
+            1.347,
+            1.347
+          ],
+          "candidate": [
+            1.347,
+            1.347,
+            1.347
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.6209,
+            0.6209,
+            0.6209
+          ],
+          "candidate": [
+            0.6209,
+            0.6209,
+            0.6209
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "2048xmax": {
+    "candidate": {
+      "num_supervised_tokens": 1017762,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            0.969,
+            0.969,
+            0.969
+          ],
+          "candidate": [
+            0.969,
+            0.969,
+            0.969
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.694,
+            0.694,
+            0.694
+          ],
+          "candidate": [
+            0.694,
+            0.694,
+            0.694
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "32768x1": {
+    "candidate": {
+      "num_supervised_tokens": 811323,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            0.9887,
+            0.9887,
+            0.9887
+          ],
+          "candidate": [
+            0.9887,
+            0.9887,
+            0.9887
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.7092,
+            0.7092,
+            0.7092
+          ],
+          "candidate": [
+            0.7092,
+            0.7092,
+            0.7092
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "32768xmax": {
+    "candidate": {
+      "num_supervised_tokens": 811323,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            0.9887,
+            0.9887,
+            0.9887
+          ],
+          "candidate": [
+            0.9887,
+            0.9887,
+            0.9887
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.7092,
+            0.7092,
+            0.7092
+          ],
+          "candidate": [
+            0.7092,
+            0.7092,
+            0.7092
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "4096x1": {
+    "candidate": {
+      "num_supervised_tokens": 101656,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            1.189,
+            1.189,
+            1.189
+          ],
+          "candidate": [
+            1.189,
+            1.189,
+            1.189
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.6558,
+            0.6558,
+            0.6558
+          ],
+          "candidate": [
+            0.6558,
+            0.6558,
+            0.6558
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "4096xmax": {
+    "candidate": {
+      "num_supervised_tokens": 987535,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            0.9983,
+            0.9983,
+            0.9983
+          ],
+          "candidate": [
+            0.9983,
+            0.9983,
+            0.9983
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.6928,
+            0.6928,
+            0.6928
+          ],
+          "candidate": [
+            0.6928,
+            0.6928,
+            0.6928
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "8192x1": {
+    "candidate": {
+      "num_supervised_tokens": 206388,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            1.122,
+            1.122,
+            1.122
+          ],
+          "candidate": [
+            1.122,
+            1.122,
+            1.122
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.6659,
+            0.6659,
+            0.6659
+          ],
+          "candidate": [
+            0.6659,
+            0.6659,
+            0.6659
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "8192xmax": {
+    "candidate": {
+      "num_supervised_tokens": 1000218,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            0.9671,
+            0.9671,
+            0.9671
+          ],
+          "candidate": [
+            0.9671,
+            0.9671,
+            0.9671
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.7074,
+            0.7074,
+            0.7074
+          ],
+          "candidate": [
+            0.7074,
+            0.7074,
+            0.7074
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  }
+}

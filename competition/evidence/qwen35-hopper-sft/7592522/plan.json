@@ -1,0 +1,35 @@
+{
+  "kind": "In-image qualification",
+  "description": "Retry the GPU-only tests from 7590892 with QuACK kernel and autotune caches in node-local scratch. CPU and Ruff passed in 7590892.",
+  "blocks": 1,
+  "workloads": [
+    {
+      "name": "hf-gated-backward-and-optimizer-oracles",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-source-check.py",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "validated",
+      "direction": "higher",
+      "timeout_s": 880,
+      "env": {
+        "QUACK_CACHE_DIR": "/pilot/cache/quack",
+        "QUACK_AUTOTUNE_CACHE_DIR": "/pilot/cache/quack-autotune"
+      }
+    }
+  ],
+  "prepare": [
+    {
+      "name": "h100-cuda-preflight",
+      "argv": [
+        "python",
+        "-c",
+        "import torch; torch.empty(1, device='cuda').zero_(); torch.cuda.synchronize()"
+      ],
+      "parser": "exit",
+      "timeout_s": 60
+    }
+  ]
+}

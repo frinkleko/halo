@@ -1,0 +1,43 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 09:53:34
+Job ID:    7590892
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T09:53:36-05:00 installing Apptainer
+2026-12-06T09:53:37-05:00 pulling pinned Halo image
+2026-12-06T09:53:37-05:00 copying cached pinned SIF
+/tmp/halo-prep-7590892.sO9Hwd/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-06T09:53:59-05:00 running Halo experiment
+correctness-hf-source-ruff-00-baseline 2026-12-06T14:54:00.142+00:00
+correctness-hf-source-ruff-00-baseline pass 0.13s
+correctness-hf-source-ruff-00-candidate 2026-12-06T14:54:00.273+00:00
+correctness-hf-source-ruff-00-candidate pass 0.06s
+correctness-hf-source-cpu-targeted-00-baseline 2026-12-06T14:54:00.340+00:00
+correctness-hf-source-cpu-targeted-00-baseline pass 89.12s
+correctness-hf-source-cpu-targeted-00-candidate 2026-12-06T14:55:29.481+00:00
+correctness-hf-source-cpu-targeted-00-candidate pass 87.10s
+correctness-hf-source-cpu-conventions-00-baseline 2026-12-06T14:56:56.586+00:00
+correctness-hf-source-cpu-conventions-00-baseline pass 537.44s
+correctness-hf-source-cpu-conventions-00-candidate 2026-12-06T15:05:54.033+00:00
+correctness-hf-source-cpu-conventions-00-candidate pass 512.07s
+measure-hf-gated-backward-and-optimizer-oracles-01-baseline 2026-12-06T15:14:26.114+00:00
+measure-hf-gated-backward-and-optimizer-oracles-01-baseline failed 139.52s
+measure-hf-gated-backward-and-optimizer-oracles-01-candidate 2026-12-06T15:16:45.640+00:00
+measure-hf-gated-backward-and-optimizer-oracles-01-candidate failed 137.47s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 10:19:04
+Job ID:        7590892
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=8,gres/gpu:h100=1,mem=80G,node=1
+Rsrc Used:     cput=03:24:08,vmem=0,walltime=00:25:31,mem=19029144K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------
