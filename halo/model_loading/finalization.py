@@ -14,7 +14,10 @@ from halo.model_loading.buffer_repair import apply_buffer_repairs
 from halo.model_loading.external_tables import attach_external_tables
 from halo.model_loading.lazy_safetensors.conversion import dequantizes_loop_experts
 from halo.models.attention.layout import has_gated_delta_net_layers
-from halo.models.families.muse_glimmer import install_muse_glimmer_sandwich_norm
+from halo.models.families.muse_glimmer import (
+    install_muse_glimmer_sandwich_norm,
+    install_muse_glimmer_tiled_cross_entropy,
+)
 from halo.models.introspection.config_access import text_config
 from halo.models.introspection.module_tree import backbone_with_layers, decoder_layers, embedding_module
 from halo.models.kernel_warmups import warm_registered_kernels
@@ -128,5 +131,6 @@ def finalize_loaded_model(
     _warn_on_torch_gated_backward(model)
     attach_external_tables(model, weights_dir, checkpoint_name)
     install_muse_glimmer_sandwich_norm(model)
+    install_muse_glimmer_tiled_cross_entropy(model)
     warm_registered_kernels(model)
     warm_fla_l2norm(model)
