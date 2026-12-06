@@ -27,7 +27,7 @@ The complete pinned FineWeb-Edu sample went from **2,823.4 to 4,105.1 rows/s (1.
 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16
 ```
 
-Run in the public Halo Hopper image on a node with 16 CPU cores available. The slower independently timed cold command completed within 1.52 minutes. [Cold receipts and test results](evidence/gemma-data-processing-h100)
+Run in the public Halo Hopper image on a node with 16 CPU cores available. The benchmark executes on the CPU. The slower independently timed cold command completed within 1.52 minutes. [Cold receipts and test results](evidence/gemma-data-processing-h100)
 
 ## What it builds on
 
