@@ -1,0 +1,60 @@
+{
+  "kind": "SFT capacity boundary",
+  "description": "Numerical companion to the H100 32Kx2 fit at the same microbatch, with both arms on one H200 and all offload and allocator settings matched.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-qwen35-checkpoint-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "prepare",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/hf-qwen35-hopper-offload-32k.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--prepare-lengths",
+        "32768",
+        "--max-batch-tokens",
+        "65536",
+        "--gpu",
+        "H200"
+      ],
+      "parser": "json",
+      "timeout_s": 1800,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false",
+        "PYTORCH_ALLOC_CONF": "expandable_segments:True"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "fit-qwen35-32768x2",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-boundary-fit.py",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/hf-qwen35-hopper-offload-32k.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "32768",
+        "2",
+        "--steps",
+        "32"
+      ],
+      "parser": "json",
+      "timeout_s": 900,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+        "PYTORCH_ALLOC_CONF": "expandable_segments:True"
+      },
+      "metric": "wall_s",
+      "direction": "lower",
+      "prime": false
+    }
+  ]
+}

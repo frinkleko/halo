@@ -1,0 +1,8 @@
+701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-SgWIufC2/ice/micromamba
+eaca27b405725f75b08f4ed87da181f8ba81ae45f09a7538596032912cb929ed  /tmp/halo-prep-7591404.1s9ZJD/runner.py
+4e4c59bb675b6906bf2687715ecae6f49ebb37a5784683bad7008475b182d752  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-SgWIufC2/results/7591404/plan.json
+57308c9101f77c160ae6804f05dce93180979ed54af2332d7c1a1acbd815db59  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-SgWIufC2/ice/run.sbatch
+be921ef3d249c57f17886635e6c30e07e03b2beded4182cab2831bf5a8a563d4  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-SgWIufC2/assets/hf-qwen35-ce-factorial-record.py
+debf3d157828bfe418f7b1c3ca679011a8c65c8294b387dd6ab9f59eefbe7d4b  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-SgWIufC2/assets/private-probe-source.bundle
+b6a7d2cccea671796ef96c0b78b3d2140355a080675f850f8f605b73e6c314be  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-SgWIufC2/assets/qwen35-4b-native-lora-4k-repeat.yaml
+089e8098c746ee874ae2779fc055c0c1d2a95b4cceb48e4829fd5b99934dd4e9  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-SgWIufC2/assets/qwen35-native-lora.py

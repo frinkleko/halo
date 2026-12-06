@@ -1,0 +1,43 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "c36327eade2bd44d7cb95d5a03cd5dc0a88843a7"
+  },
+  "status": "pass",
+  "attempts": 2,
+  "parity": {},
+  "workloads": {
+    "hf-qwen3-untied-tp2-liger": {
+      "metric": "validated",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      }
+    }
+  }
+}

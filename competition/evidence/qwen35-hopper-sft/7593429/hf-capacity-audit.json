@@ -1,0 +1,236 @@
+{
+  "32768x1": {
+    "baseline": [
+      {
+        "repeat": 1,
+        "fits": true,
+        "classification": "fits",
+        "log": "measure-fit-qwen35-32768x1-01-baseline/stdout.log",
+        "steps": 32,
+        "peak_allocated_gib": 53.92374229431152,
+        "median_step_s": 4.766715912148356,
+        "stock_timing_rate": 6862.626789458146,
+        "canonical_sha256": "241d89098dd50930b3f075bde16ec150b7449492ade9e17adf1bb5c8e2aee67e"
+      },
+      {
+        "repeat": 2,
+        "fits": true,
+        "classification": "fits",
+        "log": "measure-fit-qwen35-32768x1-02-baseline/stdout.log",
+        "steps": 32,
+        "peak_allocated_gib": 53.92374229431152,
+        "median_step_s": 4.784151843981817,
+        "stock_timing_rate": 6850.907342405565,
+        "canonical_sha256": "241d89098dd50930b3f075bde16ec150b7449492ade9e17adf1bb5c8e2aee67e"
+      },
+      {
+        "repeat": 3,
+        "fits": true,
+        "classification": "fits",
+        "log": "measure-fit-qwen35-32768x1-03-baseline/stdout.log",
+        "steps": 32,
+        "peak_allocated_gib": 53.92374229431152,
+        "median_step_s": 4.772125180577859,
+        "stock_timing_rate": 6866.279090860782,
+        "canonical_sha256": "241d89098dd50930b3f075bde16ec150b7449492ade9e17adf1bb5c8e2aee67e"
+      }
+    ],
+    "candidate": [
+      {
+        "repeat": 1,
+        "fits": true,
+        "classification": "fits",
+        "log": "measure-fit-qwen35-32768x1-01-candidate/stdout.log",
+        "steps": 32,
+        "peak_allocated_gib": 38.6112756729126,
+        "median_step_s": 4.20981239550747,
+        "stock_timing_rate": 7790.613586570527,
+        "canonical_sha256": "241d89098dd50930b3f075bde16ec150b7449492ade9e17adf1bb5c8e2aee67e"
+      },
+      {
+        "repeat": 2,
+        "fits": true,
+        "classification": "fits",
+        "log": "measure-fit-qwen35-32768x1-02-candidate/stdout.log",
+        "steps": 32,
+        "peak_allocated_gib": 38.6112756729126,
+        "median_step_s": 4.20511385332793,
+        "stock_timing_rate": 7795.070010862509,
+        "canonical_sha256": "241d89098dd50930b3f075bde16ec150b7449492ade9e17adf1bb5c8e2aee67e"
+      },
+      {
+        "repeat": 3,
+        "fits": true,
+        "classification": "fits",
+        "log": "measure-fit-qwen35-32768x1-03-candidate/stdout.log",
+        "steps": 32,
+        "peak_allocated_gib": 38.6112756729126,
+        "median_step_s": 4.185454714810476,
+        "stock_timing_rate": 7830.698966407989,
+        "canonical_sha256": "241d89098dd50930b3f075bde16ec150b7449492ade9e17adf1bb5c8e2aee67e"
+      }
+    ],
+    "paired_comparison": {
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "batch": 1,
+      "capacity_screen": false,
+      "canonical_sha256": "241d89098dd50930b3f075bde16ec150b7449492ade9e17adf1bb5c8e2aee67e",
+      "matched_fields": [
+        "semantic_config_sha256",
+        "canonical_sha256",
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "order_verification",
+        "data_verification",
+        "stepped_parameters",
+        "parameter_steps",
+        "measured_from_step",
+        "steady_tokens",
+        "versions",
+        "gpu_name"
+      ],
+      "metric": "tokens_per_second_per_gpu",
+      "measured_from_step": 6,
+      "matched_prior_prefix_rows": null,
+      "estimated_active_gpu_telemetry": {
+        "baseline": [
+          null,
+          null,
+          null
+        ],
+        "candidate": [
+          null,
+          null,
+          null
+        ]
+      },
+      "loss_checks": {
+        "step1": {
+          "head": [
+            1.1223466396331787,
+            1.1223466396331787,
+            1.1223466396331787
+          ],
+          "band": [
+            1.111123173236847,
+            1.1335701060295105
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "stepwise": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean": {
+          "pass": true,
+          "base_mean": 1.0849141856675508,
+          "head_mean": 1.0857084854956598,
+          "allowed": 0.005424570928337754,
+          "outside": []
+        }
+      },
+      "first_losses": {
+        "baseline": [
+          1.1223466396331787,
+          1.1223466396331787,
+          1.1223466396331787
+        ],
+        "candidate": [
+          1.1223466396331787,
+          1.1223466396331787,
+          1.1223466396331787
+        ]
+      },
+      "max_paired_loss_delta": 0.008201360702514648,
+      "max_paired_grad_norm_delta": 3.5625,
+      "rates": {
+        "baseline": [
+          6862.626789458146,
+          6850.907342405565,
+          6866.279090860782
+        ],
+        "candidate": [
+          7790.613586570527,
+          7795.070010862509,
+          7830.698966407989
+        ]
+      },
+      "median_paired_speedup": 1.137815711301887,
+      "stock_noise_margin": 0.01,
+      "within_stock_noise": false,
+      "median_metrics": {
+        "baseline": {
+          "tokens_per_second_per_gpu": 6862.626789458146,
+          "steady_wall_s": 128.92089678533375,
+          "whole_child_wall_s": 185.884081362281,
+          "time_to_first_step_s": 33.2652792930603,
+          "peak_mem_allocated_gib": 53.92374229431152,
+          "peak_mem_reserved_gib": 58.7421875
+        },
+        "candidate": {
+          "tokens_per_second_per_gpu": 7795.070010862509,
+          "steady_wall_s": 113.49942960962653,
+          "whole_child_wall_s": 166.42087761405855,
+          "time_to_first_step_s": 32.015685081481934,
+          "peak_mem_allocated_gib": 38.6112756729126,
+          "peak_mem_reserved_gib": 43.5859375
+        }
+      }
+    }
+  },
+  "32768x2": {
+    "baseline": [
+      {
+        "repeat": 1,
+        "fits": false,
+        "classification": "does not fit",
+        "log": "measure-fit-qwen35-32768x2-01-baseline/stdout.log"
+      },
+      {
+        "repeat": 2,
+        "fits": false,
+        "classification": "does not fit",
+        "log": "measure-fit-qwen35-32768x2-02-baseline/stdout.log"
+      },
+      {
+        "repeat": 3,
+        "fits": false,
+        "classification": "does not fit",
+        "log": "measure-fit-qwen35-32768x2-03-baseline/stdout.log"
+      }
+    ],
+    "candidate": [
+      {
+        "repeat": 1,
+        "fits": false,
+        "classification": "does not fit",
+        "log": "measure-fit-qwen35-32768x2-01-candidate/stdout.log"
+      },
+      {
+        "repeat": 2,
+        "fits": false,
+        "classification": "does not fit",
+        "log": "measure-fit-qwen35-32768x2-02-candidate/stdout.log"
+      },
+      {
+        "repeat": 3,
+        "fits": false,
+        "classification": "does not fit",
+        "log": "measure-fit-qwen35-32768x2-03-candidate/stdout.log"
+      }
+    ]
+  }
+}

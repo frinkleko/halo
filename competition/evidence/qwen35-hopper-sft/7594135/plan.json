@@ -1,0 +1,20 @@
+{
+  "kind": "TP2 correctness screen",
+  "description": "Existing untied dense TP2 AdamWBF16 training test, with the published Liger loss enabled equally on both arms. Checks the wide CE warm-up in the ordinary TP loader.",
+  "blocks": 1,
+  "workloads": [
+    {
+      "name": "hf-qwen3-untied-tp2-liger",
+      "argv": [
+        "python",
+        "-c",
+        "import json,subprocess,sys; from pathlib import Path; subprocess.run([\"torchrun\",\"--standalone\",\"--nproc-per-node=2\",\"/assets/hf-qwen3-tp2-liger.py\"],check=True); Path(sys.argv[1]).write_text(json.dumps({\"validated\":1})+\"\\n\")",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "validated",
+      "direction": "higher",
+      "timeout_s": 900
+    }
+  ]
+}

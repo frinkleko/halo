@@ -1,0 +1,60 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 11:36:07
+Job ID:    7591404
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T11:36:08-05:00 installing Apptainer
+2026-12-06T11:36:08-05:00 pulling pinned Halo image
+2026-12-06T11:36:08-05:00 copying cached pinned SIF
+/tmp/halo-prep-7591404.1s9ZJD/halo.sif: OK
+2026-12-06T11:36:29-05:00 running Halo experiment
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline 2026-12-06T16:36:29.990+00:00
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline pass 89.67s
+prime-qwen35-4b-native-lora-32768x1-00-baseline 2026-12-06T16:37:59.673+00:00
+prime-qwen35-4b-native-lora-32768x1-00-baseline pass 263.37s
+prime-qwen35-4b-native-lora-32768x1-00-first 2026-12-06T16:42:23.049+00:00
+prime-qwen35-4b-native-lora-32768x1-00-first pass 261.73s
+prime-qwen35-4b-native-lora-32768x1-00-second 2026-12-06T16:46:44.779+00:00
+prime-qwen35-4b-native-lora-32768x1-00-second pass 265.19s
+prime-qwen35-4b-native-lora-32768x1-00-candidate 2026-12-06T16:51:09.969+00:00
+prime-qwen35-4b-native-lora-32768x1-00-candidate pass 261.63s
+measure-qwen35-4b-native-lora-32768x1-01-baseline 2026-12-06T16:55:31.605+00:00
+measure-qwen35-4b-native-lora-32768x1-01-baseline pass 175.44s
+measure-qwen35-4b-native-lora-32768x1-01-first 2026-12-06T16:58:27.048+00:00
+measure-qwen35-4b-native-lora-32768x1-01-first pass 173.12s
+measure-qwen35-4b-native-lora-32768x1-01-candidate 2026-12-06T17:01:20.175+00:00
+measure-qwen35-4b-native-lora-32768x1-01-candidate pass 172.07s
+measure-qwen35-4b-native-lora-32768x1-01-second 2026-12-06T17:04:12.254+00:00
+measure-qwen35-4b-native-lora-32768x1-01-second pass 175.83s
+measure-qwen35-4b-native-lora-32768x1-02-first 2026-12-06T17:07:08.092+00:00
+measure-qwen35-4b-native-lora-32768x1-02-first pass 171.97s
+measure-qwen35-4b-native-lora-32768x1-02-second 2026-12-06T17:10:00.074+00:00
+measure-qwen35-4b-native-lora-32768x1-02-second pass 174.44s
+measure-qwen35-4b-native-lora-32768x1-02-baseline 2026-12-06T17:12:54.533+00:00
+measure-qwen35-4b-native-lora-32768x1-02-baseline pass 174.52s
+measure-qwen35-4b-native-lora-32768x1-02-candidate 2026-12-06T17:15:49.059+00:00
+measure-qwen35-4b-native-lora-32768x1-02-candidate pass 172.05s
+measure-qwen35-4b-native-lora-32768x1-03-second 2026-12-06T17:18:41.110+00:00
+measure-qwen35-4b-native-lora-32768x1-03-second pass 174.23s
+measure-qwen35-4b-native-lora-32768x1-03-candidate 2026-12-06T17:21:35.356+00:00
+measure-qwen35-4b-native-lora-32768x1-03-candidate pass 172.43s
+measure-qwen35-4b-native-lora-32768x1-03-first 2026-12-06T17:24:27.807+00:00
+measure-qwen35-4b-native-lora-32768x1-03-first pass 172.67s
+measure-qwen35-4b-native-lora-32768x1-03-baseline 2026-12-06T17:27:20.483+00:00
+measure-qwen35-4b-native-lora-32768x1-03-baseline pass 176.48s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 12:30:23
+Job ID:        7591404
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=8,gres/gpu:h100=1,mem=80G,node=1
+Rsrc Used:     cput=07:13:52,vmem=0,walltime=00:54:14,mem=32218004K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

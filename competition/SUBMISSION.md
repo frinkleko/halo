@@ -22,6 +22,8 @@ bash "${HF_SFT_ASSETS:?stage the benchmark assets}/run.sh"
 
 [Matrix](evidence/qwen35-hopper-sft/7590788/paired-audit.json) · [Cold proof](evidence/qwen35-hopper-sft/7590799/paired-audit.json) · [Ring](evidence/qwen35-hopper-sft/7591299/ring-paired-audit.json) · [GPU source tests](evidence/qwen35-hopper-sft/7592522/summary.json)
 
+The same code also completed the supplemental **32K batch-two** H100 case after enabling host checkpoint-input offload and expandable allocator segments in both arms. The H200 companion fit both implementations and passed the paired numerical checks. [Capacity and replay details](benchmarks/qwen35-hopper-sft/README.md#supplemental-32k-batch-two-capacity-check)
+
 ## Scope
 
 The custom main row exercises single-GPU text LoRA. Halo's official Qwen3.5 row uses 35B MoE full fine-tuning with eight GPUs. The gate and grouped optimizer use Hopper hardware paths. The implementation builds on [FLA](https://github.com/fla-org/flash-linear-attention/tree/v0.6.0), its [Hopper backward issue](https://github.com/fla-org/flash-linear-attention/issues/640), and the released [FlashAttention causal loss kernel](https://github.com/Dao-AILab/flash-attention/blob/v2.8.3.post1/flash_attn/ops/triton/cross_entropy.py).

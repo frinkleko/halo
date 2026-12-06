@@ -1,0 +1,87 @@
+{
+  "kind": "SFT capacity boundary",
+  "description": "Sustained five-part capacity proof. Three matched 32-update attempts per arm at 4Kx11 and 16Kx3 on H100.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-qwen35-checkpoint-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "prepare",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--prepare-lengths",
+        "1024",
+        "2048",
+        "4096",
+        "8192",
+        "16384",
+        "32768",
+        "--max-batch-tokens",
+        "98304",
+        "--gpu",
+        "H100"
+      ],
+      "parser": "json",
+      "timeout_s": 1800,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "fit-qwen35-4096x11",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-boundary-fit.py",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "4096",
+        "11",
+        "--steps",
+        "32"
+      ],
+      "parser": "json",
+      "timeout_s": 600,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "metric": "wall_s",
+      "direction": "lower",
+      "prime": false
+    },
+    {
+      "name": "fit-qwen35-16384x3",
+      "argv": [
+        "python",
+        "/assets/hf-qwen35-boundary-fit.py",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "16384",
+        "3",
+        "--steps",
+        "32"
+      ],
+      "parser": "json",
+      "timeout_s": 600,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "metric": "wall_s",
+      "direction": "lower",
+      "prime": false
+    }
+  ]
+}

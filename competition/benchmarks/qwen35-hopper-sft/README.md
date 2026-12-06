@@ -60,3 +60,28 @@ HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 python "$HF_SFT_ASSETS/qwen35-native-lora
 The [packaged entry replay](../../evidence/qwen35-hopper-sft/7590799/) verifies the same command on two clean source trees. The [matrix receipts](../../evidence/qwen35-hopper-sft/7590788/) contain the resolved twelve-point schedule and each launch's original recording. The [stock fit search](../../evidence/qwen35-hopper-sft/7518474/) records the original six-step fitting probes. The [capacity contrast](../../evidence/qwen35-hopper-sft/7590807/) checked the next larger batch on both sources. The [kernel and optimizer tests](../../evidence/qwen35-hopper-sft/7592522/) cover the exact production tree. The [Ring replay assets](../../evidence/qwen35-hopper-sft/7591299/replay-assets.tar.gz) document the separate model and matching conditions.
 
 These are custom dense LoRA measurements. The official Qwen3.5 reference workload uses a 35B MoE model, full fine-tuning, and eight GPUs. The matrix quantifies the isolated SFT-step gain on the specified model and hardware. An end-to-end normalization also needs the organizer's measured baseline phase share on the corresponding workload.
+
+## Supplemental 32K batch-two capacity check
+
+This check runs the same five-part source with Halo's built-in checkpoint-input host offload and PyTorch expandable allocator segments. Both arms get those settings. A 128 GiB host allocation was used with one H100. The base ran out of GPU memory in all three attempts and the candidate completed all 32 updates in each of its three attempts. The main SFT score comes from the ordinary recipe above.
+
+With the same assets and clean checkouts staged as above, prepare once from the baseline checkout. The scratch directory should have room for the public model and generated rows.
+
+```bash
+export PYTHONPATH="$PWD"
+export HF_HOME="$HF_SFT_SCRATCH/qwen35-capacity-hf"
+export HF_HUB_DISABLE_IMPLICIT_TOKEN=1 TOKENIZERS_PARALLELISM=false
+export PYTORCH_ALLOC_CONF=expandable_segments:True
+capacity="$HF_SFT_SCRATCH/32k-capacity"
+config="$HF_SFT_ASSETS/hf-qwen35-hopper-offload-32k.yaml"
+python "$HF_SFT_ASSETS/qwen35-native-lora.py" prepare "$capacity" "$config" \
+  "$HF_SFT_SCRATCH/capacity-prepare.json" --prepare-lengths 32768 --max-batch-tokens 65536 --gpu H100
+
+# Run in each measured checkout, with a new POINT_OUTPUT directory per invocation.
+export PYTHONPATH="$PWD"
+mkdir "$POINT_OUTPUT"
+HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 python "$HF_SFT_ASSETS/hf-qwen35-boundary-fit.py" \
+  "$capacity" "$config" "$POINT_OUTPUT/metrics.json" 32768 2 --steps 32
+```
+
+`metrics.json` classifies fit or OOM. On success, `training-metrics.json` contains the exact canonical check, all 32 losses, gradients and timing. Preserve the training logs and raw recorder contents. The exact same candidate and processed input digest were checked in three fitting pairs on one H200. Under the offload recipe, median paired throughput improved **13.76%**, memory **99.87 → 69.25 GiB**, and all first, stepwise and mean loss checks passed. [H100 capacity receipts](../../evidence/qwen35-hopper-sft/7594282/) · [H200 paired audit](../../evidence/qwen35-hopper-sft/7595527/hf-capacity-audit.json)

@@ -1,0 +1,41 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 13:02:55
+Job ID:    7594282
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T13:02:55-05:00 installing Apptainer
+2026-12-06T13:02:56-05:00 pulling pinned Halo image
+2026-12-06T13:02:56-05:00 copying cached pinned SIF
+/tmp/halo-prep-7594282.e47X3a/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-06T13:03:15-05:00 running Halo experiment
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline 2026-12-06T18:03:16.086+00:00
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline pass 67.82s
+measure-fit-qwen35-32768x2-01-baseline 2026-12-06T18:04:23.909+00:00
+measure-fit-qwen35-32768x2-01-baseline pass 99.78s
+measure-fit-qwen35-32768x2-01-candidate 2026-12-06T18:06:03.691+00:00
+measure-fit-qwen35-32768x2-01-candidate pass 406.52s
+measure-fit-qwen35-32768x2-02-candidate 2026-12-06T18:12:50.228+00:00
+measure-fit-qwen35-32768x2-02-candidate pass 317.37s
+measure-fit-qwen35-32768x2-02-baseline 2026-12-06T18:18:07.605+00:00
+measure-fit-qwen35-32768x2-02-baseline pass 61.60s
+measure-fit-qwen35-32768x2-03-baseline 2026-12-06T18:19:09.203+00:00
+measure-fit-qwen35-32768x2-03-baseline pass 62.24s
+measure-fit-qwen35-32768x2-03-candidate 2026-12-06T18:20:11.441+00:00
+measure-fit-qwen35-32768x2-03-candidate pass 318.27s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 13:25:31
+Job ID:        7594282
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=8,gres/gpu:h100=1,mem=128G,node=1
+Rsrc Used:     cput=03:00:48,vmem=0,walltime=00:22:36,mem=48028688K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-012-23-0
+---------------------------------------

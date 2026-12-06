@@ -1,0 +1,62 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Portability of the selected five-part Qwen3.5 source against db5 on one H200, 4Kx1, three 32-update pairs.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-qwen35-checkpoint-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "prepare",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096",
+        "--gpu",
+        "H200"
+      ],
+      "parser": "json",
+      "timeout_s": 1000,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "qwen35-4b-native-lora-4096x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096",
+        "--measure-from",
+        "9"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 300
+    }
+  ]
+}

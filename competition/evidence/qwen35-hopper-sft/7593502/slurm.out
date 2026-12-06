@@ -1,0 +1,45 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 12:47:18
+Job ID:    7593502
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T12:47:20-05:00 installing Apptainer
+2026-12-06T12:47:20-05:00 pulling pinned Halo image
+2026-12-06T12:47:20-05:00 copying cached pinned SIF
+/tmp/halo-prep-7593502.DgfHdW/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-06T12:47:42-05:00 running Halo experiment
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline 2026-12-06T17:47:42.690+00:00
+prepare-public-qwen35-checkpoint-and-canonical-data-00-baseline pass 67.80s
+prime-qwen35-4b-native-lora-4096x1-00-baseline 2026-12-06T17:48:50.493+00:00
+prime-qwen35-4b-native-lora-4096x1-00-baseline pass 151.39s
+prime-qwen35-4b-native-lora-4096x1-00-candidate 2026-12-06T17:51:21.887+00:00
+prime-qwen35-4b-native-lora-4096x1-00-candidate pass 145.84s
+measure-qwen35-4b-native-lora-4096x1-01-baseline 2026-12-06T17:53:47.738+00:00
+measure-qwen35-4b-native-lora-4096x1-01-baseline pass 63.50s
+measure-qwen35-4b-native-lora-4096x1-01-candidate 2026-12-06T17:54:51.238+00:00
+measure-qwen35-4b-native-lora-4096x1-01-candidate pass 59.29s
+measure-qwen35-4b-native-lora-4096x1-02-candidate 2026-12-06T17:55:50.531+00:00
+measure-qwen35-4b-native-lora-4096x1-02-candidate pass 59.36s
+measure-qwen35-4b-native-lora-4096x1-02-baseline 2026-12-06T17:56:49.909+00:00
+measure-qwen35-4b-native-lora-4096x1-02-baseline pass 63.45s
+measure-qwen35-4b-native-lora-4096x1-03-baseline 2026-12-06T17:57:53.583+00:00
+measure-qwen35-4b-native-lora-4096x1-03-baseline pass 63.29s
+measure-qwen35-4b-native-lora-4096x1-03-candidate 2026-12-06T17:58:56.873+00:00
+measure-qwen35-4b-native-lora-4096x1-03-candidate pass 59.25s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 12:59:58
+Job ID:        7593502
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=8,gres/gpu:h200=1,mem=80G,node=1
+Rsrc Used:     cput=01:41:28,vmem=0,walltime=00:12:41,mem=32025476K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-013-26-0
+---------------------------------------
