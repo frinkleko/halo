@@ -1,0 +1,5 @@
+slurm_physical=4,6,7
+cuda_visible=0,1,2
+GPU-9746ad3e-3187-e01a-a32c-475af15ac00d
+GPU-6b5c38d1-7a88-101e-dce6-ad31273520aa
+GPU-ee93517b-7a20-beec-9505-3fe92acf6d1e

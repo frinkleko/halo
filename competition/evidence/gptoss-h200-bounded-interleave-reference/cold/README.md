@@ -1,0 +1,5 @@
+# Cold reproduction on three H200s
+
+ICE `7516167` used a different H200 node and separate fresh model and dataset caches for the official GPT-OSS 20B EP2 weight-sync row. Each public model download, fresh vLLM startup and complete 20-step training launch took **426 seconds stock and 403 seconds candidate**. Slurm accounted for **14:47** including the image and setup for both. The two arms held the same pinned model and dataset revisions, 7,473 downloaded dataset rows, matching original config and scorer hashes, and identical step, batch and world-size counts. [Audit](cold-audit.json) · [Raw launches](raw-launches.tar.gz)
+
+The separate cold pair measured **0.749174 → 0.644852 seconds per steady push**. Model loading took **4.806 → 8.836 seconds** and full online training measured **0.48266 → 0.49996 samples/s/GPU**. The three paired reference launches in `7514348` supply the official score. [Stock metrics](baseline-01-reference.json) · [Candidate metrics](candidate-01-reference.json) · [Three-pair reference](../README.md)

@@ -1,0 +1,22 @@
+{
+  "scope": "Independent one-pair cold reproduction",
+  "checks": {
+    "independent_node": true,
+    "empty_cache_paths": true,
+    "matching_model_revision": true,
+    "matching_dataset_revision_and_row_count": true,
+    "matching_unchanged_configuration": true,
+    "matching_unchanged_scorer": true,
+    "timed_each_tree": true,
+    "required_horizon_and_gpu_count": true,
+    "two_cold_arms_under_30_minutes": true
+  },
+  "wall_seconds": {
+    "baseline": 426,
+    "candidate": 403
+  },
+  "steady_seconds_per_push": {
+    "baseline": 0.7491737306118011,
+    "candidate": 0.6448524296283722
+  }
+}

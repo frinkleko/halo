@@ -1,0 +1,16 @@
+{
+  "README.md": "42e6de27859ad1aaef4c12707b81c1abb2f49bdf19d5290321b45262e1fabadb",
+  "conventions-head-gates.tsv": "d497324efe0df50262d22b6a27c6476c5f24d3b2dec038528e1277654e145708",
+  "conventions-head.txt": "2a08f83f21e5bee6df596f3eadb9a147ea6f4505fe91dc61cdf44d2e7f3f35b4",
+  "conventions-stock-gates.tsv": "f79631449178e4a12959bd87b48779d216f0bc5573de974a97799270a4715bd2",
+  "conventions-stock.txt": "4bacca9ea43216e022f75ebe62a9519e9d5e4f4f03d4890981e4202534941efa",
+  "cpu-tests.txt": "50b2588d9098f72dacd5b7b03412240106e37474c2d75372f247b15b9da3e498",
+  "input-sha256.txt": "1cb7cd8ca5cda91c078eed66a7d9eaae6d435c4ce5ecba569b7f2cc7bf8203fb",
+  "launch-receipts.tar.gz": "5eddaae39bd595a506aae7e810a8866f00a5007699988295ab1486cedc4b6895",
+  "launch.json": "77fe4ffa6c7f44d2d7ac2d606fe8bcdaf39ac5918ae8307bd6e0f7898c60bcbb",
+  "pins.txt": "0f228082bf942aa6daa44bb4ed6c0e7f64f3ce0474632f7c8cd52af0bcbc40ba",
+  "report.txt": "d7edd25485acde4abd3ed96af6d387f2267f661d1eba23be3427b2b335fb8da2",
+  "result.json": "7edad362fdd4c3eb68d4db048a7a23485203d2323d6624364981bf65834ef6bd",
+  "ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+  "slurm.txt": "79d236bb9d0a259ec6fcd10548672df951aac4091cbf2b2780bb74887f98c489"
+}

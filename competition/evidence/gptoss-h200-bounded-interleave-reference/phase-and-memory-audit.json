@@ -1,0 +1,130 @@
+{
+  "scope": "Reference job diagnostics. Time windows are launcher wall time. NVML measures resident GPU memory.",
+  "rollout_gpu": {
+    "busy_samples": 3463,
+    "minimum_util_percent_for_busy": 60,
+    "peak_c": 92.0,
+    "median_sm_mhz": 585.0,
+    "samples_at_most_500mhz": 773
+  },
+  "baseline": {
+    "launches": {
+      "baseline-01": {
+        "seconds_per_sync": 0.7459148168563843,
+        "first_sync_s": 0.9592010378837585,
+        "load_seconds": 4.186,
+        "samples_per_second_per_gpu": 0.3095327241158406,
+        "generation_length_window_mean": 397.0416666666667,
+        "reward_window_mean": 0.8541666666666666,
+        "logprob_gap_window_mean": 0.018627580462230578,
+        "generated_tokens_per_second_per_gpu": 122.89738867082689,
+        "trainer_rank_nvml_peak_mib": [
+          108872.0,
+          113286.0
+        ],
+        "max_rank_nvml_peak_mib": 113286.0
+      },
+      "baseline-02": {
+        "seconds_per_sync": 0.7589105069637299,
+        "first_sync_s": 0.9326598644256592,
+        "load_seconds": 4.181,
+        "samples_per_second_per_gpu": 0.22329298639264575,
+        "generation_length_window_mean": 539.2152777777778,
+        "reward_window_mean": 0.7986111111111112,
+        "logprob_gap_window_mean": 0.01803572005074885,
+        "generated_tokens_per_second_per_gpu": 120.40298968354004,
+        "trainer_rank_nvml_peak_mib": [
+          114370.0,
+          113290.0
+        ],
+        "max_rank_nvml_peak_mib": 114370.0
+      },
+      "baseline-03": {
+        "seconds_per_sync": 0.7588997185230255,
+        "first_sync_s": 0.95731121301651,
+        "load_seconds": 4.017,
+        "samples_per_second_per_gpu": 0.39038597919089807,
+        "generation_length_window_mean": 278.63194444444446,
+        "reward_window_mean": 0.8888888888888888,
+        "logprob_gap_window_mean": 0.019415051883293524,
+        "generated_tokens_per_second_per_gpu": 108.77400446580836,
+        "trainer_rank_nvml_peak_mib": [
+          108872.0,
+          113286.0
+        ],
+        "max_rank_nvml_peak_mib": 113286.0
+      }
+    },
+    "medians": {
+      "seconds_per_sync": 0.7588997185230255,
+      "first_sync_s": 0.95731121301651,
+      "load_seconds": 4.181,
+      "samples_per_second_per_gpu": 0.3095327241158406,
+      "generation_length_window_mean": 397.0416666666667,
+      "reward_window_mean": 0.8541666666666666,
+      "logprob_gap_window_mean": 0.018627580462230578,
+      "generated_tokens_per_second_per_gpu": 120.40298968354004,
+      "max_rank_nvml_peak_mib": 113286.0
+    }
+  },
+  "candidate": {
+    "launches": {
+      "candidate-01": {
+        "seconds_per_sync": 0.6600519120693207,
+        "first_sync_s": 0.8195982575416565,
+        "load_seconds": 7.554,
+        "samples_per_second_per_gpu": 0.2711782617724422,
+        "generation_length_window_mean": 430.40277777777777,
+        "reward_window_mean": 0.8263888888888888,
+        "logprob_gap_window_mean": 0.019163703338967428,
+        "generated_tokens_per_second_per_gpu": 116.71587713980848,
+        "trainer_rank_nvml_peak_mib": [
+          114758.0,
+          113288.0
+        ],
+        "max_rank_nvml_peak_mib": 114758.0
+      },
+      "candidate-02": {
+        "seconds_per_sync": 0.6649596095085144,
+        "first_sync_s": 0.8796218037605286,
+        "load_seconds": 7.669,
+        "samples_per_second_per_gpu": 0.26462921496522956,
+        "generation_length_window_mean": 458.2638888888889,
+        "reward_window_mean": 0.8263888888888888,
+        "logprob_gap_window_mean": 0.017806428174177807,
+        "generated_tokens_per_second_per_gpu": 121.27001316357986,
+        "trainer_rank_nvml_peak_mib": [
+          114754.0,
+          113284.0
+        ],
+        "max_rank_nvml_peak_mib": 114754.0
+      },
+      "candidate-03": {
+        "seconds_per_sync": 0.652576744556427,
+        "first_sync_s": 0.8895623683929443,
+        "load_seconds": 7.922,
+        "samples_per_second_per_gpu": 0.2574647718754641,
+        "generation_length_window_mean": 460.625,
+        "reward_window_mean": 0.8472222222222222,
+        "logprob_gap_window_mean": 0.017505721292561956,
+        "generated_tokens_per_second_per_gpu": 118.59471054513567,
+        "trainer_rank_nvml_peak_mib": [
+          114762.0,
+          113286.0
+        ],
+        "max_rank_nvml_peak_mib": 114762.0
+      }
+    },
+    "medians": {
+      "seconds_per_sync": 0.6600519120693207,
+      "first_sync_s": 0.8796218037605286,
+      "load_seconds": 7.669,
+      "samples_per_second_per_gpu": 0.26462921496522956,
+      "generation_length_window_mean": 458.2638888888889,
+      "reward_window_mean": 0.8263888888888888,
+      "logprob_gap_window_mean": 0.017806428174177807,
+      "generated_tokens_per_second_per_gpu": 118.59471054513567,
+      "max_rank_nvml_peak_mib": 114758.0
+    }
+  }
+}

@@ -1,0 +1,5 @@
+image=public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
+baseline=db5cca3f2f529557a50dc9c76d116469dfbbdb32
+candidate=9b14214448f3f0bd5024d6ac98205e9417184cf8
+row=gpt-oss-20b-tokenization-cpu16
+points=all

@@ -1,0 +1,33 @@
+{
+  "description": "Official December 2 GPT-OSS EP2 weight-sync reference, stock against two-rank peer broadcast, singleton views and bounded gate/up interleave. Three paired launches and unchanged-weight serving parity on a fresh vLLM.",
+  "halo_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "trainer_image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "rollout_image": "public.ecr.aws/whitecircle/halo@sha256:73b07439099d945ab97d894eedc831c48d2a4aa5fa20edd0d3295ad42785068d",
+  "model": "unsloth/gpt-oss-20b-BF16",
+  "model_revision": "cc89b3e7fd423253264883a80a4fa5abc619649f",
+  "dataset_url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/train-00000-of-00001.parquet",
+  "trainer_ranks": 2,
+  "serving_context": 2048,
+  "candidate_commit": "75fb93235eced95f1541d090cf568b7dbded4c1e",
+  "paired_blocks": 3,
+  "vllm_extra_args": [
+    "--moe-backend",
+    "triton",
+    "--dtype",
+    "auto",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "hermes",
+    "--revision",
+    "cc89b3e7fd423253264883a80a4fa5abc619649f"
+  ],
+  "reference_row": "gpt-oss-20b-weight-sync-ep2",
+  "dataset": {
+    "id": "openai/gsm8k",
+    "config": "main",
+    "split": "train",
+    "revision": "740312add88f781978c0658806c59bc2815b9866"
+  },
+  "use_sif_cache": true,
+  "weight_push_exact": true
+}
