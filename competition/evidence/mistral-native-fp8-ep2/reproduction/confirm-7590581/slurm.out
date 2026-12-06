@@ -1,0 +1,45 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 07:34:24
+Job ID:    7590581
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T07:34:25-05:00 installing Apptainer
+2026-12-06T07:34:26-05:00 pulling pinned Halo image
+2026-12-06T07:34:26-05:00 copying cached pinned SIF
+/tmp/halo-prep-7590581.bKO4B3/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-06T07:34:45-05:00 running Halo experiment
+prepare-mistral-submission-shared-cold-shell-00-baseline 2026-12-06T12:34:46.381+00:00
+prepare-mistral-submission-shared-cold-shell-00-baseline pass 1730.80s
+correctness-mistral-full-ep2-parameter-checksums-00-baseline 2026-12-06T13:03:37.195+00:00
+correctness-mistral-full-ep2-parameter-checksums-00-baseline pass 243.69s
+correctness-mistral-full-ep2-parameter-checksums-00-candidate 2026-12-06T13:07:40.911+00:00
+correctness-mistral-full-ep2-parameter-checksums-00-candidate pass 212.17s
+measure-mistral-full-ep2-load-with-page-eviction-requested-01-baseline 2026-12-06T13:11:13.082+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-01-baseline pass 88.69s
+measure-mistral-full-ep2-load-with-page-eviction-requested-01-candidate 2026-12-06T13:12:41.792+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-01-candidate pass 59.18s
+measure-mistral-full-ep2-load-with-page-eviction-requested-02-candidate 2026-12-06T13:13:40.987+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-02-candidate pass 55.53s
+measure-mistral-full-ep2-load-with-page-eviction-requested-02-baseline 2026-12-06T13:14:36.522+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-02-baseline pass 87.02s
+measure-mistral-full-ep2-load-with-page-eviction-requested-03-baseline 2026-12-06T13:16:03.563+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-03-baseline pass 85.51s
+measure-mistral-full-ep2-load-with-page-eviction-requested-03-candidate 2026-12-06T13:17:29.099+00:00
+measure-mistral-full-ep2-load-with-page-eviction-requested-03-candidate pass 53.93s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 08:18:34
+Job ID:        7590581
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=32,gres/gpu:h200=2,mem=180G,node=1
+Rsrc Used:     cput=23:33:52,vmem=0,walltime=00:44:11,mem=188699700K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-013-26-0
+---------------------------------------
