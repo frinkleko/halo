@@ -288,7 +288,9 @@ binds each missing name to Liger's generic output with a `rope_deltas` field, an
 
 **CrossEntropy** (default) replaces only the loss function; the model still materializes the
 `[batch, seq, vocab]` logits. Logits stay available for metrics (entropy, token accuracy), and it works with
-every trainer.
+every trainer. Wide contiguous BF16 and FP16 logits passed to the scoped Transformers causal loss can use
+FlashAttention cross-entropy with FP32 reductions. The kernel reads the original logits, preserving them for
+metrics, and saves a row normalizer for backward. It warms during model finalization where that loss is active.
 
 **FusedLinearCrossEntropy** fuses `lm_head` with the loss, never materializing logits ([measured
 saving](#benchmarks)). On Halo 1.2.0 it runs at equal speed or faster: Qwen3-8B and Qwen3-30B-A3B at 16k within 0.2%
