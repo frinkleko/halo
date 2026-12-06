@@ -12,7 +12,17 @@ Fuse pointwise work around the frozen centered norms on single-rank Hopper. Reta
 
 ## Result
 
-Both measured points passed the official training checks. The implementation passed the released-image tests, and an independent first-step gradient comparison stayed within the stock repeat envelope. A separate external diagnostic tested tiled Torch loss capacity on canonical data. The complete reference matrix and cold reproduction remain open. [Paired evidence](evidence/glimmer-pointwise-h200-4k/README.md) · [Capacity diagnostic](evidence/glimmer-tiled-ce-h200/README.md)
+On one H200, the complete SFT LoRA reference result is **1.0483×**, with gains at all nine shared points. Both arms ran out of memory at 32K. The first-step gradient comparison passed the stock-derived envelope. The separate 200-step run passed all loss checks and showed later gradient norm spikes above those in two observed stock runs. Candidate selection is pending numerical review. [Official report](evidence/glimmer-pointwise-h200-full/report.txt) · [Evidence audit](evidence/glimmer-pointwise-h200-full/evidence-audit.json)
+
+## Reproduce
+
+Run on one H200 in the released Hopper image from each clean checkout.
+
+```bash
+python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-sft-lora-1gpu --point 4096x1
+```
+
+The independent cold command reproduced the canonical 4K×1 point on both checkouts. [Cold and training proof](evidence/glimmer-pointwise-h200-full/cold-and-200-step/proof-verdict.json)
 
 ## Acknowledgment
 
