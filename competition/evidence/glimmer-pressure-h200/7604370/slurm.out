@@ -1,0 +1,40 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 23:03:43
+Job ID:    7604370
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T23:03:44-05:00 installing Apptainer
+2026-12-06T23:03:45-05:00 pulling pinned Halo image
+2026-12-06T23:03:45-05:00 copying cached pinned SIF
+/tmp/halo-prep-7604370.ST6dXg/halo.sif: OK
+2026-12-06T23:04:05-05:00 running Halo experiment
+prepare-glimmer-cap-canonical-16k-00-baseline 2026-12-07T04:04:06.151+00:00
+prepare-glimmer-cap-canonical-16k-00-baseline pass 56.64s
+correctness-glimmer-cap-1-00-baseline 2026-12-07T04:05:02.806+00:00
+correctness-glimmer-cap-1-00-baseline pass 137.39s
+correctness-glimmer-cap-1-00-candidate 2026-12-07T04:07:20.195+00:00
+correctness-glimmer-cap-1-00-candidate pass 84.76s
+correctness-glimmer-cap-2-00-baseline 2026-12-07T04:08:44.958+00:00
+correctness-glimmer-cap-2-00-baseline pass 83.36s
+correctness-glimmer-cap-2-00-candidate 2026-12-07T04:10:08.328+00:00
+correctness-glimmer-cap-2-00-candidate pass 89.57s
+measure-glimmer-cap-numeric-receipt-01-baseline 2026-12-07T04:11:37.912+00:00
+measure-glimmer-cap-numeric-receipt-01-baseline pass 0.07s
+measure-glimmer-cap-numeric-receipt-01-candidate 2026-12-07T04:11:37.979+00:00
+measure-glimmer-cap-numeric-receipt-01-candidate pass 0.03s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 23:11:42
+Job ID:        7604370
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=16,gres/gpu:h200=1,mem=100G,node=1
+Rsrc Used:     cput=02:08:00,vmem=0,walltime=00:08:00,mem=83419680K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-014-2-0
+---------------------------------------

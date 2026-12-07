@@ -1,0 +1,104 @@
+{
+  "kind": "Real allocator pressure numerics",
+  "description": "Numerical-only screen on one H200. Two uncapped qualified control runs and two exact production candidate runs at PyTorch per-process allocator fraction 0.75. Real canonical 16K\u00d71, five updates, first gradient before clipping. No paired throughput interpretation.",
+  "blocks": 1,
+  "prepare": [
+    {
+      "name": "glimmer-cap-canonical-16k",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "muse-glimmer-30b-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/glimmer-16k-ce-cap",
+        "--seq",
+        "16384"
+      ],
+      "parser": "exit",
+      "timeout_s": 600
+    }
+  ],
+  "correctness": [
+    {
+      "name": "glimmer-cap-1",
+      "argv": [
+        "python",
+        "/assets/muse-glimmer-ce-cap-numerics.py",
+        "measure",
+        "/pilot/cache/glimmer-16k-ce-cap",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "native-1",
+            "1.0"
+          ]
+        },
+        "candidate": {
+          "append_argv": [
+            "capped-1",
+            "0.75"
+          ]
+        }
+      },
+      "parser": "json",
+      "bounds": {
+        "steps": {
+          "min": 5,
+          "max": 5
+        }
+      },
+      "timeout_s": 680
+    },
+    {
+      "name": "glimmer-cap-2",
+      "argv": [
+        "python",
+        "/assets/muse-glimmer-ce-cap-numerics.py",
+        "measure",
+        "/pilot/cache/glimmer-16k-ce-cap",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "native-2",
+            "1.0"
+          ]
+        },
+        "candidate": {
+          "append_argv": [
+            "capped-2",
+            "0.75",
+            "--assess-pairs"
+          ]
+        }
+      },
+      "parser": "json",
+      "bounds": {
+        "steps": {
+          "min": 5,
+          "max": 5
+        }
+      },
+      "timeout_s": 680
+    }
+  ],
+  "workloads": [
+    {
+      "name": "glimmer-cap-numeric-receipt",
+      "argv": [
+        "python",
+        "-c",
+        "import json, sys; from pathlib import Path; out = Path(sys.argv[1]); audit = json.loads((out.parent.parent / 'correctness-glimmer-cap-2-00-candidate/numerics-audit.json').read_text()); assert audit['status'] == 'pass'; out.write_text(json.dumps({'verified_updates': audit['steps']}))",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "verified_updates",
+      "direction": "higher",
+      "timeout_s": 15
+    }
+  ]
+}

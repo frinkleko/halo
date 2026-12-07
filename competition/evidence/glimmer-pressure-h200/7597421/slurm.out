@@ -1,0 +1,28 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 16:38:23
+Job ID:    7597421
+User ID:   xshen332
+Account:   coc
+Job name:  halo-reference-proof
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+/tmp/halo-reference-proof-7597421.iGmXHFlA/image.sif: OK
+Starting cold reproduction for base
+Starting cold reproduction for head
+Starting 200-step training proof for base
+/tmp/halo-reference-proof-7597421.iGmXHFlA/base-case/reference/data/muse-glimmer-30b-sft-lora-1gpu/s4096/canonical.jsonl: OK
+Starting 200-step training proof for head
+/tmp/halo-reference-proof-7597421.iGmXHFlA/base-case/reference/data/muse-glimmer-30b-sft-lora-1gpu/s4096/canonical.jsonl: OK
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 16:59:58
+Job ID:        7597421
+User ID:       xshen332
+Account:       coc
+Job name:      halo-reference-proof
+Resources:     cpu=16,gres/gpu:h200=1,mem=100G,node=1
+Rsrc Used:     cput=05:45:36,vmem=0,walltime=00:21:36,mem=104893256K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-015-2-0
+---------------------------------------

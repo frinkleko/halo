@@ -1,0 +1,32 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 19:42:47
+Job ID:    7600526
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T19:42:49-05:00 installing Apptainer
+2026-12-06T19:42:49-05:00 pulling pinned Halo image
+2026-12-06T19:42:49-05:00 copying cached pinned SIF
+/tmp/halo-prep-7600526.rRCR6B/halo.sif: OK
+2026-12-06T19:43:10-05:00 running Halo experiment
+prepare-glimmer-real-logits-canonical-16k-00-baseline 2026-12-07T00:43:11.102+00:00
+prepare-glimmer-real-logits-canonical-16k-00-baseline pass 54.68s
+measure-glimmer-same-logits-parity-16k-01-baseline 2026-12-07T00:44:05.784+00:00
+measure-glimmer-same-logits-parity-16k-01-baseline pass 174.83s
+measure-glimmer-same-logits-parity-16k-01-candidate 2026-12-07T00:47:00.612+00:00
+measure-glimmer-same-logits-parity-16k-01-candidate pass 123.71s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 19:49:09
+Job ID:        7600526
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=16,gres/gpu:h200=1,mem=100G,node=1
+Rsrc Used:     cput=01:41:52,vmem=0,walltime=00:06:22,mem=81796532K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-015-30-0
+---------------------------------------

@@ -1,0 +1,44 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 11:00:29
+Job ID:    7592357
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T11:00:29-05:00 installing Apptainer
+2026-12-06T11:00:30-05:00 pulling pinned Halo image
+2026-12-06T11:00:30-05:00 copying cached pinned SIF
+/tmp/halo-prep-7592357.NDbiLD/halo.sif: OK
+2026-12-06T11:00:50-05:00 running Halo experiment
+prepare-glimmer-production-ce-canonical-00-baseline 2026-12-06T16:00:51.577+00:00
+prepare-glimmer-production-ce-canonical-00-baseline pass 56.48s
+correctness-glimmer-tiled-ce-operator-and-model-gate-00-baseline 2026-12-06T16:01:48.101+00:00
+correctness-glimmer-tiled-ce-operator-and-model-gate-00-baseline pass 0.07s
+correctness-glimmer-tiled-ce-operator-and-model-gate-00-candidate 2026-12-06T16:01:48.182+00:00
+correctness-glimmer-tiled-ce-operator-and-model-gate-00-candidate pass 19.74s
+correctness-glimmer-native-4k-00-baseline 2026-12-06T16:02:07.937+00:00
+correctness-glimmer-native-4k-00-baseline pass 101.69s
+correctness-glimmer-native-4k-00-candidate 2026-12-06T16:03:49.664+00:00
+correctness-glimmer-native-4k-00-candidate pass 50.78s
+correctness-glimmer-production-ce-capacity-00-baseline 2026-12-06T16:04:40.444+00:00
+correctness-glimmer-production-ce-capacity-00-baseline pass 2.92s
+correctness-glimmer-production-ce-capacity-00-candidate 2026-12-06T16:04:43.377+00:00
+correctness-glimmer-production-ce-capacity-00-candidate pass 153.84s
+measure-glimmer-production-ce-receipt-01-baseline 2026-12-06T16:07:17.215+00:00
+measure-glimmer-production-ce-receipt-01-baseline pass 0.07s
+measure-glimmer-production-ce-receipt-01-candidate 2026-12-06T16:07:17.297+00:00
+measure-glimmer-production-ce-receipt-01-candidate pass 0.05s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 11:07:22
+Job ID:        7592357
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=16,gres/gpu:h200=1,mem=100G,node=1
+Rsrc Used:     cput=01:50:24,vmem=0,walltime=00:06:54,mem=81482096K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-015-30-0
+---------------------------------------

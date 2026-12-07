@@ -1,0 +1,24 @@
+{
+  "kind": "Numerical isolation",
+  "description": "Capture two independent forwards on the production Glimmer candidate. Compare native mean CE and tiled CE loss and complete BF16 logit gradients from the same real canonical 16K logits on one H200. Stop before any optimizer step.",
+  "blocks": 1,
+  "prepare": [
+    {
+      "name": "glimmer-real-logits-canonical-16k",
+      "argv": ["python", "scripts/benchmarks/reference/compare.py", "data", "muse-glimmer-30b-sft-lora-1gpu", "--root", "/pilot/cache/glimmer-real-logits", "--seq", "16384"],
+      "parser": "exit",
+      "timeout_s": 480
+    }
+  ],
+  "workloads": [
+    {
+      "name": "glimmer-same-logits-parity-16k",
+      "argv": ["python", "/assets/muse-glimmer-real-logits-ce-parity.py", "measure", "/pilot/cache/glimmer-real-logits", "${RESULT_DIR}/metrics.json"],
+      "parser": "json",
+      "metric": "verified_rows",
+      "direction": "higher",
+      "bounds": {"verified_rows": {"min": 16384, "max": 16384}},
+      "timeout_s": 480
+    }
+  ]
+}

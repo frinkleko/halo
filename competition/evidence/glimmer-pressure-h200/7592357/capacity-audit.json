@@ -1,0 +1,158 @@
+{
+  "scope": "One H200 production capacity diagnostic. One native 4K×1 run of three updates per arm and three candidate-only 32K×1 updates.",
+  "ice_job": 7592357,
+  "source": {
+    "qualified_control": "7a2d81006bcad895432226237c77c6d0285b0f22",
+    "tiled_ce_candidate": "fa5f8ac1f966284675a5d4133ee988001f391dc2",
+    "official_stock_base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "control_program_matches_archived_oom_head": "cc67b401914aab9b2061ded581c793e6533b4308",
+    "kit_unchanged": true,
+    "public_image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+  },
+  "gpu_gate": {
+    "status": "pass",
+    "checks": {
+      "native_loss_and_bf16_gradient": true,
+      "gated_model_dispatch": true
+    },
+    "metrics": {}
+  },
+  "native_fallback_4k": {
+    "exact_control_fields": [
+      "canonical_data_sha256",
+      "batch_digests",
+      "layout_digests",
+      "parameter_steps",
+      "stepped_parameters",
+      "data_verification",
+      "order_verification"
+    ],
+    "first_loss_exact": true,
+    "max_absolute_paired_loss_delta": 0.0009846091270446777,
+    "metrics": {
+      "baseline": {
+        "loss_dispatch": "native",
+        "steps": 3,
+        "losses": [
+          1.06813645362854,
+          0.9025835990905762,
+          0.6578578352928162
+        ],
+        "grad_norms": [
+          1.21875,
+          1.0625,
+          0.7109375
+        ],
+        "peak_mem_allocated_gib": 71.2029767036438,
+        "peak_mem_reserved_gib": 73.603515625
+      },
+      "candidate": {
+        "loss_dispatch": "native",
+        "steps": 3,
+        "losses": [
+          1.06813645362854,
+          0.9017032384872437,
+          0.6588424444198608
+        ],
+        "grad_norms": [
+          1.21875,
+          1.0546875,
+          0.69140625
+        ],
+        "peak_mem_allocated_gib": 71.2029767036438,
+        "peak_mem_reserved_gib": 73.603515625
+      }
+    }
+  },
+  "tiled_capacity_32k": {
+    "peak_mem_allocated_gib": 119.61754894256592,
+    "peak_mem_reserved_gib": 122.9609375,
+    "losses": [
+      0.899444043636322,
+      0.897908091545105,
+      0.8960333466529846
+    ],
+    "grad_norms": [
+      3.5625,
+      0.640625,
+      0.4921875
+    ],
+    "step_times_s": [
+      28.324416836258024,
+      40.4939260459505,
+      43.34452637704089
+    ],
+    "stepped_parameters": {
+      "0": [
+        728,
+        728,
+        728
+      ]
+    },
+    "batch_digests": {
+      "0": [
+        "a283933e7afa020d",
+        "453ca8f9195834c0",
+        "1c2a41de1189f284"
+      ]
+    },
+    "layout_digests": {
+      "0": [
+        "81a2f520aa6739be",
+        "81a2f520aa6739be",
+        "81a2f520aa6739be"
+      ]
+    },
+    "parameter_steps": {
+      "0": [
+        1,
+        1,
+        1
+      ]
+    },
+    "data_verification": {
+      "rows_checked": 3,
+      "rows_missing": 0,
+      "label_mismatches": 0,
+      "first_label_mismatches": [],
+      "result": "exact match"
+    },
+    "order_verification": {
+      "canonical_rows_by_rank": {
+        "0": [
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": "every micro-batch row is a canonical row (-1 marks a miss), in the base's order"
+    },
+    "steps": 3,
+    "loss_dispatch": "tiled",
+    "canonical_data_sha256": "dfff69f336d46cc2dd299a605d5932f842a25556b9c3beae55e879435f70dc00",
+    "first_observed_tile_rows": 996,
+    "estimated_available_cuda_bytes": 38587334656,
+    "full_float_workspace_bytes": 79448506368,
+    "bounded_workspace_bytes": 16461254656
+  },
+  "archived_exact_shape_stock_and_control_ooms": {
+    "ice_job": 7588665,
+    "shape": "32768x1",
+    "raw_cuda_oom_logs": {
+      "base": 3,
+      "head": 3
+    },
+    "receipt": "../7588665/launch-receipts.tar.gz"
+  },
+  "prior_external_diagnostic": {
+    "ice_job": 7562776,
+    "same_canonical_data": true,
+    "candidate_allocated_peak_gib": 119.70184993743896,
+    "production_first_step_loss_exact": true
+  },
+  "decision": {
+    "classification": "Production capacity evidence",
+    "selection": "Keep candidate local. A sustained capacity-and-parity run, repeated reference matrix and cold proof are still needed for promotion.",
+    "limits": "The new 32K arm is candidate-only. Pressure headroom is the first logged decision and the workspace estimates are distinct from measured allocator peaks. The trial does not count every dispatch or establish speedup."
+  }
+}

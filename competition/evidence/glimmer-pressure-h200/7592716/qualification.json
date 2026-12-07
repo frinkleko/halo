@@ -1,0 +1,86 @@
+{
+  "status": "submission_hold",
+  "reason": "The complete official matrix and the independent cold and 200-step retry passed. A separate production 16K pressure diagnostic exceeded its preset first-gradient bound. Hold promotion pending a same-logit comparison.",
+  "candidate_commit": "fa5f8ac1f966284675a5d4133ee988001f391dc2",
+  "official_result": {
+    "gain": 1.0457645507765907,
+    "points_measured": 9,
+    "points_outside_noise": 9,
+    "points_fit_on_head_only": [
+      "seq 32k, batch 1"
+    ],
+    "failed": [],
+    "pass": true
+  },
+  "stock_32k_ooms": [
+    "base-1",
+    "base-2",
+    "base-3"
+  ],
+  "candidate_32k_launches": [
+    {
+      "launch": "head-1",
+      "steps": 25,
+      "allocated_gib": 119.61754894256592,
+      "reserved_gib": 122.9609375,
+      "tokens_per_second_per_gpu": 2229.9698159166073
+    },
+    {
+      "launch": "head-2",
+      "steps": 25,
+      "allocated_gib": 119.61754894256592,
+      "reserved_gib": 122.9609375,
+      "tokens_per_second_per_gpu": 2231.6096697374082
+    },
+    {
+      "launch": "head-3",
+      "steps": 25,
+      "allocated_gib": 119.61754894256592,
+      "reserved_gib": 122.9609375,
+      "tokens_per_second_per_gpu": 2235.7017033333855
+    }
+  ],
+  "cold_reproduction": {
+    "seconds": {
+      "base": 286,
+      "head": 249
+    },
+    "digests_equal": true,
+    "candidate_200_step_recording_available": false
+  },
+  "numeric_diagnostic": {
+    "loss_windows_pass": true,
+    "same_allocation_pairs": {
+      "native-1:native-2": {
+        "relative_l2": 0.011186159591568432,
+        "cosine": 0.999959392617537
+      },
+      "capped-1:capped-2": {
+        "relative_l2": 0.017809082716674276,
+        "cosine": 0.9999514603380788
+      },
+      "native-1:capped-1": {
+        "relative_l2": 0.010577936485840255,
+        "cosine": 0.9999609254530354
+      },
+      "native-2:capped-2": {
+        "relative_l2": 0.01863147271939017,
+        "cosine": 0.9999494221255235
+      }
+    },
+    "bound": {
+      "cosine_floor": 0.9999494418957433,
+      "relative_l2_ceiling": 0.013840870545798108,
+      "source": "Same-allocation 16K\u00d71 control repeat and earlier Glimmer stock-derived thresholds in ICE 7548394."
+    },
+    "source": "results/7596394/correctness-glimmer-cap-2-00-candidate/numerics-audit.json"
+  },
+  "cold_reproduction_retry": {
+    "job": 7597421,
+    "seconds": {
+      "base": 202,
+      "head": 205
+    },
+    "all_21_checks_pass": true
+  }
+}

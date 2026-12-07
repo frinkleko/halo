@@ -1,0 +1,7 @@
+701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-zAFkOeBJ/ice/micromamba
+eaca27b405725f75b08f4ed87da181f8ba81ae45f09a7538596032912cb929ed  /tmp/halo-prep-7596394.vutUc1/runner.py
+29c803ec0817b1f54ac9c83084a1c29b033bf5dd2298cda9be907fa01c9a20a7  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-zAFkOeBJ/results/7596394/plan.json
+b0f987129d829516e711c58e9690be48478a6668cf2969fd3b3214bce239c693  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-zAFkOeBJ/ice/run.sbatch
+f512d0d577d2490f88f7e0ccd1ed91b02eead5ad40b2b09a56a61a7e1ba15308  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-zAFkOeBJ/assets/muse-glimmer-ce-cap-numerics.py
+578ecbc9dbd9c1b0edfef28eaf68e055d3ff80102d484ac2ff6420ae7c84a5ec  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-zAFkOeBJ/assets/muse_glimmer_pointwise_diagnostic.py
+a04f3dd4216f7f2f6357e6aa80ecfabde851f2a380be4f3add0f4d659ed43e48  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-zAFkOeBJ/assets/private-probe-source.bundle

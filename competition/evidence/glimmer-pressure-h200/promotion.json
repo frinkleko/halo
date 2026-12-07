@@ -1,0 +1,17 @@
+{
+  "status": "qualified",
+  "measured_commit": "fa5f8ac1f966284675a5d4133ee988001f391dc2",
+  "official_matrix_job": "7592716",
+  "cold_and_200_step_job": "7597421",
+  "prior_nondeterministic_gradient_gate_failed_job": "7596394",
+  "same_logits_job": "7600526",
+  "deterministic_production_job": "7604370",
+  "deterministic_first_gradient_hash": "1001caaf4443aeae14123494a870af9f976bc6e5f0fa8abbe1b4075716df8014",
+  "deterministic_losses_and_grad_norms": "all exact for five updates",
+  "deterministic_16k_peak_allocated_gib": {
+    "native-1": 111.74518251419067,
+    "capped-1": 90.07995128631592,
+    "native-2": 111.74518251419067,
+    "capped-2": 90.07995128631592
+  }
+}

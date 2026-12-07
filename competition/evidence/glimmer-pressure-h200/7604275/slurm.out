@@ -1,0 +1,26 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 22:57:06
+Job ID:    7604275
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T22:57:07-05:00 installing Apptainer
+2026-12-06T22:57:08-05:00 pulling pinned Halo image
+2026-12-06T22:57:08-05:00 copying cached pinned SIF
+/tmp/halo-prep-7604275.SoyFW9/halo.sif: OK
+fatal: remote error: upload-pack: not our ref 7a2d81006bcad895432226237c77c6d0285b0f22
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 22:57:26
+Job ID:        7604275
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=16,gres/gpu:h200=1,mem=100G,node=1
+Rsrc Used:     cput=00:05:36,vmem=0,walltime=00:00:21,mem=12687372K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-014-2-0
+---------------------------------------
