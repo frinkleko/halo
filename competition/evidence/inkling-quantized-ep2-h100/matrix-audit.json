@@ -1,0 +1,104 @@
+{
+  "measured_commit": "8151f3695039f75d32c661cd75ea65e9bf51f823",
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "scope": "Custom quantized Inkling Mini EP2 frozen-expert LoRA, dual H100. All three comparisons within each point used one allocation.",
+  "paired_speedup_geometric_mean": 1.6270356379871451,
+  "arm_median_geometric_means": {
+    "baseline": 1123.8132342521753,
+    "value": 1830.3063102386316
+  },
+  "points": {
+    "1024x1": {
+      "job": "7512581",
+      "baseline": 411.37350953391314,
+      "value": 1027.2234971615435,
+      "paired_median_speedup": 2.4908071587508833
+    },
+    "1024x12": {
+      "job": "7604404",
+      "baseline": 1691.726683046286,
+      "value": 2175.318110088826,
+      "paired_median_speedup": 1.2858262837105683
+    },
+    "2048x1": {
+      "job": "7513127",
+      "baseline": 714.9210870306617,
+      "value": 1614.0237043877282,
+      "paired_median_speedup": 2.2573683042583386
+    },
+    "2048x6": {
+      "job": "7604404",
+      "baseline": 1741.4212533049954,
+      "value": 2260.8343440566487,
+      "paired_median_speedup": 1.2983615519422154
+    },
+    "4096x1": {
+      "job": "7497834",
+      "baseline": 985.1950541006931,
+      "value": 1710.032458383945,
+      "paired_median_speedup": 1.7278599877564331
+    },
+    "4096x3": {
+      "job": "7604404",
+      "baseline": 1755.6216653161023,
+      "value": 2281.987356958825,
+      "paired_median_speedup": 1.3002398944172828
+    },
+    "8192x1": {
+      "job": "7512581",
+      "baseline": 1510.6970169426681,
+      "value": 2162.6312790799466,
+      "paired_median_speedup": 1.4312877406516644
+    }
+  },
+  "both_oom_three_pairs": [
+    "8192x2",
+    "16384x1",
+    "32768x1",
+    "1024x13",
+    "2048x7",
+    "4096x4"
+  ],
+  "cold_replay": {
+    "same_inputs": true,
+    "fit": [
+      "fits",
+      "fits"
+    ],
+    "launch_wall_s": [
+      204.7092713690363,
+      186.03816666919738
+    ],
+    "status": "exact",
+    "exact_fields": {
+      "num_steps": true,
+      "world_size": true,
+      "data_parallel_size": true,
+      "measured_from_step": true,
+      "losses": true,
+      "grad_norms": true,
+      "tokens_per_step_list": true,
+      "samples_per_step_list": true,
+      "batch_digests": true,
+      "layout_digests": true,
+      "stepped_parameters": true,
+      "parameter_steps": true,
+      "signals": true,
+      "order_verification": true,
+      "data_verification": true
+    },
+    "throughput_tokens_s_gpu": [
+      1106.4496993117693,
+      1966.6395294067813
+    ],
+    "raw_throughput_ratio": 1.7774323863344756,
+    "peak_allocated_gib": [
+      32.94277238845825,
+      32.942771911621094
+    ],
+    "peak_reserved_gib": [
+      36.978515625,
+      36.978515625
+    ]
+  }
+}

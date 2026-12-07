@@ -1,0 +1,141 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "8151f3695039f75d32c661cd75ea65e9bf51f823"
+  },
+  "status": "pass",
+  "attempts": 16,
+  "parity": {},
+  "workloads": {
+    "inkling-production-short-tile-2048x1": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 2.2492868093361373,
+        "2": 2.2573683042583386,
+        "3": 2.265199103849985
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 2.2573683042583386,
+        "mad": 0.007830799591646453,
+        "min": 2.2492868093361373,
+        "p95": 2.26441602389082,
+        "max": 2.265199103849985
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 714.9210870306617,
+        "mad": 0.1262387715097475,
+        "min": 712.5306122735507,
+        "p95": 715.0347019250205,
+        "max": 715.0473258021715
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 1614.0237043877282,
+        "mad": 0.10146492277931429,
+        "min": 1608.0625707743202,
+        "p95": 1614.1150228182296,
+        "max": 1614.1251693105075
+      }
+    },
+    "inkling-production-short-tile-8192x2": {
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      }
+    },
+    "inkling-production-short-tile-16384x1": {
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      }
+    },
+    "inkling-production-short-tile-32768x1": {
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      }
+    }
+  }
+}

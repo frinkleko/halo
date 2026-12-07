@@ -1,0 +1,45 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "8151f3695039f75d32c661cd75ea65e9bf51f823"
+  },
+  "status": "pass",
+  "attempts": 7,
+  "parity": {},
+  "workloads": {
+    "inkling-production-short-tile-4096x1": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.692921044630502,
+        "2": 1.7433988606118074,
+        "3": 1.7278599877564331
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.7278599877564331,
+        "mad": 0.015538872855374253,
+        "min": 1.692921044630502,
+        "p95": 1.74184497332627,
+        "max": 1.7433988606118074
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 985.1950541006931,
+        "mad": 3.1111381597094123,
+        "min": 982.0839159409837,
+        "p95": 1007.6163693346713,
+        "max": 1010.107626582891
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 1710.032458383945,
+        "mad": 7.555476415591329,
+        "min": 1696.903502973578,
+        "p95": 1716.832387157977,
+        "max": 1717.5879347995362
+      }
+    }
+  }
+}

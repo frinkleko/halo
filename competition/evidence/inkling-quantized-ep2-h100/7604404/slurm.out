@@ -1,0 +1,69 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 23:05:45
+Job ID:    7604404
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T23:05:47-05:00 installing Apptainer
+2026-12-06T23:05:48-05:00 pulling pinned Halo image
+2026-12-06T23:05:48-05:00 copying cached pinned SIF
+/tmp/halo-prep-7604404.DDNiHk/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-06T23:06:08-05:00 running Halo experiment
+prepare-build-inkling-large-batch-1024-00-baseline 2026-12-07T04:06:08.727+00:00
+prepare-build-inkling-large-batch-1024-00-baseline pass 54.13s
+prepare-build-inkling-large-batch-2048-00-baseline 2026-12-07T04:07:02.859+00:00
+prepare-build-inkling-large-batch-2048-00-baseline pass 39.36s
+prepare-build-inkling-large-batch-4096-00-baseline 2026-12-07T04:07:42.222+00:00
+prepare-build-inkling-large-batch-4096-00-baseline pass 39.56s
+measure-inkling-large-batch-1024x12-01-baseline 2026-12-07T04:08:21.784+00:00
+measure-inkling-large-batch-1024x12-01-baseline pass 179.29s
+measure-inkling-large-batch-1024x12-01-candidate 2026-12-07T04:11:21.095+00:00
+measure-inkling-large-batch-1024x12-01-candidate pass 126.61s
+measure-inkling-large-batch-1024x12-02-candidate 2026-12-07T04:13:27.711+00:00
+measure-inkling-large-batch-1024x12-02-candidate pass 108.39s
+measure-inkling-large-batch-1024x12-02-baseline 2026-12-07T04:15:16.103+00:00
+measure-inkling-large-batch-1024x12-02-baseline pass 122.05s
+measure-inkling-large-batch-1024x12-03-baseline 2026-12-07T04:17:18.161+00:00
+measure-inkling-large-batch-1024x12-03-baseline pass 121.52s
+measure-inkling-large-batch-1024x12-03-candidate 2026-12-07T04:19:19.682+00:00
+measure-inkling-large-batch-1024x12-03-candidate pass 107.39s
+measure-inkling-large-batch-2048x6-01-baseline 2026-12-07T04:21:07.074+00:00
+measure-inkling-large-batch-2048x6-01-baseline pass 120.06s
+measure-inkling-large-batch-2048x6-01-candidate 2026-12-07T04:23:07.133+00:00
+measure-inkling-large-batch-2048x6-01-candidate pass 105.64s
+measure-inkling-large-batch-2048x6-02-candidate 2026-12-07T04:24:52.772+00:00
+measure-inkling-large-batch-2048x6-02-candidate pass 105.72s
+measure-inkling-large-batch-2048x6-02-baseline 2026-12-07T04:26:38.494+00:00
+measure-inkling-large-batch-2048x6-02-baseline pass 119.30s
+measure-inkling-large-batch-2048x6-03-baseline 2026-12-07T04:28:37.830+00:00
+measure-inkling-large-batch-2048x6-03-baseline pass 119.82s
+measure-inkling-large-batch-2048x6-03-candidate 2026-12-07T04:30:37.655+00:00
+measure-inkling-large-batch-2048x6-03-candidate pass 106.19s
+measure-inkling-large-batch-4096x3-01-baseline 2026-12-07T04:32:23.848+00:00
+measure-inkling-large-batch-4096x3-01-baseline pass 119.91s
+measure-inkling-large-batch-4096x3-01-candidate 2026-12-07T04:34:23.761+00:00
+measure-inkling-large-batch-4096x3-01-candidate pass 105.29s
+measure-inkling-large-batch-4096x3-02-candidate 2026-12-07T04:36:09.049+00:00
+measure-inkling-large-batch-4096x3-02-candidate pass 104.98s
+measure-inkling-large-batch-4096x3-02-baseline 2026-12-07T04:37:54.035+00:00
+measure-inkling-large-batch-4096x3-02-baseline pass 119.30s
+measure-inkling-large-batch-4096x3-03-baseline 2026-12-07T04:39:53.364+00:00
+measure-inkling-large-batch-4096x3-03-baseline pass 119.15s
+measure-inkling-large-batch-4096x3-03-candidate 2026-12-07T04:41:52.526+00:00
+measure-inkling-large-batch-4096x3-03-candidate pass 105.24s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 23:43:42
+Job ID:        7604404
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=12,gres/gpu:h100=2,mem=100G,node=1
+Rsrc Used:     cput=07:35:00,vmem=0,walltime=00:37:55,mem=49391140K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-30-0
+---------------------------------------

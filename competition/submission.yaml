@@ -54,11 +54,12 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: bash "${INKLING_BENCHMARK_DIR:?stage the benchmark assets}/inkling-ep2-reproduce.sh"
+    "$(mktemp -d "${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/inkling-results-XXXXXXXX")"
+  config: scripts/benchmarks/reference/configs/inkling2-mini-sft-lora-1gpu.yaml
+  gpus: 2
+  hardware: H100
+  minutes: 3.42
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,35 +69,55 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: steady training throughput, geometric mean of shape medians
+  unit: tokens/s/GPU
+  baseline: 1123.8132342521753
+  value: 1830.3063102386316
+  repeats: 3
+  seed: 42
+  conditions: Thinking Machines Inkling-2-Mini at fcd43a4241eb71e9f56f5f4d4bb125438cc613d9.
+    Quantized EP2 attention LoRA on one dual-H100 node per point, using 8 optimizer
+    updates, windows 6–8, and three counterbalanced repetitions per arm. Canonical
+    UltraChat data, exact recorded losses, gradient norms and update participation.
+    Geometric mean of the seven paired medians is 1.6270x. Geometric means of arm
+    medians are reported as baseline and value. At 1Kx13, 2Kx7, 4Kx4, 8Kx2, 16Kx1
+    and 32Kx1 both arms exhausted memory in three attempts each. The previously measured
+    1Kx14 fit probe also exhausted memory on both arms. By shape no slowdown was observed.
+    The separately measured cold 4Kx1 command took 204.71 and 186.04 seconds and is
+    outside the timed matrix.
+  points:
+  - label: 1024x1
+    baseline: 411.37350953391314
+    value: 1027.2234971615435
+  - label: 1024x12
+    baseline: 1691.726683046286
+    value: 2175.318110088826
+  - label: 2048x1
+    baseline: 714.9210870306617
+    value: 1614.0237043877282
+  - label: 2048x6
+    baseline: 1741.4212533049954
+    value: 2260.8343440566487
+  - label: 4096x1
+    baseline: 985.1950541006931
+    value: 1710.032458383945
+  - label: 4096x3
+    baseline: 1755.6216653161023
+    value: 2281.987356958825
+  - label: 8192x1
+    baseline: 1510.6970169426681
+    value: 2162.6312790799466
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
 # ------------------------------------------------------------------------------------------------------------
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
-  category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  category: sft-step-time
+  dataset: HuggingFaceH4/ultrachat_200k
+  subset: train_sft
+  dataset_reason: Use the Inkling reference row’s pinned canonical assistant-token
+    data in both quantized EP2 arms.
+  post: ''
 
 # ------------------------------------------------------------------------------------------------------------
 # 5. Post-training tracks                                                                         (ft-* only)
@@ -155,10 +176,15 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts:
+- competition/evidence/inkling-quantized-ep2-h100
+agents:
+- name: Codex
+  model: GPT-6
+notes: This custom comparison exercises the release checkpoint’s frozen NVFP4 and
+  MXFP8 expert banks with the stock decoder and trainer on both arms.
+limitations: Two H100s in one node and native frozen-expert EP2 attention LoRA. Measured
+  speedups use 1K to 8K fitting shapes. Both arms OOM at 16K and 32K with this recipe.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

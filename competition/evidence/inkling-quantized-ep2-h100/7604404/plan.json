@@ -1,0 +1,126 @@
+{
+  "kind": "Custom EP2 SFT repeated training throughput",
+  "description": "Measure three counterbalanced pairs of quantized Inkling Mini SFT with frozen expert banks at 1K\u00d712, 2K\u00d76 and 4K\u00d73 on the same two H100s. Preserve all raw training recordings. Supplements batch-one and fit evidence; no stock reference-row score.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "build-inkling-large-batch-1024",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "1024"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    },
+    {
+      "name": "build-inkling-large-batch-2048",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "2048"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    },
+    {
+      "name": "build-inkling-large-batch-4096",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "4096"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-large-batch-1024x12",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "1024",
+        "--no-trace",
+        "--batch",
+        "12"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 650,
+      "blocks": 3
+    },
+    {
+      "name": "inkling-large-batch-2048x6",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "2048",
+        "--no-trace",
+        "--batch",
+        "6"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 650,
+      "blocks": 3
+    },
+    {
+      "name": "inkling-large-batch-4096x3",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "4096",
+        "--no-trace",
+        "--batch",
+        "3"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 650,
+      "blocks": 3
+    }
+  ]
+}

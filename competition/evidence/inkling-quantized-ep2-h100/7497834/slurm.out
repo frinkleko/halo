@@ -1,0 +1,41 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 23:39:54
+Job ID:    7497834
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-02T23:39:55-05:00 installing Apptainer
+2026-12-02T23:40:11-05:00 pulling pinned Halo image
+2026-12-02T23:40:13-05:00 copying cached pinned SIF
+/tmp/halo-prep-7497834.MhoHy3/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-02T23:40:34-05:00 running Halo experiment
+prepare-build-inkling-production-tile-4k-00-baseline 2026-12-03T04:40:45.268+00:00
+prepare-build-inkling-production-tile-4k-00-baseline pass 55.43s
+measure-inkling-production-short-tile-4096x1-01-baseline 2026-12-03T04:41:40.707+00:00
+measure-inkling-production-short-tile-4096x1-01-baseline pass 159.41s
+measure-inkling-production-short-tile-4096x1-01-candidate 2026-12-03T04:44:20.126+00:00
+measure-inkling-production-short-tile-4096x1-01-candidate pass 111.69s
+measure-inkling-production-short-tile-4096x1-02-candidate 2026-12-03T04:46:11.821+00:00
+measure-inkling-production-short-tile-4096x1-02-candidate pass 100.23s
+measure-inkling-production-short-tile-4096x1-02-baseline 2026-12-03T04:47:52.081+00:00
+measure-inkling-production-short-tile-4096x1-02-baseline pass 106.49s
+measure-inkling-production-short-tile-4096x1-03-baseline 2026-12-03T04:49:38.569+00:00
+measure-inkling-production-short-tile-4096x1-03-baseline pass 103.53s
+measure-inkling-production-short-tile-4096x1-03-candidate 2026-12-03T04:51:22.104+00:00
+measure-inkling-production-short-tile-4096x1-03-candidate pass 88.17s
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 23:52:53
+Job ID:        7497834
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=12,gres/gpu:h100=2,mem=100G,node=1
+Rsrc Used:     cput=02:35:48,vmem=0,walltime=00:12:59,mem=50201644K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-20-0
+---------------------------------------

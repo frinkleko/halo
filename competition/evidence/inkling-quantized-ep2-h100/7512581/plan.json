@@ -1,0 +1,81 @@
+{
+  "kind": "Native SFT throughput comparison",
+  "description": "Quantized Inkling Mini EP2 LoRA on 2\u00d7H100. Pair official stock and production decode at canonical 1K\u00d71 and 8K\u00d71; reuse the published internal 4K receipt. Both lengths share the released image, checkpoint cache, DeepEP cache, and node.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "build-inkling-production-tile-1k",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "1024"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    },
+    {
+      "name": "build-inkling-production-tile-8k",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "8192"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-production-short-tile-1024x1",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "1024",
+        "--no-trace"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 650
+    },
+    {
+      "name": "inkling-production-short-tile-8192x1",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "8192",
+        "--no-trace"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 650
+    }
+  ]
+}

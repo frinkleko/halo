@@ -1,0 +1,15 @@
+{
+  "kind": "Custom EP2 SFT cold reproduction",
+  "description": "Verify the 4Kx1 shared entry on both clean checkouts using independently cold Hub, model, DeepEP and compiler caches. Timing covers setup, canonical data and training. This single pair checks reproduction time and training traces.",
+  "blocks": 1,
+  "workloads": [
+    {
+      "name": "inkling-quantized-cold-4096x1",
+      "argv": ["bash", "/assets/inkling-ep2-reproduce.sh", "${RESULT_DIR}"],
+      "parser": "json",
+      "metric": "wall_s",
+      "direction": "lower",
+      "timeout_s": 780
+    }
+  ]
+}

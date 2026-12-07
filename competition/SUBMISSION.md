@@ -1,45 +1,28 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+- Track `opt-inkling`
+- Model `thinkingmachines/Inkling-2-Mini`
+- Category `sft-step-time`
+- Team lead @frinkleko
+- Candidate branch `opt-inkling/frozen-bank-short-tile`
 
-## Track
+## Change
 
-- Track: `opt-inkling`
-- Model: `thinkingmachines/Inkling-2-Mini`
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: @frinkleko
-- Branch of the public fork that holds the final code: <!-- for example work -->
-
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+The Mini checkpoint uses 1,152-wide down projections in its frozen NVFP4 and MXFP8 expert banks. These projections used eager decode because they do not divide into 256-column tiles. The fused decoder now selects a 128-column tile when the input width requires it, which produces the same BF16 weights.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On two H100s, median paired speedups across seven fitting shapes have a geometric mean of **1.6270×**, with three pairs per shape. All training recordings matched inputs, order, losses, gradient norms and optimizer participation. The largest fitting batches at 1K, 2K and 4K gained **28.6%, 29.8% and 30.0%**. Both arms exhausted memory at 16K×1 and 32K×1 in three runs per arm. This benchmark uses the quantized EP2 recipe to exercise frozen expert decoding. [Matrix and correctness](evidence/inkling-quantized-ep2-h100/matrix-audit.json)
 
-## How to reproduce
+## Reproduce
+
+Stage the [benchmark assets](evidence/inkling-quantized-ep2-h100) outside both clean checkouts and set `INKLING_BENCHMARK_DIR` to that directory. Run in the released Halo Hopper image on one node with two H100s and a writable node-local `HALO_DATA_ROOT`. This measures 4K×1 and prepares a separate dataset, model and compiler cache for each command. The clean launches took 205 seconds and 186 seconds. [Cold check](evidence/inkling-quantized-ep2-h100/7605822/paired-exactness.json)
 
 ```bash
-# the one command from run.command in submission.yaml
+bash "${INKLING_BENCHMARK_DIR:?stage the benchmark assets}/inkling-ep2-reproduce.sh" \
+  "$(mktemp -d "${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/inkling-results-XXXXXXXX")"
 ```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: @frinkleko, 2026-12-01
+- Rules read and accepted by @frinkleko, 2026-12-01

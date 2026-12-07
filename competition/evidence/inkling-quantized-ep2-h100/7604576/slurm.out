@@ -1,0 +1,111 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 23:11:52
+Job ID:    7604576
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-06T23:11:53-05:00 installing Apptainer
+2026-12-06T23:11:53-05:00 pulling pinned Halo image
+2026-12-06T23:11:53-05:00 copying cached pinned SIF
+/tmp/halo-prep-7604576.4ybcaU/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-06T23:12:13-05:00 running Halo experiment
+prepare-build-inkling-production-tile-8192-00-baseline 2026-12-07T04:12:14.360+00:00
+prepare-build-inkling-production-tile-8192-00-baseline pass 54.65s
+prepare-build-inkling-production-tile-16384-00-baseline 2026-12-07T04:13:09.023+00:00
+prepare-build-inkling-production-tile-16384-00-baseline pass 39.21s
+prepare-build-inkling-production-tile-32768-00-baseline 2026-12-07T04:13:48.237+00:00
+prepare-build-inkling-production-tile-32768-00-baseline pass 38.91s
+prepare-build-inkling-large-batch-1024-00-baseline 2026-12-07T04:14:27.150+00:00
+prepare-build-inkling-large-batch-1024-00-baseline pass 38.61s
+prepare-build-inkling-large-batch-2048-00-baseline 2026-12-07T04:15:05.764+00:00
+prepare-build-inkling-large-batch-2048-00-baseline pass 39.21s
+prepare-build-inkling-large-batch-4096-00-baseline 2026-12-07T04:15:44.978+00:00
+prepare-build-inkling-large-batch-4096-00-baseline pass 38.86s
+measure-inkling-production-short-tile-8192x2-01-baseline 2026-12-07T04:16:23.842+00:00
+measure-inkling-production-short-tile-8192x2-01-baseline pass 111.41s
+measure-inkling-production-short-tile-8192x2-01-candidate 2026-12-07T04:18:15.250+00:00
+measure-inkling-production-short-tile-8192x2-01-candidate pass 77.31s
+measure-inkling-production-short-tile-8192x2-02-candidate 2026-12-07T04:19:32.559+00:00
+measure-inkling-production-short-tile-8192x2-02-candidate pass 60.09s
+measure-inkling-production-short-tile-8192x2-02-baseline 2026-12-07T04:20:32.647+00:00
+measure-inkling-production-short-tile-8192x2-02-baseline pass 61.49s
+measure-inkling-production-short-tile-8192x2-03-baseline 2026-12-07T04:21:34.140+00:00
+measure-inkling-production-short-tile-8192x2-03-baseline pass 61.66s
+measure-inkling-production-short-tile-8192x2-03-candidate 2026-12-07T04:22:35.799+00:00
+measure-inkling-production-short-tile-8192x2-03-candidate pass 59.74s
+measure-inkling-production-short-tile-16384x1-01-baseline 2026-12-07T04:23:35.555+00:00
+measure-inkling-production-short-tile-16384x1-01-baseline pass 61.39s
+measure-inkling-production-short-tile-16384x1-01-candidate 2026-12-07T04:24:37.228+00:00
+measure-inkling-production-short-tile-16384x1-01-candidate pass 60.41s
+measure-inkling-production-short-tile-16384x1-02-candidate 2026-12-07T04:25:37.658+00:00
+measure-inkling-production-short-tile-16384x1-02-candidate pass 60.30s
+measure-inkling-production-short-tile-16384x1-02-baseline 2026-12-07T04:26:37.961+00:00
+measure-inkling-production-short-tile-16384x1-02-baseline pass 61.76s
+measure-inkling-production-short-tile-16384x1-03-baseline 2026-12-07T04:27:39.758+00:00
+measure-inkling-production-short-tile-16384x1-03-baseline pass 61.55s
+measure-inkling-production-short-tile-16384x1-03-candidate 2026-12-07T04:28:41.329+00:00
+measure-inkling-production-short-tile-16384x1-03-candidate pass 59.84s
+measure-inkling-production-short-tile-32768x1-01-baseline 2026-12-07T04:29:41.182+00:00
+measure-inkling-production-short-tile-32768x1-01-baseline pass 69.30s
+measure-inkling-production-short-tile-32768x1-01-candidate 2026-12-07T04:30:50.482+00:00
+measure-inkling-production-short-tile-32768x1-01-candidate pass 60.75s
+measure-inkling-production-short-tile-32768x1-02-candidate 2026-12-07T04:31:51.237+00:00
+measure-inkling-production-short-tile-32768x1-02-candidate pass 60.79s
+measure-inkling-production-short-tile-32768x1-02-baseline 2026-12-07T04:32:52.026+00:00
+measure-inkling-production-short-tile-32768x1-02-baseline pass 62.34s
+measure-inkling-production-short-tile-32768x1-03-baseline 2026-12-07T04:33:54.367+00:00
+measure-inkling-production-short-tile-32768x1-03-baseline pass 61.89s
+measure-inkling-production-short-tile-32768x1-03-candidate 2026-12-07T04:34:56.258+00:00
+measure-inkling-production-short-tile-32768x1-03-candidate pass 61.09s
+measure-inkling-large-batch-1024x13-01-baseline 2026-12-07T04:35:57.360+00:00
+measure-inkling-large-batch-1024x13-01-baseline pass 67.90s
+measure-inkling-large-batch-1024x13-01-candidate 2026-12-07T04:37:05.267+00:00
+measure-inkling-large-batch-1024x13-01-candidate pass 60.24s
+measure-inkling-large-batch-1024x13-02-candidate 2026-12-07T04:38:05.522+00:00
+measure-inkling-large-batch-1024x13-02-candidate pass 60.21s
+measure-inkling-large-batch-1024x13-02-baseline 2026-12-07T04:39:05.733+00:00
+measure-inkling-large-batch-1024x13-02-baseline pass 62.04s
+measure-inkling-large-batch-1024x13-03-baseline 2026-12-07T04:40:07.776+00:00
+measure-inkling-large-batch-1024x13-03-baseline pass 61.65s
+measure-inkling-large-batch-1024x13-03-candidate 2026-12-07T04:41:09.440+00:00
+measure-inkling-large-batch-1024x13-03-candidate pass 59.81s
+measure-inkling-large-batch-2048x7-01-baseline 2026-12-07T04:42:09.264+00:00
+measure-inkling-large-batch-2048x7-01-baseline pass 68.95s
+measure-inkling-large-batch-2048x7-01-candidate 2026-12-07T04:43:18.230+00:00
+measure-inkling-large-batch-2048x7-01-candidate pass 59.34s
+measure-inkling-large-batch-2048x7-02-candidate 2026-12-07T04:44:17.591+00:00
+measure-inkling-large-batch-2048x7-02-candidate pass 59.65s
+measure-inkling-large-batch-2048x7-02-baseline 2026-12-07T04:45:17.250+00:00
+measure-inkling-large-batch-2048x7-02-baseline pass 61.09s
+measure-inkling-large-batch-2048x7-03-baseline 2026-12-07T04:46:18.340+00:00
+measure-inkling-large-batch-2048x7-03-baseline pass 61.09s
+measure-inkling-large-batch-2048x7-03-candidate 2026-12-07T04:47:19.429+00:00
+measure-inkling-large-batch-2048x7-03-candidate pass 59.69s
+measure-inkling-large-batch-4096x4-01-baseline 2026-12-07T04:48:19.133+00:00
+measure-inkling-large-batch-4096x4-01-baseline pass 61.60s
+measure-inkling-large-batch-4096x4-01-candidate 2026-12-07T04:49:20.731+00:00
+measure-inkling-large-batch-4096x4-01-candidate pass 59.59s
+measure-inkling-large-batch-4096x4-02-candidate 2026-12-07T04:50:20.319+00:00
+measure-inkling-large-batch-4096x4-02-candidate pass 60.09s
+measure-inkling-large-batch-4096x4-02-baseline 2026-12-07T04:51:20.406+00:00
+measure-inkling-large-batch-4096x4-02-baseline pass 61.64s
+measure-inkling-large-batch-4096x4-03-baseline 2026-12-07T04:52:22.046+00:00
+measure-inkling-large-batch-4096x4-03-baseline pass 61.49s
+measure-inkling-large-batch-4096x4-03-candidate 2026-12-07T04:53:23.536+00:00
+measure-inkling-large-batch-4096x4-03-candidate pass 59.89s
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 23:54:26
+Job ID:        7604576
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=12,gres/gpu:h100=2,mem=100G,node=1
+Rsrc Used:     cput=08:31:00,vmem=0,walltime=00:42:35,mem=48532980K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

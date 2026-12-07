@@ -1,0 +1,196 @@
+{
+  "job": "7513127",
+  "scope": "custom quantized Inkling Mini EP2 LoRA",
+  "points": {
+    "2048x1": {
+      "pairs": [
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            141.28912635799497,
+            89.62288168538362
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            714.9210870306617,
+            1608.0625707743202
+          ],
+          "raw_throughput_ratio": 2.2492868093361373,
+          "peak_allocated_gib": [
+            22.906946659088135,
+            22.906946182250977
+          ],
+          "peak_reserved_gib": [
+            26.0625,
+            26.0625
+          ]
+        },
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            84.5214627198875,
+            70.60938387317583
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            715.0473258021715,
+            1614.1251693105075
+          ],
+          "raw_throughput_ratio": 2.2573683042583386,
+          "peak_allocated_gib": [
+            22.90694761276245,
+            22.906947135925293
+          ],
+          "peak_reserved_gib": [
+            26.0625,
+            26.0625
+          ]
+        },
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            84.6256497730501,
+            70.7002465496771
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            712.5306122735507,
+            1614.0237043877282
+          ],
+          "raw_throughput_ratio": 2.265199103849985,
+          "peak_allocated_gib": [
+            22.90694761276245,
+            22.906947135925293
+          ],
+          "peak_reserved_gib": [
+            26.0625,
+            26.0625
+          ]
+        }
+      ],
+      "median_exact_paired_speedup": 2.2573683042583386,
+      "three_exact_timed_pairs": true,
+      "three_pairs_confirm_both_oom": false
+    },
+    "8192x2": {
+      "pairs": [
+        {
+          "same_inputs": true,
+          "fit": [
+            "does not fit",
+            "does not fit"
+          ],
+          "launch_wall_s": [
+            69.95042524719611,
+            61.14625770319253
+          ],
+          "status": "fit-only"
+        }
+      ],
+      "median_exact_paired_speedup": null,
+      "three_exact_timed_pairs": false,
+      "three_pairs_confirm_both_oom": false
+    },
+    "16384x1": {
+      "pairs": [
+        {
+          "same_inputs": true,
+          "fit": [
+            "does not fit",
+            "does not fit"
+          ],
+          "launch_wall_s": [
+            62.700122779235244,
+            61.438600706867874
+          ],
+          "status": "fit-only"
+        }
+      ],
+      "median_exact_paired_speedup": null,
+      "three_exact_timed_pairs": false,
+      "three_pairs_confirm_both_oom": false
+    },
+    "32768x1": {
+      "pairs": [
+        {
+          "same_inputs": true,
+          "fit": [
+            "does not fit",
+            "does not fit"
+          ],
+          "launch_wall_s": [
+            70.7013966110535,
+            61.75240391306579
+          ],
+          "status": "fit-only"
+        }
+      ],
+      "median_exact_paired_speedup": null,
+      "three_exact_timed_pairs": false,
+      "three_pairs_confirm_both_oom": false
+    }
+  }
+}

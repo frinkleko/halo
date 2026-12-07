@@ -1,0 +1,55 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-03-2026 12:40:29
+Job ID:    7512581
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-03T12:40:30-05:00 installing Apptainer
+2026-12-03T12:40:31-05:00 pulling pinned Halo image
+2026-12-03T12:40:31-05:00 copying cached pinned SIF
+/tmp/halo-prep-7512581.72VwX0/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-03T12:40:51-05:00 running Halo experiment
+prepare-build-inkling-production-tile-1k-00-baseline 2026-12-03T17:40:51.859+00:00
+prepare-build-inkling-production-tile-1k-00-baseline pass 53.98s
+prepare-build-inkling-production-tile-8k-00-baseline 2026-12-03T17:41:45.861+00:00
+prepare-build-inkling-production-tile-8k-00-baseline pass 39.11s
+measure-inkling-production-short-tile-1024x1-01-baseline 2026-12-03T17:42:25.132+00:00
+measure-inkling-production-short-tile-1024x1-01-baseline pass 139.03s
+measure-inkling-production-short-tile-1024x1-01-candidate 2026-12-03T17:44:44.167+00:00
+measure-inkling-production-short-tile-1024x1-01-candidate pass 86.39s
+measure-inkling-production-short-tile-1024x1-02-candidate 2026-12-03T17:46:10.579+00:00
+measure-inkling-production-short-tile-1024x1-02-candidate pass 67.55s
+measure-inkling-production-short-tile-1024x1-02-baseline 2026-12-03T17:47:18.132+00:00
+measure-inkling-production-short-tile-1024x1-02-baseline pass 80.71s
+measure-inkling-production-short-tile-1024x1-03-baseline 2026-12-03T17:48:38.859+00:00
+measure-inkling-production-short-tile-1024x1-03-baseline pass 80.06s
+measure-inkling-production-short-tile-1024x1-03-candidate 2026-12-03T17:49:58.919+00:00
+measure-inkling-production-short-tile-1024x1-03-candidate pass 68.04s
+measure-inkling-production-short-tile-8192x1-01-baseline 2026-12-03T17:51:06.965+00:00
+measure-inkling-production-short-tile-8192x1-01-baseline pass 116.40s
+measure-inkling-production-short-tile-8192x1-01-candidate 2026-12-03T17:53:03.369+00:00
+measure-inkling-production-short-tile-8192x1-01-candidate pass 90.88s
+measure-inkling-production-short-tile-8192x1-02-candidate 2026-12-03T17:54:34.252+00:00
+measure-inkling-production-short-tile-8192x1-02-candidate pass 90.92s
+measure-inkling-production-short-tile-8192x1-02-baseline 2026-12-03T17:56:05.188+00:00
+measure-inkling-production-short-tile-8192x1-02-baseline pass 105.10s
+measure-inkling-production-short-tile-8192x1-03-baseline 2026-12-03T17:57:50.291+00:00
+measure-inkling-production-short-tile-8192x1-03-baseline pass 104.89s
+measure-inkling-production-short-tile-8192x1-03-candidate 2026-12-03T17:59:35.198+00:00
+measure-inkling-production-short-tile-8192x1-03-candidate pass 91.17s
+---------------------------------------
+Begin Slurm Epilog: Dec-03-2026 13:01:09
+Job ID:        7512581
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=12,gres/gpu:h100=2,mem=100G,node=1
+Rsrc Used:     cput=04:08:12,vmem=0,walltime=00:20:41,mem=49321492K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

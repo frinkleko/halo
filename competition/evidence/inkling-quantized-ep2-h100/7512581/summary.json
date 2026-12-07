@@ -1,0 +1,79 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "8151f3695039f75d32c661cd75ea65e9bf51f823"
+  },
+  "status": "pass",
+  "attempts": 14,
+  "parity": {},
+  "workloads": {
+    "inkling-production-short-tile-1024x1": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 2.487029788562425,
+        "2": 2.5086175416333876,
+        "3": 2.4908071587508833
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 2.4908071587508833,
+        "mad": 0.003777370188458473,
+        "min": 2.487029788562425,
+        "p95": 2.506836503345137,
+        "max": 2.5086175416333876
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 411.37350953391314,
+        "mad": 0.39043780741894807,
+        "min": 410.9830717264942,
+        "p95": 412.30263534618945,
+        "max": 412.4058715475535
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 1027.2234971615435,
+        "mad": 4.75530501852063,
+        "min": 1022.1271419786788,
+        "p95": 1031.503271678212,
+        "max": 1031.9788021800641
+      }
+    },
+    "inkling-production-short-tile-8192x1": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.4282186250406075,
+        "2": 1.4312877406516644,
+        "3": 1.4321530142561247
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.4312877406516644,
+        "mad": 0.0008652736044603149,
+        "min": 1.4282186250406075,
+        "p95": 1.4320664868956787,
+        "max": 1.4321530142561247
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 1510.6970169426681,
+        "mad": 0.31785226539363975,
+        "min": 1510.3791646772745,
+        "p95": 1513.8639665545309,
+        "max": 1514.215849844738
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 2162.6312790799466,
+        "mad": 0.3891588908659287,
+        "min": 2162.2421201890807,
+        "p95": 2163.0477939339803,
+        "max": 2163.0940733622065
+      }
+    }
+  }
+}

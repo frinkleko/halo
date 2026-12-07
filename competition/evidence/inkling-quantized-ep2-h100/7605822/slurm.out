@@ -1,0 +1,31 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-07-2026 00:10:24
+Job ID:    7605822
+User ID:   xshen332
+Account:   coc
+Job name:  halo-prep
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+2026-12-07T00:10:25-05:00 installing Apptainer
+2026-12-07T00:10:26-05:00 pulling pinned Halo image
+2026-12-07T00:10:26-05:00 copying cached pinned SIF
+/tmp/halo-prep-7605822.npGwAO/halo.sif: OK
+Fetching pinned baseline history required by the candidate bundle
+2026-12-07T00:10:46-05:00 running Halo experiment
+measure-inkling-quantized-cold-4096x1-01-baseline 2026-12-07T05:10:46.741+00:00
+measure-inkling-quantized-cold-4096x1-01-baseline pass 204.71s
+measure-inkling-quantized-cold-4096x1-01-candidate 2026-12-07T05:14:11.453+00:00
+measure-inkling-quantized-cold-4096x1-01-candidate pass 186.04s
+---------------------------------------
+Begin Slurm Epilog: Dec-07-2026 00:17:19
+Job ID:        7605822
+User ID:       xshen332
+Account:       coc
+Job name:      halo-prep
+Resources:     cpu=12,gres/gpu:h100=2,mem=100G,node=1
+Rsrc Used:     cput=01:23:12,vmem=0,walltime=00:06:56,mem=49277072K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-8-0
+---------------------------------------

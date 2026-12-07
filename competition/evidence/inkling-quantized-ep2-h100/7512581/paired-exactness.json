@@ -1,0 +1,272 @@
+{
+  "job": "7512581",
+  "scope": "custom quantized Inkling Mini EP2 LoRA",
+  "points": {
+    "1024x1": {
+      "pairs": [
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            139.02591497730464,
+            86.38835280202329
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            410.9830717264942,
+            1022.1271419786788
+          ],
+          "raw_throughput_ratio": 2.487029788562425,
+          "peak_allocated_gib": [
+            17.88888454437256,
+            17.8888840675354
+          ],
+          "peak_reserved_gib": [
+            20.61328125,
+            20.61328125
+          ]
+        },
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            80.70646240003407,
+            67.5510766170919
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            411.37350953391314,
+            1031.9788021800641
+          ],
+          "raw_throughput_ratio": 2.5086175416333876,
+          "peak_allocated_gib": [
+            17.888885498046875,
+            17.888885021209717
+          ],
+          "peak_reserved_gib": [
+            20.61328125,
+            20.61328125
+          ]
+        },
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            80.05532581498846,
+            68.04379670927301
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            412.4058715475535,
+            1027.2234971615435
+          ],
+          "raw_throughput_ratio": 2.4908071587508833,
+          "peak_allocated_gib": [
+            17.888885498046875,
+            17.888885021209717
+          ],
+          "peak_reserved_gib": [
+            20.61328125,
+            20.61328125
+          ]
+        }
+      ],
+      "median_exact_paired_speedup": 2.4908071587508833,
+      "three_exact_timed_pairs": true,
+      "three_pairs_confirm_both_oom": false
+    },
+    "8192x1": {
+      "pairs": [
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            116.4009265601635,
+            90.88032867573202
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            1514.215849844738,
+            2162.6312790799466
+          ],
+          "raw_throughput_ratio": 1.4282186250406075,
+          "peak_allocated_gib": [
+            53.01544427871704,
+            53.01544380187988
+          ],
+          "peak_reserved_gib": [
+            58.796875,
+            58.796875
+          ]
+        },
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            105.09511964023113,
+            90.92435129312798
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            1510.6970169426681,
+            2162.2421201890807
+          ],
+          "raw_throughput_ratio": 1.4312877406516644,
+          "peak_allocated_gib": [
+            53.01544427871704,
+            53.01544380187988
+          ],
+          "peak_reserved_gib": [
+            58.796875,
+            58.796875
+          ]
+        },
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            104.8869998101145,
+            91.16738399490714
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            1510.3791646772745,
+            2163.0940733622065
+          ],
+          "raw_throughput_ratio": 1.4321530142561247,
+          "peak_allocated_gib": [
+            53.01544427871704,
+            53.01544380187988
+          ],
+          "peak_reserved_gib": [
+            58.796875,
+            58.796875
+          ]
+        }
+      ],
+      "median_exact_paired_speedup": 1.4312877406516644,
+      "three_exact_timed_pairs": true,
+      "three_pairs_confirm_both_oom": false
+    }
+  }
+}
