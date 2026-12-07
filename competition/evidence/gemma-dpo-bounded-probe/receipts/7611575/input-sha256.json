@@ -1,0 +1,10 @@
+{
+  "custom-gemma-hopper-dpo-sparse.yaml": "674b04a5e8400bdbacf4283dda0c133d398ffb13b64b50d6c54812287ed4ddc6",
+  "custom-gemma-hopper-dpo.py": "a6f9cbff36870107be7b49ad7c0d5237dd7ba30419053ac40bc6078719d93be7",
+  "gemma-dpo-reference-first.py": "176a9dd13be41b2ca65e5bce52100b6341ad34c77d7fe1c2db769bb4f2cd6148",
+  "gemma-dpo-stock-gemm.py": "03f897386126b48ec2022424541c2bafff35b675daae6ae1541070931e097aff",
+  "micromamba": "701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd",
+  "plan.json": "7689b4115a77f5675be4e89313dd27e8301ad201222c353949a6df0561f92af6",
+  "run.sbatch": "0bebd5c4fc5a015d9a5265fcafeb3886cdacaf8d6da6496687a057f6a7ceb88b",
+  "runner.py": "eaca27b405725f75b08f4ed87da181f8ba81ae45f09a7538596032912cb929ed"
+}

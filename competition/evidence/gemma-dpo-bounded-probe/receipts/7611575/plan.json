@@ -1,0 +1,100 @@
+{
+  "kind": "Native DPO eight-update numerical and allocator diagnostic",
+  "description": "Exact BF16 hidden gradients and all attention LoRA raw and clipped gradient and post-update hashes over the first eight consecutive real canonical Gemma DPO batches. Run three alternating pairs on one H200. Capture per-update allocated and reserved memory. Diagnostic only.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "gemma-model",
+      "argv": [
+        "python",
+        "-c",
+        "import json, pathlib, sys; from huggingface_hub import snapshot_download; repo, rev, target, metrics = sys.argv[1:]; root = pathlib.Path(snapshot_download(repo_id=repo, revision=rev, allow_patterns=[\"*.json\",\"*.safetensors\",\"*.jinja\",\"*.model\"], local_dir=target, max_workers=6, token=False)); shards = sorted(set(json.loads((root / \"model.safetensors.index.json\").read_text())[\"weight_map\"].values())); sizes = {name:(root/name).stat().st_size for name in shards}; assert sizes and all(sizes.values()); pathlib.Path(metrics).write_text(json.dumps({\"repo\":repo,\"revision\":rev,\"weights\":sizes,\"total_weights_bytes\":sum(sizes.values())},indent=2))",
+        "google/gemma-4-26B-A4B-it",
+        "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+        "/pilot/input/gemma-dpo-26b",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 1000,
+      "env": {
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "100",
+        "HF_HUB_DISABLE_XET": "1"
+      }
+    },
+    {
+      "name": "canonical-tulu3-dpo-pairs",
+      "argv": [
+        "python",
+        "/assets/custom-gemma-hopper-dpo.py",
+        "build",
+        "/assets/custom-gemma-hopper-dpo-sparse.yaml",
+        "/pilot/input/gemma-dpo-custom",
+        "${RESULT_DIR}/metrics.json",
+        "--ranks",
+        "1"
+      ],
+      "parser": "json",
+      "timeout_s": 300,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "gemma-stock-gemm-trace",
+      "argv": [
+        "python",
+        "/assets/gemma-dpo-stock-gemm.py",
+        "capture",
+        "/assets/custom-gemma-hopper-dpo-sparse.yaml",
+        "${RESULT_DIR}",
+        "/pilot/input/gemma-dpo-custom/canonical.jsonl",
+        "1651e59a0cba30fbd6a7dff0a6be3361f810b4558bff544ac2a291be4930e963",
+        "--trace"
+      ],
+      "parser": "json",
+      "metric": "peak_allocated_bytes",
+      "direction": "lower",
+      "timeout_s": 600,
+      "env": {
+        "NCCL_NET": "Socket",
+        "NCCL_IB_DISABLE": "1",
+        "OMP_NUM_THREADS": "4",
+        "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+        "HF_HUB_OFFLINE": "1",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "arm_overrides": {
+        "candidate": {
+          "append_argv": [
+            "--stock-gemm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gemma-stock-gemm-trace-audit",
+      "argv": [
+        "python",
+        "/assets/gemma-dpo-stock-gemm.py",
+        "audit-trace",
+        "${RESULT_DIR}"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    }
+  ]
+}

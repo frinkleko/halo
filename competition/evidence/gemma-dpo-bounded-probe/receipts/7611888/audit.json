@@ -1,0 +1,77 @@
+{
+  "scope": "One H100. Three native and three bounded attempts on the same eight actual updates.",
+  "pairs": {
+    "1": {
+      "fit_status": [
+        "oom",
+        "fits"
+      ],
+      "stock_error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 13.68 GiB. GPU 0 has a total capacity of 79.22 GiB of which 10.77 GiB is free. Including non-PyTorch memory, this process has 68.45 GiB memory in use. Of the allocated memory 67.29 GiB is allocated by PyTorch, and 184.39 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "candidate_updates": 8,
+      "candidate_peak_allocated_gib": 71.49108457565308,
+      "candidate_peak_reserved_gib": 71.828125,
+      "exact_vs_h200_candidate": {
+        "shape": true,
+        "batch": true,
+        "hidden": false,
+        "hidden_gradient": false,
+        "raw_adapter_gradients": false,
+        "optimizer_gradients": false,
+        "updated_adapters": false,
+        "rng_before_loss": true,
+        "rng_after_loss": true,
+        "rng_after_update": true,
+        "loss": false,
+        "optimizer_update_count": true
+      }
+    },
+    "2": {
+      "fit_status": [
+        "oom",
+        "fits"
+      ],
+      "stock_error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 13.68 GiB. GPU 0 has a total capacity of 79.22 GiB of which 10.75 GiB is free. Including non-PyTorch memory, this process has 68.47 GiB memory in use. Of the allocated memory 67.29 GiB is allocated by PyTorch, and 204.39 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "candidate_updates": 8,
+      "candidate_peak_allocated_gib": 71.49108457565308,
+      "candidate_peak_reserved_gib": 71.828125,
+      "exact_vs_h200_candidate": {
+        "shape": true,
+        "batch": true,
+        "hidden": false,
+        "hidden_gradient": false,
+        "raw_adapter_gradients": false,
+        "optimizer_gradients": false,
+        "updated_adapters": false,
+        "rng_before_loss": true,
+        "rng_after_loss": true,
+        "rng_after_update": true,
+        "loss": false,
+        "optimizer_update_count": true
+      }
+    },
+    "3": {
+      "fit_status": [
+        "oom",
+        "fits"
+      ],
+      "stock_error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 13.68 GiB. GPU 0 has a total capacity of 79.22 GiB of which 10.75 GiB is free. Including non-PyTorch memory, this process has 68.47 GiB memory in use. Of the allocated memory 67.29 GiB is allocated by PyTorch, and 204.39 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "candidate_updates": 8,
+      "candidate_peak_allocated_gib": 71.49108457565308,
+      "candidate_peak_reserved_gib": 72.140625,
+      "exact_vs_h200_candidate": {
+        "shape": true,
+        "batch": true,
+        "hidden": false,
+        "hidden_gradient": false,
+        "raw_adapter_gradients": false,
+        "optimizer_gradients": false,
+        "updated_adapters": false,
+        "rng_before_loss": true,
+        "rng_after_loss": true,
+        "rng_after_update": true,
+        "loss": false,
+        "optimizer_update_count": true
+      }
+    }
+  }
+}

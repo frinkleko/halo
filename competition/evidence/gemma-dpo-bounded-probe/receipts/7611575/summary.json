@@ -1,0 +1,77 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "5e6daa6233fb5372a8f1ce188edbfb93ea083783"
+  },
+  "status": "pass",
+  "attempts": 10,
+  "parity": {},
+  "workloads": {
+    "gemma-stock-gemm-trace": {
+      "metric": "peak_allocated_bytes",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 1.6014219349809016,
+        "2": 1.6014219349809016,
+        "3": 1.6014219349809016
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.6014219349809016,
+        "mad": 0.0,
+        "min": 1.6014219349809016,
+        "p95": 1.6014219349809016,
+        "max": 1.6014219349809016
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 122929900032,
+        "mad": 0,
+        "min": 122929900032,
+        "p95": 122929900032.0,
+        "max": 122929900032
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 76762967552,
+        "mad": 0,
+        "min": 76762967552,
+        "p95": 76762967552.0,
+        "max": 76762967552
+      }
+    },
+    "gemma-stock-gemm-trace-audit": {
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      }
+    }
+  }
+}

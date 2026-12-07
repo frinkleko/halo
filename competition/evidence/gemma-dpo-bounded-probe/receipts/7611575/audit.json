@@ -1,0 +1,848 @@
+{
+  "diagnostic_only": true,
+  "verified_pairs": 3,
+  "pairs": [
+    {
+      "pair": 1,
+      "checks": {
+        "canonical_sha256": true,
+        "batch_start_pair": true,
+        "initial_adapters": true,
+        "batch_digests": true,
+        "layout_digests": true,
+        "order_verification": true,
+        "data_verification": true,
+        "losses": true,
+        "grad_norms": true,
+        "signals": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "config_sha256": true
+      },
+      "updates": [
+        {
+          "sequence": 1405,
+          "loss": [
+            0.6931471824645996,
+            0.6931471824645996
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            72.18652820587158,
+            58.00297451019287
+          ],
+          "peak_reserved_gib": [
+            72.75390625,
+            58.5546875
+          ]
+        },
+        {
+          "sequence": 3503,
+          "loss": [
+            0.29905620217323303,
+            0.29905620217323303
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            108.33970308303833,
+            69.53875780105591
+          ],
+          "peak_reserved_gib": [
+            109.671875,
+            70.35546875
+          ]
+        },
+        {
+          "sequence": 841,
+          "loss": [
+            1.2070374488830566,
+            1.2070374488830566
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            62.746760845184326,
+            55.14131784439087
+          ],
+          "peak_reserved_gib": [
+            109.677734375,
+            70.359375
+          ]
+        },
+        {
+          "sequence": 1167,
+          "loss": [
+            1.2515902519226074,
+            1.2515902519226074
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            68.31898546218872,
+            56.893208503723145
+          ],
+          "peak_reserved_gib": [
+            109.677734375,
+            70.359375
+          ]
+        },
+        {
+          "sequence": 3861,
+          "loss": [
+            2.111372947692871,
+            2.111372947692871
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            114.48739099502563,
+            71.49108457565308
+          ],
+          "peak_reserved_gib": [
+            115.419921875,
+            72.13671875
+          ]
+        },
+        {
+          "sequence": 777,
+          "loss": [
+            1.2732981443405151,
+            1.2732981443405151
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            61.65321969985962,
+            54.7977614402771
+          ],
+          "peak_reserved_gib": [
+            115.419921875,
+            72.13671875
+          ]
+        },
+        {
+          "sequence": 966,
+          "loss": [
+            5.080753326416016,
+            5.080753326416016
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            64.8829345703125,
+            55.81261348724365
+          ],
+          "peak_reserved_gib": [
+            115.421875,
+            72.140625
+          ]
+        },
+        {
+          "sequence": 1360,
+          "loss": [
+            1.3737238645553589,
+            1.3737238645553589
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            71.61931657791138,
+            57.931840896606445
+          ],
+          "peak_reserved_gib": [
+            115.421875,
+            72.140625
+          ]
+        }
+      ],
+      "peak_allocated_gib": [
+        114.48739099502563,
+        71.49108457565308
+      ],
+      "peak_reserved_gib": [
+        115.421875,
+        72.140625
+      ]
+    },
+    {
+      "pair": 2,
+      "checks": {
+        "canonical_sha256": true,
+        "batch_start_pair": true,
+        "initial_adapters": true,
+        "batch_digests": true,
+        "layout_digests": true,
+        "order_verification": true,
+        "data_verification": true,
+        "losses": true,
+        "grad_norms": true,
+        "signals": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "config_sha256": true
+      },
+      "updates": [
+        {
+          "sequence": 1405,
+          "loss": [
+            0.6931471824645996,
+            0.6931471824645996
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            72.18652820587158,
+            58.00297451019287
+          ],
+          "peak_reserved_gib": [
+            72.75390625,
+            58.53515625
+          ]
+        },
+        {
+          "sequence": 3503,
+          "loss": [
+            0.29905620217323303,
+            0.29905620217323303
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            108.33970308303833,
+            69.53875780105591
+          ],
+          "peak_reserved_gib": [
+            109.671875,
+            70.08203125
+          ]
+        },
+        {
+          "sequence": 841,
+          "loss": [
+            1.2070374488830566,
+            1.2070374488830566
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            62.746760845184326,
+            55.14131784439087
+          ],
+          "peak_reserved_gib": [
+            109.677734375,
+            70.0859375
+          ]
+        },
+        {
+          "sequence": 1167,
+          "loss": [
+            1.2515902519226074,
+            1.2515902519226074
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            68.31898546218872,
+            56.893208503723145
+          ],
+          "peak_reserved_gib": [
+            109.677734375,
+            70.0859375
+          ]
+        },
+        {
+          "sequence": 3861,
+          "loss": [
+            2.111372947692871,
+            2.111372947692871
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            114.48739099502563,
+            71.49108457565308
+          ],
+          "peak_reserved_gib": [
+            115.419921875,
+            71.82421875
+          ]
+        },
+        {
+          "sequence": 777,
+          "loss": [
+            1.2732981443405151,
+            1.2732981443405151
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            61.65321969985962,
+            54.7977614402771
+          ],
+          "peak_reserved_gib": [
+            115.419921875,
+            71.82421875
+          ]
+        },
+        {
+          "sequence": 966,
+          "loss": [
+            5.080753326416016,
+            5.080753326416016
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            64.8829345703125,
+            55.81261348724365
+          ],
+          "peak_reserved_gib": [
+            115.421875,
+            71.828125
+          ]
+        },
+        {
+          "sequence": 1360,
+          "loss": [
+            1.3737238645553589,
+            1.3737238645553589
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            71.61931657791138,
+            57.931840896606445
+          ],
+          "peak_reserved_gib": [
+            115.421875,
+            71.828125
+          ]
+        }
+      ],
+      "peak_allocated_gib": [
+        114.48739099502563,
+        71.49108457565308
+      ],
+      "peak_reserved_gib": [
+        115.421875,
+        71.828125
+      ]
+    },
+    {
+      "pair": 3,
+      "checks": {
+        "canonical_sha256": true,
+        "batch_start_pair": true,
+        "initial_adapters": true,
+        "batch_digests": true,
+        "layout_digests": true,
+        "order_verification": true,
+        "data_verification": true,
+        "losses": true,
+        "grad_norms": true,
+        "signals": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "config_sha256": true
+      },
+      "updates": [
+        {
+          "sequence": 1405,
+          "loss": [
+            0.6931471824645996,
+            0.6931471824645996
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            72.18652820587158,
+            58.00297451019287
+          ],
+          "peak_reserved_gib": [
+            72.75390625,
+            58.5546875
+          ]
+        },
+        {
+          "sequence": 3503,
+          "loss": [
+            0.29905620217323303,
+            0.29905620217323303
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            108.33970308303833,
+            69.53875780105591
+          ],
+          "peak_reserved_gib": [
+            109.671875,
+            70.35546875
+          ]
+        },
+        {
+          "sequence": 841,
+          "loss": [
+            1.2070374488830566,
+            1.2070374488830566
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            62.746760845184326,
+            55.14131784439087
+          ],
+          "peak_reserved_gib": [
+            109.677734375,
+            70.359375
+          ]
+        },
+        {
+          "sequence": 1167,
+          "loss": [
+            1.2515902519226074,
+            1.2515902519226074
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            68.31898546218872,
+            56.893208503723145
+          ],
+          "peak_reserved_gib": [
+            109.677734375,
+            70.359375
+          ]
+        },
+        {
+          "sequence": 3861,
+          "loss": [
+            2.111372947692871,
+            2.111372947692871
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            114.48739099502563,
+            71.49108457565308
+          ],
+          "peak_reserved_gib": [
+            115.419921875,
+            72.13671875
+          ]
+        },
+        {
+          "sequence": 777,
+          "loss": [
+            1.2732981443405151,
+            1.2732981443405151
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            61.65321969985962,
+            54.7977614402771
+          ],
+          "peak_reserved_gib": [
+            115.419921875,
+            72.13671875
+          ]
+        },
+        {
+          "sequence": 966,
+          "loss": [
+            5.080753326416016,
+            5.080753326416016
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            64.8829345703125,
+            55.81261348724365
+          ],
+          "peak_reserved_gib": [
+            115.421875,
+            72.140625
+          ]
+        },
+        {
+          "sequence": 1360,
+          "loss": [
+            1.3737238645553589,
+            1.3737238645553589
+          ],
+          "checks": {
+            "shape": true,
+            "batch": true,
+            "hidden": true,
+            "hidden_gradient": true,
+            "raw_adapter_gradients": true,
+            "optimizer_gradients": true,
+            "updated_adapters": true,
+            "rng_before_loss": true,
+            "rng_after_loss": true,
+            "rng_after_update": true,
+            "loss": true,
+            "optimizer_update_count": true,
+            "stock_shape_gemm": true
+          },
+          "changed_raw_adapter_gradients": 0,
+          "peak_allocated_gib": [
+            71.61931657791138,
+            57.931840896606445
+          ],
+          "peak_reserved_gib": [
+            115.421875,
+            72.140625
+          ]
+        }
+      ],
+      "peak_allocated_gib": [
+        114.48739099502563,
+        71.49108457565308
+      ],
+      "peak_reserved_gib": [
+        115.421875,
+        72.140625
+      ]
+    }
+  ],
+  "median_peak_allocated_gib": [
+    114.48739099502563,
+    71.49108457565308
+  ],
+  "median_peak_reserved_gib": [
+    115.421875,
+    72.140625
+  ]
+}

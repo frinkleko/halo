@@ -1,0 +1,26 @@
+{
+  "row": "gemma4-26b-a4b-dpo-hopper-ep2",
+  "model": {
+    "id": "google/gemma-4-26B-A4B-it",
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+  },
+  "dataset": {
+    "id": "allenai/llama-3.1-tulu-3-8b-preference-mixture",
+    "config": null,
+    "split": "train",
+    "revision": "78a6f00785946cd24276c5dd075f83a143a3b1e6",
+    "file": "data/train-00000-of-00004.parquet"
+  },
+  "seq": 4096,
+  "rows": 56,
+  "data_parallel_size": 1,
+  "sha256": "1651e59a0cba30fbd6a7dff0a6be3361f810b4558bff544ac2a291be4930e963",
+  "scored_density": {
+    "weighted": 0.2569103655483225,
+    "range": [
+      0.05582901554404145,
+      0.48991777603758807
+    ],
+    "rank_batches": 14
+  }
+}
