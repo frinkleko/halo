@@ -19,7 +19,9 @@ _STORE_WIDTH = 128
 _STORE_CHUNK = 64
 _STORE_BLOCK = 1024
 _PACK_GROUPS = (1, 2)
+_STATE_DOT_TILE = 4096
 _warmed_store_devices: set[torch.device] = set()
+_warmed_state_dot_devices: set[torch.device] = set()
 
 
 def uses_torch_gated_backward() -> bool:
@@ -129,6 +131,64 @@ def _pack_gradient_input(source: torch.Tensor, rows: torch.Tensor, valid: torch.
     return result.squeeze(-1) if scalar else result
 
 
+@triton.jit(do_not_specialize=["sc", "sh", "sx", "sy", "gc", "gh", "gx", "gy"])
+def _state_dot_kernel(
+    states,
+    gradients,
+    partials,
+    sc,
+    sh,
+    sx,
+    sy,
+    gc,
+    gh,
+    gx,
+    gy,
+    HEADS: tl.constexpr,
+    WIDTH: tl.constexpr,
+    TILE: tl.constexpr,
+    TILES: tl.constexpr,
+):
+    state = tl.program_id(0)
+    tile = tl.program_id(1)
+    chunk, head = state // HEADS, state % HEADS
+    element = tile * TILE + tl.arange(0, TILE)
+    row, column = element // WIDTH, element % WIDTH
+    value = tl.load(states + chunk * sc + head * sh + row * sx + column * sy).to(tl.float32)
+    tangent = tl.load(gradients + chunk * gc + head * gh + row * gx + column * gy).to(tl.float32)
+    tl.store(partials + state * TILES + tile, tl.sum(value * tangent, axis=0))
+
+
+def _state_inner_product(states: torch.Tensor, gradients: torch.Tensor) -> torch.Tensor:
+    chunks, heads, height, width = states.shape
+    tiles = height * width // _STATE_DOT_TILE
+    partials = torch.empty((chunks, heads, tiles), dtype=torch.float32, device=states.device)
+    _state_dot_kernel[(chunks * heads, tiles)](
+        states,
+        gradients,
+        partials,
+        *states.stride(),
+        *gradients.stride(),
+        heads,
+        width,
+        _STATE_DOT_TILE,
+        tiles,
+        enable_fp_fusion=False,
+    )
+    return partials.sum(-1)
+
+
+@torch.no_grad()
+def warm_gated_state_dot(device: torch.device) -> None:
+    """Prewarm the FP32 state reduction for Hopper GatedDeltaNet's BF16 states."""
+    if device in _warmed_state_dot_devices or device.type != "cuda" or not uses_torch_gated_backward():
+        return
+    for heads in _STORE_HEADS:
+        states = torch.zeros((1, heads, _STORE_WIDTH, _STORE_WIDTH), device=device, dtype=torch.bfloat16)
+        _state_inner_product(states, states)
+    _warmed_state_dot_devices.add(device)
+
+
 @torch.no_grad()
 def warm_gated_gradient_stores(device: torch.device) -> None:
     """Prepare the fixed BF16 gated-backward layouts on a rank's Hopper device."""
@@ -227,6 +287,16 @@ def chunk_bwd_dqkwg_torch(
     index, valid = _chunk_layout(batch, length, chunk_size, cu_seqlens, chunk_indices, q.device)
     states = h.reshape(-1, value_heads, *h.shape[-2:])
     state_grads = dh.reshape(-1, value_heads, *dh.shape[-2:])
+    use_state_dot = (
+        use_packed_inputs
+        and w is not None
+        and q.device in _warmed_state_dot_devices
+        and states.dtype == state_grads.dtype == torch.bfloat16
+        and states.is_contiguous()
+        and state_grads.is_contiguous()
+        and states.shape == state_grads.shape
+        and states.shape[-2:] == (_STORE_WIDTH, _STORE_WIDTH)
+    )
 
     dq = q.new_zeros(batch * length, value_heads, key_dim)
     dk = k.new_zeros(batch * length, value_heads, key_dim)
@@ -258,6 +328,7 @@ def chunk_bwd_dqkwg_torch(
                 torch.promote_types(q.dtype, torch.float32),
                 use_tensor_cores=use_tensor_cores,
                 use_packed_inputs=use_packed_inputs,
+                use_state_dot=use_state_dot,
             )
             if use_device_stores:
                 # Valid rows are unique even at packed boundaries. A device mask avoids nonzero and its host read.
@@ -299,6 +370,7 @@ def _chunk_bwd_slice(
     *,
     use_tensor_cores=False,
     use_packed_inputs=False,
+    use_state_dot=False,
 ) -> dict:
     """One slice of chunks, computed ``[chunks, HV, BT, ...]`` in ``compute`` (fp32 or wider) and returned
     ``[chunks, BT, HV, ...]``; rows past a chunk's end are zero."""
@@ -326,7 +398,11 @@ def _chunk_bwd_slice(
     last = (mask.sum(1) - 1).view(-1, 1, 1).expand(-1, g.shape[1], 1)
     g_last = g.gather(2, last)
 
-    dg_last = (states.to(compute) * state_grads.to(compute)).sum((-2, -1)) * torch.exp2(g_last.squeeze(2))
+    if use_state_dot:
+        state_dot = _state_inner_product(states, state_grads)
+    else:
+        state_dot = (states.to(compute) * state_grads.to(compute)).sum((-2, -1))
+    dg_last = state_dot * torch.exp2(g_last.squeeze(2))
     dq = matmul(do, transposed_state(states, flat["do"].dtype)) * torch.exp2(g)[..., None] * scale
     dk = matmul(v, transposed_state(state_grads, value_dtype)) * torch.exp2(g_last - g)[..., None]
     dg_last = dg_last + (dk * k).sum((-2, -1))

@@ -8,7 +8,11 @@ import triton
 from fla import backends as fla_backends
 
 from halo.kernels.fla_launch import apply_fla_launch_options, warm_fla_l2norm
-from halo.kernels.gated_delta_backward import uses_torch_gated_backward, warm_gated_gradient_stores
+from halo.kernels.gated_delta_backward import (
+    uses_torch_gated_backward,
+    warm_gated_gradient_stores,
+    warm_gated_state_dot,
+)
 from halo.log import warn_once
 from halo.model_loading.buffer_repair import apply_buffer_repairs, is_lightning_attention
 from halo.model_loading.external_tables import attach_external_tables
@@ -136,7 +140,10 @@ def finalize_loaded_model(
     warm_fla_l2norm(model)
     if uses_torch_gated_backward() and not fla_backends._DISPATCH_DISABLED and _has_gated_backward_layers(model):
         devices = {parameter.device for parameter in model.parameters() if parameter.is_cuda}
+        has_delta_layers = has_gated_delta_net_layers(getattr(model, "config", None))
         for device in sorted(devices, key=str):
             warm_gated_gradient_stores(device)
+            if has_delta_layers:
+                warm_gated_state_dot(device)
         if devices and is_global_main_process():
             logger.info("Warmed Hopper device-masked BF16 gated backward stores.")

@@ -23,6 +23,7 @@ from halo.kernels.gated_delta_backward import (
     chunk_bwd_dqkwg_torch,
     uses_torch_gated_backward,
     warm_gated_gradient_stores,
+    warm_gated_state_dot,
 )
 from tests.common.harness import gpu_test_main, record_check
 from tests.common.numerics import cos_sim, max_abs_rel_err, worst_relative_l2
@@ -217,6 +218,27 @@ def _check_packed_gradient_inputs(device) -> None:
         assert torch.equal(left, right), f"{name} differs with packed gradient inputs"
 
 
+def _check_state_dot(device) -> None:
+    call = _kernel_call(device)
+    gla_call = dict(call, w=None, dv=None)
+    expected = chunk_bwd_dqkwg_torch(**call)
+    expected_gla = chunk_bwd_dqkwg_torch(**gla_call)
+    warm_gated_state_dot(device)
+    with patch.object(
+        gated_delta_backward, "_state_inner_product", wraps=gated_delta_backward._state_inner_product
+    ) as dot:
+        actual = chunk_bwd_dqkwg_torch(**call)
+        assert dot.call_count > 0, "the GatedDeltaNet reduction did not run"
+        dot.reset_mock()
+        actual_gla = chunk_bwd_dqkwg_torch(**gla_call)
+        assert not dot.called, "simple GLA used the GatedDeltaNet reduction"
+    for old, new in zip(expected[:3], actual[:3], strict=True):
+        torch.testing.assert_close(old, new, rtol=0, atol=0)
+    torch.testing.assert_close(expected[3], actual[3], rtol=2e-5, atol=1e-4)
+    for old, new in zip(expected_gla, actual_gla, strict=True):
+        torch.testing.assert_close(old, new, rtol=0, atol=0)
+
+
 @gpu_test_main(exact_world_size=1, partial_state=False, prefix="test_gated_delta_torch_backward")
 def run(ctx) -> dict:
     checks: dict[str, bool] = {}
@@ -231,6 +253,7 @@ def run(ctx) -> dict:
         record_check(checks, "warmed_stores_match_torch", lambda: _check_warmed_device_stores(ctx.device))
         record_check(checks, "tensor_core_matmuls_match_widened", lambda: _check_tensor_core_matmuls(ctx.device))
         record_check(checks, "packed_gradient_inputs_match_torch", lambda: _check_packed_gradient_inputs(ctx.device))
+        record_check(checks, "gated_state_dot_matches_torch", lambda: _check_state_dot(ctx.device))
         record_check(checks, "refused_op_matches_recurrence", lambda: _check_op_against_recurrence(leaves, reference))
         return {"checks": checks}
     log("\n--- torch backward vs fla's Triton kernel ---")
