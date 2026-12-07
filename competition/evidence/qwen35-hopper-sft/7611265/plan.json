@@ -1,0 +1,423 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Full matrix qualification of the integrated six-part Qwen3.5-4B Hopper SFT source cd156493 against unchanged release db5cca3f2. Three interleaved repeats per arm at all twelve existing fixed and stock maximum fitting roles.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-qwen35-checkpoint-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "prepare",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--prepare-lengths",
+        "1024",
+        "2048",
+        "4096",
+        "8192",
+        "16384",
+        "32768",
+        "--max-batch-tokens",
+        "98304",
+        "--gpu",
+        "H100"
+      ],
+      "parser": "json",
+      "timeout_s": 1800,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "qwen35-4b-native-lora-1024x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "1024",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-1024xmax",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "1024",
+        "--measure-from",
+        "9",
+        "--batch",
+        "41"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-2048x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "2048",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-2048xmax",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "2048",
+        "--measure-from",
+        "9",
+        "--batch",
+        "21"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-4096x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-4096xmax",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096",
+        "--measure-from",
+        "9",
+        "--batch",
+        "10"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-8192x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "8192",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-8192xmax",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "8192",
+        "--measure-from",
+        "9",
+        "--batch",
+        "5"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-16384x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "16384",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-16384xmax",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "16384",
+        "--measure-from",
+        "9",
+        "--batch",
+        "2"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-32768x1",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "32768",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    },
+    {
+      "name": "qwen35-4b-native-lora-32768xmax",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "32768",
+        "--measure-from",
+        "9",
+        "--batch",
+        "1"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650
+    }
+  ]
+}

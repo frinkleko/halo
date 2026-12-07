@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Faster Hopper SFT through gated backward, wide cross-entropy and AdamW"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Prewarmed masked gradient stores, BF16 tensor-core matmuls with FP32 outputs, and direct packed GEMM inputs improve the shipped Hopper fallback. Wide causal loss keeps the original logits and grouped AdamW reduces launches for small BF16 tensors."
+description: "Prewarmed masked gradient stores, BF16 tensor-core matmuls with FP32 outputs, direct packed GEMM inputs, and a tiled FP32 state inner product improve the shipped Hopper fallback. Wide causal loss keeps the original logits and grouped AdamW reduces launches for small BF16 tensors."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -58,7 +58,7 @@ run:
   config: "competition/benchmarks/qwen35-hopper-sft/qwen35-4b-native-lora-4k-cold-200.yaml"
   gpus: 1
   hardware: "H100"
-  minutes: 4.98
+  minutes: 5.17
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -70,24 +70,24 @@ run:
 result:
   metric: "tokens per second per GPU, geometric mean of the pointwise arm medians"
   unit: "tokens/s/GPU"
-  baseline: 7594.019876775205
-  value: 9087.126505657401
+  baseline: 7586.677990998891
+  value: 9228.748328310212
   repeats: 3
   seed: 42
-  conditions: "Custom Qwen/Qwen3.5-4B text-only rank-16 LoRA with the public UltraChat snapshot on one NVIDIA H100 80GB HBM3. Three interleaved pairs after one prime per arm, 32 updates per run, steps 9–32 timed, seed 42. Each arm uses the same batch, including the baseline's fitted batches 41, 21, 10, 5, 2 and 1. At 32K the max point is a separate repeat of batch one. Headline rates are geometric means of pointwise arm medians. The geometric mean of median paired ratios was 1.1969889409; all twelve exceeded noise. Packaged 4K batch-one cold proof: 200 steps, steps 9–200 timed, three pairs at 1.3031396270 times stock. All six invocations finished in 23m40s from empty HF cache and scratch. The first command took 298.76 s. At 32K batch one, peak allocated was 58.767 to 43.455 GiB. Full launch, data, memory, and numerical receipts are attached."
+  conditions: "Custom Qwen/Qwen3.5-4B text-only rank-16 LoRA with the public UltraChat snapshot on one NVIDIA H100 80GB HBM3. Three interleaved pairs after one prime per arm, 32 updates per run, steps 9–32 timed, seed 42. Each arm uses the same batch, including the baseline's fitted batches 41, 21, 10, 5, 2 and 1. At 32K the max point is a separate repeat of batch one. Headline rates are geometric means of pointwise arm medians. The geometric mean of median paired ratios was 1.2158028272; all twelve exceeded noise. Packaged 4K batch-one cold proof: 200 steps, steps 9–200 timed, three pairs at 1.3142014332 times stock. All six invocations finished in 24m36s from empty HF cache and scratch. The first command took 310.20 s. At 32K batch one, peak allocated was 58.767 to 43.455 GiB. Full launch, data, memory, and numerical receipts are attached."
   points:
-    - {label: "1024x1 (batch 1)", baseline: 3005.152113353815, value: 3432.0370927337494}
-    - {label: "1024xmax (batch 41)", baseline: 9926.381587147533, value: 12120.363407034753}
-    - {label: "2048x1 (batch 1)", baseline: 5539.596804912921, value: 6756.948763351817}
-    - {label: "2048xmax (batch 21)", baseline: 9804.867841283947, value: 11931.191791935484}
-    - {label: "4096x1 (batch 1)", baseline: 8331.348830546418, value: 10754.346127142058}
-    - {label: "4096xmax (batch 10)", baseline: 9544.412789056247, value: 11548.603974482128}
-    - {label: "8192x1 (batch 1)", baseline: 8771.685680890683, value: 10663.183151574582}
-    - {label: "8192xmax (batch 5)", baseline: 9116.428104816958, value: 10927.297386047876}
-    - {label: "16384x1 (batch 1)", baseline: 8282.840368267527, value: 9772.856909706235}
-    - {label: "16384xmax (batch 2)", baseline: 8348.440859048264, value: 9834.275663570248}
-    - {label: "32768x1 (batch 1)", baseline: 7180.958913008409, value: 8243.32564671057}
-    - {label: "32768xmax (batch 1)", baseline: 7190.250399245456, value: 8245.885825711483}
+    - {label: "1024x1 (batch 1)", baseline: 2888.3668448407516, value: 3319.1050996235817}
+    - {label: "1024xmax (batch 41)", baseline: 9979.27673903612, value: 12550.143035568857}
+    - {label: "2048x1 (batch 1)", baseline: 5322.148496024306, value: 6415.188454199536}
+    - {label: "2048xmax (batch 21)", baseline: 9908.183202902288, value: 12343.670144827462}
+    - {label: "4096x1 (batch 1)", baseline: 8266.813783138421, value: 10933.993091221648}
+    - {label: "4096xmax (batch 10)", baseline: 9646.047360485023, value: 11904.373459327062}
+    - {label: "8192x1 (batch 1)", baseline: 8869.0475628519, value: 10905.827120082264}
+    - {label: "8192xmax (batch 5)", baseline: 9196.322197887006, value: 11243.841228735275}
+    - {label: "16384x1 (batch 1)", baseline: 8341.205968078159, value: 10042.655584250524}
+    - {label: "16384xmax (batch 2)", baseline: 8435.634919640444, value: 10128.723184198914}
+    - {label: "32768x1 (batch 1)", baseline: 7208.948861059743, value: 8422.361125751157}
+    - {label: "32768xmax (batch 1)", baseline: 7250.869825334, value: 8462.417454742168}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -165,8 +165,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/evidence/qwen35-hopper-sft"]
 agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Local candidate, one main custom SFT line. Retains the published canonical builder, recorder and numerical checks. The official Qwen3.5 reference row trains a different 35B MoE model on eight GPUs. Supplementary same-source Ring-mini-linear-2.0 4K batch-one H100 point, 32 updates and three pairs, measured 1.1992818656 times stock. Separate same-source H200 custom checks measured 1.3154980137 times stock at 4K batch one and 1.1376326300 times stock at 32K batch two with host checkpoint-input offload and expandable allocator segments. With those same settings the H100 candidate completed all three 32-update batch-two attempts and the stock arm exhausted memory three times. The evidence folder also holds 4K batch eleven and 16K batch three sustained fit checks, mechanism factorization and source gates."
-limitations: "The main matrix tests single-GPU text LoRA. Hopper BF16 tensor-core and FlashAttention CE reductions can change floating-point rounding. The paired loss and gradient delta traces are attached. The wide CE retains logits for accuracy and entropy. Both arms exhausted memory at 32K batch two under the main recipe."
+notes: "Local candidate, one main custom SFT line. The matrix and cold replay measured production commit cd156493. Earlier Ring, H200 and offload submissions below measured the five-part ancestor. Retains the published canonical builder, recorder and numerical checks. The official Qwen3.5 reference row trains a different 35B MoE model on eight GPUs. Supplementary earlier Ring-mini-linear-2.0 4K batch-one H100 point, 32 updates and three pairs, measured 1.1992818656 times stock. Earlier H200 custom checks measured 1.3154980137 times stock at 4K batch one and 1.1376326300 times stock at 32K batch two with host checkpoint-input offload and expandable allocator segments. With those same settings the H100 candidate completed all three 32-update batch-two attempts and the stock arm exhausted memory three times. The evidence folder also holds 4K batch eleven and 16K batch three sustained fit checks, mechanism factorization and source gates."
+limitations: "The main matrix tests single-GPU text LoRA. Hopper BF16 tensor-core, state inner-product and FlashAttention CE reductions can change floating-point rounding. The paired loss and gradient delta traces are attached. The wide CE retains logits for accuracy and entropy. Both arms exhausted memory at 32K batch two under the main recipe."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

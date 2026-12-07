@@ -1,0 +1,63 @@
+{
+  "4096x1": {
+    "candidate": {
+      "num_supervised_tokens": 619305,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            1.189,
+            1.189,
+            1.189
+          ],
+          "candidate": [
+            1.189,
+            1.189,
+            1.189
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.6558,
+            0.6558,
+            0.6558
+          ],
+          "candidate": [
+            0.6558,
+            0.6558,
+            0.6558
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  }
+}

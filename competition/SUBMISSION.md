@@ -4,13 +4,13 @@
 - Model `Qwen/Qwen3.5-4B`, one NVIDIA H100 80GB HBM3
 - Main benchmark `qwen35-4b-hopper-sft-custom`, public UltraChat, text-only LoRA
 - Team lead @frinkleko
-- Candidate branch `opt-hf/qwen35-hopper-five-part`
+- Candidate branch `opt-hf/qwen35-hopper-state-dot-screen`
 
-The Hopper gated backward writes valid token gradients with prewarmed device masks. Its tensor-core matmuls use BF16 operands and FP32 outputs, with valid tokens gathered directly into GEMM layout. Wide causal cross-entropy uses FlashAttention to avoid an FP32 logits plane and retains the original logits for accuracy and entropy. AdamWBF16 groups compatible small tensors and dispatches large tensors directly.
+The Hopper gated backward writes valid token gradients with prewarmed device masks. Its tensor-core matmuls use BF16 operands and FP32 outputs, with valid tokens gathered directly into GEMM layout. A tiled FP32 state inner product avoids a widened product temporary in the GatedDeltaNet backward. Wide causal cross-entropy uses FlashAttention to avoid an FP32 logits plane and retains the original logits for accuracy and entropy. AdamWBF16 groups compatible small tensors and dispatches large tensors directly.
 
-Across the custom twelve-point matrix, the geometric means of the arm medians were **7,594.02 → 9,087.13 tokens/s/GPU**. The geometric mean of the median paired ratios was **+19.70%**. All twelve points exceeded their noise thresholds. At 32K batch one, peak allocated memory fell **58.77 → 43.46 GiB**. The packaged 4K batch-one command from an empty cache gained **+30.31%** over three 200-update pairs and completed in **23m40s**. The same source improved the independent Ring-mini-linear-2.0 H100 LoRA point at 4K batch one by **+19.93%**.
+Across the custom twelve-point matrix, the geometric means of the arm medians were **7,586.68 → 9,228.75 tokens/s/GPU**. The geometric mean of the median paired ratios was **+21.58%**. All twelve points exceeded their noise thresholds. At 32K batch one, peak allocated memory fell **58.77 → 43.46 GiB**. The packaged 4K batch-one command from an empty cache gained **+31.42%** over three 200-update pairs and completed in **24m36s**. The five-part ancestor improved the independent Ring-mini-linear-2.0 H100 LoRA point at 4K batch one by **+19.93%**.
 
-The released recorder verified token IDs, labels, order and optimizer participation. All matrix and long-check launches passed the pinned initial, stepwise and mean loss checks. Tensor-core and CE arithmetic can change loss and gradient rounding. The receipts retain the deltas and log-metric comparisons.
+The released recorder verified token IDs, labels, order and optimizer participation. All matrix and long-check launches passed the pinned initial, stepwise and mean loss checks. Tensor-core, cross-entropy and state reduction arithmetic can change loss and gradient rounding. The receipts retain the deltas and log-metric comparisons.
 
 ## Reproduce
 
@@ -20,9 +20,9 @@ Stage the candidate's common assets into scratch and use the same command from b
 bash "${HF_SFT_ASSETS:?stage the benchmark assets}/run.sh"
 ```
 
-[Matrix](evidence/qwen35-hopper-sft/7590788/paired-audit.json) · [Cold proof](evidence/qwen35-hopper-sft/7590799/paired-audit.json) · [Ring](evidence/qwen35-hopper-sft/7591299/ring-paired-audit.json) · [GPU source tests](evidence/qwen35-hopper-sft/7592522/summary.json)
+[Matrix](evidence/qwen35-hopper-sft/7611265/paired-audit.json) · [Cold proof](evidence/qwen35-hopper-sft/7611263/paired-audit.json) · [Five-part Ring](evidence/qwen35-hopper-sft/7591299/ring-paired-audit.json)
 
-The same code also completed the supplemental **32K batch-two** H100 case after enabling host checkpoint-input offload and expandable allocator segments in both arms. The H200 companion fit both implementations and passed the paired numerical checks. [Capacity and replay details](benchmarks/qwen35-hopper-sft/README.md#supplemental-32k-batch-two-capacity-check)
+The five-part ancestor also completed the supplemental **32K batch-two** H100 case with host checkpoint-input offload and expandable allocator segments on both arms. The H200 companion fit both implementations and passed the paired numerical checks. [Capacity and replay details](benchmarks/qwen35-hopper-sft/README.md#supplemental-32k-batch-two-capacity-check)
 
 ## Scope
 

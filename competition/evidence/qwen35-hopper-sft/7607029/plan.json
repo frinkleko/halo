@@ -1,0 +1,156 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Validate the integrated Hopper state reduction against 4e23d87c, with the published base used for canonical preparation. Run the candidate GPU numerical and dispatch test, then three pairs at 1K\u00d741 and 4K\u00d71.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "export-five-part-incremental-control",
+      "argv": [
+        "bash",
+        "-e",
+        "-o",
+        "pipefail",
+        "-c",
+        "mkdir /pilot/arms/control && git -C /pilot/git archive 4e23d87c40dfd300d067d148ec1519fed8e0e9c5 | tar -x -C /pilot/arms/control"
+      ],
+      "parser": "exit",
+      "timeout_s": 120
+    },
+    {
+      "name": "integrated-hopper-gated-backward-oracle",
+      "argv": [
+        "bash",
+        "-e",
+        "-c",
+        "cd /pilot/arms/candidate && exec python tests/gpu/kernels/test_gated_delta_torch_backward.py"
+      ],
+      "env": {
+        "PYTHONPATH": "/pilot/arms/candidate"
+      },
+      "parser": "exit",
+      "timeout_s": 600
+    },
+    {
+      "name": "public-qwen35-checkpoint-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "prepare",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--prepare-lengths",
+        "1024",
+        "4096",
+        "--max-batch-tokens",
+        "41984",
+        "--gpu",
+        "H100"
+      ],
+      "parser": "json",
+      "timeout_s": 1800,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "qwen35-4b-native-lora-1024x41",
+      "argv": [
+        "bash",
+        "-c",
+        "cd \"$PYTHONPATH\" && exec \"$@\"",
+        "halo-same-source",
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "1024",
+        "--measure-from",
+        "9",
+        "--batch",
+        "41"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650,
+      "arm_overrides": {
+        "baseline": {
+          "env": {
+            "PYTHONPATH": "/pilot/arms/control"
+          }
+        },
+        "candidate": {
+          "env": {
+            "PYTHONPATH": "/pilot/arms/candidate"
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen35-4b-native-lora-4096x1",
+      "argv": [
+        "bash",
+        "-c",
+        "cd \"$PYTHONPATH\" && exec \"$@\"",
+        "halo-same-source",
+        "python",
+        "/assets/qwen35-native-lora.py",
+        "measure",
+        "/pilot/input/qwen35-4b-native-lora",
+        "/assets/qwen35-4b-native-lora-4k-repeat.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096",
+        "--measure-from",
+        "9"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 650,
+      "arm_overrides": {
+        "baseline": {
+          "env": {
+            "PYTHONPATH": "/pilot/arms/control"
+          }
+        },
+        "candidate": {
+          "env": {
+            "PYTHONPATH": "/pilot/arms/candidate"
+          }
+        }
+      }
+    }
+  ]
+}

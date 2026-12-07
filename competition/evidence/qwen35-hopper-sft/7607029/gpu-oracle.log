@@ -1,0 +1,26 @@
+[Rank 0] 
+--- torch backward under bf16 autocast ---
+/pilot/arms/candidate/halo/kernels/gated_delta_backward.py:405: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /pilot/cache/arms/baseline/xdg/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1505.)
+  dg_last = state_dot * torch.exp2(g_last.squeeze(2))
+[Rank 0]   PASS: torch_backward_ignores_autocast
+[Rank 0] 
+--- fla refuses its Triton kernel here: the op trains through the torch backward ---
+[Rank 0]   PASS: warmed_stores_match_torch
+[Rank 0]   tensor-core GEMM: worst relative L2 vs widened operands 2.67e-05 (dk)
+[Rank 0]   PASS: tensor_core_matmuls_match_widened
+[Rank 0]   PASS: packed_gradient_inputs_match_torch
+[Rank 0]   PASS: gated_state_dot_matches_torch
+12/07/2026 06:10:55 - INFO - fla.backends - [FLA Backend] common.chunk_bwd_dqkwg -> halo_torch
+[Rank 0]   torch backward: worst gradient cosine vs recurrence 0.999990, worst relative L2 4.56e-03 (dk)
+[Rank 0]   PASS: refused_op_matches_recurrence
+[Rank 0] 
+--- checks ---
+[Rank 0]   torch_backward_ignores_autocast: PASS
+[Rank 0]   warmed_stores_match_torch: PASS
+[Rank 0]   tensor_core_matmuls_match_widened: PASS
+[Rank 0]   packed_gradient_inputs_match_torch: PASS
+[Rank 0]   gated_state_dot_matches_torch: PASS
+[Rank 0]   refused_op_matches_recurrence: PASS
+[Rank 0] 
+RESULT: PASS
+__HALO_TEST_RESULT__ {"status": "pass", "checks": {"torch_backward_ignores_autocast": true, "warmed_stores_match_torch": true, "tensor_core_matmuls_match_widened": true, "packed_gradient_inputs_match_torch": true, "gated_state_dot_matches_torch": true, "refused_op_matches_recurrence": true}, "metrics": {}}

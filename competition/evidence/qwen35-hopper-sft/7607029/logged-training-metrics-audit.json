@@ -1,0 +1,124 @@
+{
+  "1024x41": {
+    "candidate": {
+      "num_supervised_tokens": 978308,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            0.9946,
+            0.9946,
+            0.9946
+          ],
+          "candidate": [
+            0.9946,
+            0.9946,
+            0.9946
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.6821,
+            0.6821,
+            0.6821
+          ],
+          "candidate": [
+            0.6821,
+            0.6821,
+            0.6821
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  },
+  "4096x1": {
+    "candidate": {
+      "num_supervised_tokens": 101656,
+      "first_step_logged_values": {
+        "entropy": {
+          "baseline": [
+            1.189,
+            1.189,
+            1.189
+          ],
+          "candidate": [
+            1.189,
+            1.189,
+            1.189
+          ]
+        },
+        "mean_token_accuracy": {
+          "baseline": [
+            0.6558,
+            0.6558,
+            0.6558
+          ],
+          "candidate": [
+            0.6558,
+            0.6558,
+            0.6558
+          ]
+        }
+      },
+      "mean_signal_comparisons": {
+        "entropy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean_token_accuracy": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ]
+      }
+    }
+  }
+}

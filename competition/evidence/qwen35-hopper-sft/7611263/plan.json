@@ -1,0 +1,30 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Clean source exports, empty scratch and HF cache, then three interleaved 200-update pairs through the packaged submission command.",
+  "blocks": 3,
+  "prepare": [],
+  "workloads": [
+    {
+      "name": "qwen35-4b-native-lora-4096x1",
+      "argv": [
+        "env",
+        "HF_SFT_OUTPUT=${RESULT_DIR}",
+        "bash",
+        "/assets/run.sh"
+      ],
+      "parser": "json",
+      "metric": "screen_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_SFT_SCRATCH": "/pilot/input"
+      },
+      "prime": false,
+      "timeout_s": 850
+    }
+  ]
+}
