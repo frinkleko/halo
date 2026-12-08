@@ -1,0 +1,93 @@
+{
+  "kind": "Production row tiles vs organizer stock on 16K H200",
+  "description": "Production row tiles vs organizer stock on 16K H200. Three counterbalanced 25-update pairs with exact numerical audits.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "inkling-body-canonical-16384",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "16384"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-body-16384x1",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "25",
+        "--timing",
+        "--sequence",
+        "16384",
+        "--batch",
+        "1",
+        "--head-mode",
+        "native"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 1000
+    },
+    {
+      "name": "inkling-body-16384x1-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-body-16384x1"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    }
+  ]
+}

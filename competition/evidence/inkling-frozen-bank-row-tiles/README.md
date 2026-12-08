@@ -11,3 +11,7 @@ The first incremental run used fused SwiGLU on both arms and exactly matched all
 The healthy repeat yielded **0.9981×** at 1K×1 and **1.08298×** at 4K×1. Every one of the six pairs matched the exact training checks. On top of the new decoder and fused SwiGLU, the experimental weight reuse added **0.73%** at 4K×3. [Healthy 1K](7635268/1024x1-audit.json) · [Healthy 4K](7635268/4096x1-audit.json) · [Reuse comparison](7635509/4096x3-audit.json)
 
 The production SFT matrix covers seven common fitting shapes on two H100s with the native output head and activation. Across three 25-update pairs per point it measured **1.68446×** geometric mean of paired medians. An independent pair matched all 200 updates at 1K×1. The six tested fit boundaries reported explicit CUDA OOM on both arms in every pair. [Matrix](production-matrix.json) · [Long proof](7635798/1024x1-audit.json) · [Fit audit](7634948/fit-audit.json)
+
+The same production code ran three exact 25-update pairs at 16K×1 on two H200s. It achieved **1.19089×** against the organizer baseline and allocated **93.16 GiB** on each arm. This extends the tested context length on H200. [H200 audit](7643794/16384x1-audit.json)
+
+The external fused SwiGLU probe adds **1.13512×** at 2K×6 and **1.13340×** at 8K×1 on two H100s. Both arms run the production row-tiled decoder. All six 25-update pairs match bit for bit, with peak allocations at **73.09 GiB** and **53.02 GiB** for the two shapes. [2K audit](7643768/2048x6-audit.json) · [8K audit](7643768/8192x1-audit.json)
