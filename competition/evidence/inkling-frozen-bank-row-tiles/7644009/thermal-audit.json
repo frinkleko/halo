@@ -1,0 +1,98 @@
+{
+  "measure-inkling-32k-body-01-baseline": {
+    "gpu-GPU-271358b2-c233-1f91-ba24-55b97df129bd-samples": {
+      "min_clock": 1515,
+      "median_clock": 1965,
+      "max_temperature_c": 67,
+      "active_samples": 1169,
+      "samples_at_900MHz_or_less": 0
+    },
+    "gpu-GPU-d1fc3f4c-09f6-5a8c-4047-877d859f75c3-samples": {
+      "min_clock": 1620,
+      "median_clock": 1965,
+      "max_temperature_c": 55,
+      "active_samples": 1287,
+      "samples_at_900MHz_or_less": 0
+    }
+  },
+  "measure-inkling-32k-body-01-candidate": {
+    "gpu-GPU-271358b2-c233-1f91-ba24-55b97df129bd-samples": {
+      "min_clock": 1425,
+      "median_clock": 1965,
+      "max_temperature_c": 67,
+      "active_samples": 1123,
+      "samples_at_900MHz_or_less": 0
+    },
+    "gpu-GPU-d1fc3f4c-09f6-5a8c-4047-877d859f75c3-samples": {
+      "min_clock": 1500,
+      "median_clock": 1965.0,
+      "max_temperature_c": 55,
+      "active_samples": 1060,
+      "samples_at_900MHz_or_less": 0
+    }
+  },
+  "measure-inkling-32k-body-02-baseline": {
+    "gpu-GPU-271358b2-c233-1f91-ba24-55b97df129bd-samples": {
+      "min_clock": 345,
+      "median_clock": 1965.0,
+      "max_temperature_c": 68,
+      "active_samples": 1030,
+      "samples_at_900MHz_or_less": 1
+    },
+    "gpu-GPU-d1fc3f4c-09f6-5a8c-4047-877d859f75c3-samples": {
+      "min_clock": 1590,
+      "median_clock": 1965.0,
+      "max_temperature_c": 55,
+      "active_samples": 1056,
+      "samples_at_900MHz_or_less": 0
+    }
+  },
+  "measure-inkling-32k-body-02-candidate": {
+    "gpu-GPU-271358b2-c233-1f91-ba24-55b97df129bd-samples": {
+      "min_clock": 1365,
+      "median_clock": 1965,
+      "max_temperature_c": 67,
+      "active_samples": 1209,
+      "samples_at_900MHz_or_less": 0
+    },
+    "gpu-GPU-d1fc3f4c-09f6-5a8c-4047-877d859f75c3-samples": {
+      "min_clock": 1590,
+      "median_clock": 1965,
+      "max_temperature_c": 56,
+      "active_samples": 1113,
+      "samples_at_900MHz_or_less": 0
+    }
+  },
+  "measure-inkling-32k-body-03-baseline": {
+    "gpu-GPU-271358b2-c233-1f91-ba24-55b97df129bd-samples": {
+      "min_clock": 1455,
+      "median_clock": 1965,
+      "max_temperature_c": 66,
+      "active_samples": 1191,
+      "samples_at_900MHz_or_less": 0
+    },
+    "gpu-GPU-d1fc3f4c-09f6-5a8c-4047-877d859f75c3-samples": {
+      "min_clock": 1515,
+      "median_clock": 1965.0,
+      "max_temperature_c": 56,
+      "active_samples": 1112,
+      "samples_at_900MHz_or_less": 0
+    }
+  },
+  "measure-inkling-32k-body-03-candidate": {
+    "gpu-GPU-271358b2-c233-1f91-ba24-55b97df129bd-samples": {
+      "min_clock": 1530,
+      "median_clock": 1965.0,
+      "max_temperature_c": 67,
+      "active_samples": 1126,
+      "samples_at_900MHz_or_less": 0
+    },
+    "gpu-GPU-d1fc3f4c-09f6-5a8c-4047-877d859f75c3-samples": {
+      "min_clock": 1635,
+      "median_clock": 1965.0,
+      "max_temperature_c": 57,
+      "active_samples": 1082,
+      "samples_at_900MHz_or_less": 0
+    }
+  }
+}

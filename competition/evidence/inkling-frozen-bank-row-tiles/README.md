@@ -15,3 +15,5 @@ The production SFT matrix covers seven common fitting shapes on two H100s with t
 The same production code ran three exact 25-update pairs at 16K×1 on two H200s. It achieved **1.19089×** against the organizer baseline and allocated **93.16 GiB** on each arm. This extends the tested context length on H200. [H200 audit](7643794/16384x1-audit.json)
 
 The external fused SwiGLU probe adds **1.13512×** at 2K×6 and **1.13340×** at 8K×1 on two H100s. Both arms run the production row-tiled decoder. All six 25-update pairs match bit for bit, with peak allocations at **73.09 GiB** and **53.02 GiB** for the two shapes. [2K audit](7643768/2048x6-audit.json) · [8K audit](7643768/8192x1-audit.json)
+
+The 32K compatibility test ran three exact 16-update pairs on two H100s, with the bounded head and checkpoint replay storage in both arms. The new decoder fit at **65.14 GiB allocated** and **70.39 GiB reserved**. The paired rates ranged from **0.9801×** to **1.1372×** with a **1.01778×** median. Treat this as capacity and correctness evidence. [32K audit](7644009/32768x1-audit.json) · [Telemetry](7644009/thermal-audit.json)

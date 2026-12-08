@@ -1,0 +1,90 @@
+{
+  "kind": "H100 32K training with row-tiled frozen decoder",
+  "description": "Three same-node 16-update pairs at 32K x1 validate the production row tiles under the existing external 32K memory path. Both arms use the same bounded Liger head, fused activation, loop replay and budgeted combine retention.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "inkling-body-canonical-32768",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-loop-storage",
+        "--seq",
+        "32768"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-32k-body",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-message-storage.py",
+        "measure",
+        "/pilot/cache/inkling-loop-storage",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--sequence",
+        "32768",
+        "--steps",
+        "16",
+        "--storage",
+        "--timing",
+        "--resident-combine-envelope",
+        "/assets/inkling-32k-h100-reserved-envelope.json"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 950
+    },
+    {
+      "name": "inkling-32k-row-tile-exactness",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    }
+  ]
+}
