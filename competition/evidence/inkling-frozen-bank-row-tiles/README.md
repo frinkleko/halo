@@ -1,0 +1,9 @@
+# Frozen expert-bank row tiles on Hopper
+
+Halo decodes packed NVFP4 and MXFP8 weights into BF16 before each frozen expert GEMM. Source `77242951` groups up to 16 rows into one Triton program. It keeps scale selection per row and masks a partial last row tile. The existing geometry used one program per row segment.
+
+The single-H100 probe measured **1.997×–3.978×** on the selected layouts across four full 64-expert banks. All 30 tested format, shape and launch combinations were bitwise equal to the previous decoder in each launch. The in-image production gate passed **803 CPU tests**, **4,148 subtests**, and all GPU decoder checks for both arms. Nine binaries covered full banks and expert slices after warm-up. [Operator receipts](7633228/launches.tar.gz) · [Production gate logs](7633821/launches.tar.gz)
+
+The dual-H100 4K×1 cold run compared the production source with competition base `db5cca3f2`. The same clean shell entry completed in **209.41 → 187.93 seconds**, including canonical data and cold checkpoint and compiler caches. Warmed step throughput in this single pair was **1.8549×**, with **32.943 GiB** peak allocation and exact training records. [Cold audit](7634308/paired-exactness.json)
+
+The separate incremental run used fused SwiGLU on both arms and exactly matched all three 25-update pairs per point. The raw medians were **1.2383×** at 1K×1 and **1.1268×** at 4K×1. One 1K pair dropped to **0.9541×**. One GPU reached **90°C** and dropped to **345 MHz**. Report these timings as thermal diagnostics pending the healthy-node repeats. [1K audit](7634026/1024x1-audit.json) · [4K audit](7634026/4096x1-audit.json) · [Thermal audit](7634026/thermal-audit.json)

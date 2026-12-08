@@ -1,0 +1,23 @@
+{
+  "kind": "Correctness oracle",
+  "description": "Released-image correctness for batched-row decode: format, CPU conventions, eager BF16 parity for both formats, global group boundaries, sliced banks, and warm-up cache coverage.",
+  "blocks": 1,
+  "workloads": [
+    {
+      "name": "inkling-row-tiles-production-gates",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "ruff check halo/kernels/lowp/dequant_triton.py tests/common/dequant_kernel_reference.py tests/gpu/kernels/test_frozen_bank_fused_dequant.py && ruff format --check halo/kernels/lowp/dequant_triton.py tests/common/dequant_kernel_reference.py tests/gpu/kernels/test_frozen_bank_fused_dequant.py && python -m pytest -q -m cpu tests/cpu/conventions tests/cpu/kernels/test_frozen_bank.py && python tests/gpu/kernels/test_frozen_bank_fused_dequant.py && python -c 'import json,pathlib,sys; pathlib.Path(sys.argv[1]).write_text(json.dumps(dict(checks_passed=1)))' \"$1\"",
+        "gate",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "checks_passed",
+      "direction": "higher",
+      "timeout_s": 600
+    }
+  ]
+}

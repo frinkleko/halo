@@ -1,0 +1,25 @@
+{
+  "kind": "Inkling frozen bank decode row tile GPU probe",
+  "description": "One H100, five two-dimensional CTA layouts against the current Halo decoder in each independent launch. Compare all decoded bits including odd rows and NaN scale fixtures, then measure three counterbalanced timing pairs in each full-bank geometry.",
+  "blocks": 1,
+  "workloads": [
+    {
+      "name": "inkling-dequant-row-tile-probe",
+      "argv": [
+        "python",
+        "/assets/inkling-dequant-row-tiles.py",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "checked_configurations",
+      "direction": "higher",
+      "timeout_s": 450,
+      "bounds": {
+        "checked_configurations": {
+          "min": 30,
+          "max": 30
+        }
+      }
+    }
+  ]
+}

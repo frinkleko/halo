@@ -1,0 +1,197 @@
+{
+  "minimum_gpu_utilization_percent": 25,
+  "runs": {
+    "measure-inkling-row-tiles-1024x1-01-baseline": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 134,
+        "min_sm_mhz": 1980,
+        "median_sm_mhz": 1980.0,
+        "max_temperature_c": 77,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 135,
+        "min_sm_mhz": 540,
+        "median_sm_mhz": 945,
+        "max_temperature_c": 89,
+        "samples_at_or_below_900_mhz": 56
+      }
+    },
+    "measure-inkling-row-tiles-1024x1-01-candidate": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 139,
+        "min_sm_mhz": 1980,
+        "median_sm_mhz": 1980,
+        "max_temperature_c": 77,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 142,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 645.0,
+        "max_temperature_c": 89,
+        "samples_at_or_below_900_mhz": 107
+      }
+    },
+    "measure-inkling-row-tiles-1024x1-02-baseline": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 179,
+        "min_sm_mhz": 1980,
+        "median_sm_mhz": 1980,
+        "max_temperature_c": 77,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 182,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 525.0,
+        "max_temperature_c": 90,
+        "samples_at_or_below_900_mhz": 157
+      }
+    },
+    "measure-inkling-row-tiles-1024x1-02-candidate": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 144,
+        "min_sm_mhz": 1980,
+        "median_sm_mhz": 1980.0,
+        "max_temperature_c": 77,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 142,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 562.5,
+        "max_temperature_c": 90,
+        "samples_at_or_below_900_mhz": 102
+      }
+    },
+    "measure-inkling-row-tiles-1024x1-03-baseline": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 188,
+        "min_sm_mhz": 1980,
+        "median_sm_mhz": 1980.0,
+        "max_temperature_c": 77,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 188,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 555.0,
+        "max_temperature_c": 89,
+        "samples_at_or_below_900_mhz": 165
+      }
+    },
+    "measure-inkling-row-tiles-1024x1-03-candidate": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 151,
+        "min_sm_mhz": 1980,
+        "median_sm_mhz": 1980,
+        "max_temperature_c": 77,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 152,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 540.0,
+        "max_temperature_c": 89,
+        "samples_at_or_below_900_mhz": 123
+      }
+    },
+    "measure-inkling-row-tiles-4096x1-01-baseline": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 597,
+        "min_sm_mhz": 1935,
+        "median_sm_mhz": 1980,
+        "max_temperature_c": 80,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 593,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 345,
+        "max_temperature_c": 95,
+        "samples_at_or_below_900_mhz": 580
+      }
+    },
+    "measure-inkling-row-tiles-4096x1-01-candidate": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 551,
+        "min_sm_mhz": 1920,
+        "median_sm_mhz": 1980,
+        "max_temperature_c": 81,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 549,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 345,
+        "max_temperature_c": 93,
+        "samples_at_or_below_900_mhz": 540
+      }
+    },
+    "measure-inkling-row-tiles-4096x1-02-baseline": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 619,
+        "min_sm_mhz": 1860,
+        "median_sm_mhz": 1980,
+        "max_temperature_c": 79,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 617,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 345,
+        "max_temperature_c": 90,
+        "samples_at_or_below_900_mhz": 609
+      }
+    },
+    "measure-inkling-row-tiles-4096x1-02-candidate": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 550,
+        "min_sm_mhz": 1875,
+        "median_sm_mhz": 1980.0,
+        "max_temperature_c": 79,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 551,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 345,
+        "max_temperature_c": 91,
+        "samples_at_or_below_900_mhz": 542
+      }
+    },
+    "measure-inkling-row-tiles-4096x1-03-baseline": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 625,
+        "min_sm_mhz": 1905,
+        "median_sm_mhz": 1980,
+        "max_temperature_c": 80,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 622,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 345.0,
+        "max_temperature_c": 90,
+        "samples_at_or_below_900_mhz": 612
+      }
+    },
+    "measure-inkling-row-tiles-4096x1-03-candidate": {
+      "GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f": {
+        "samples": 552,
+        "min_sm_mhz": 1935,
+        "median_sm_mhz": 1980.0,
+        "max_temperature_c": 80,
+        "samples_at_or_below_900_mhz": 0
+      },
+      "GPU-717da63c-b150-8f94-2483-373bd5881c8f": {
+        "samples": 553,
+        "min_sm_mhz": 345,
+        "median_sm_mhz": 345,
+        "max_temperature_c": 91,
+        "samples_at_or_below_900_mhz": 545
+      }
+    }
+  }
+}
