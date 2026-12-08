@@ -1,0 +1,164 @@
+{
+  "kind": "Inkling Hopper row-tiles native training",
+  "description": "Pairs of native-head SFT compare the production Hopper row-tiled kernel to the prior short-tile kernel, with identical fused SwiGLU, at 1K\u00d71 and 4K\u00d71. Three 25-update pairs and exact training traces.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "inkling-body-canonical-1024",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "1024"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "inkling-body-canonical-4096",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "4096"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-row-tiles-1024x1",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "25",
+        "--timing",
+        "--sequence",
+        "1024",
+        "--batch",
+        "1",
+        "--head-mode",
+        "native",
+        "--body",
+        "fused"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 600
+    },
+    {
+      "name": "inkling-row-tiles-1024x1-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-row-tiles-1024x1"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    },
+    {
+      "name": "inkling-row-tiles-4096x1",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "25",
+        "--timing",
+        "--sequence",
+        "4096",
+        "--batch",
+        "1",
+        "--head-mode",
+        "native",
+        "--body",
+        "fused"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 600
+    },
+    {
+      "name": "inkling-row-tiles-4096x1-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-row-tiles-4096x1"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    }
+  ]
+}

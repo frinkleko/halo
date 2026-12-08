@@ -1,0 +1,104 @@
+{
+  "pairs": [
+    {
+      "fit": [
+        "fits",
+        "fits"
+      ],
+      "trace_fields": {
+        "batch_digests": true,
+        "layout_digests": true,
+        "data_verification": true,
+        "order_verification": true,
+        "losses": true,
+        "grad_norms": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "signals": true,
+        "canonical_sha256": true,
+        "steps": true,
+        "batch": true
+      },
+      "first_update_checks_by_rank": [
+        {
+          "head_input_sha256": true,
+          "head_input_gradient_sha256": true,
+          "optimizer_gradient_sha256": true,
+          "optimizer_parameter_sha256": true,
+          "local_gradients": true
+        },
+        {
+          "head_input_sha256": true,
+          "head_input_gradient_sha256": true,
+          "optimizer_gradient_sha256": true,
+          "optimizer_parameter_sha256": true,
+          "local_gradients": true
+        }
+      ],
+      "peak_allocated_gib": [
+        17.8891863822937,
+        17.889185905456543
+      ],
+      "steady_tokens_per_second_per_gpu": [
+        409.1475486832424,
+        1018.1233974299303
+      ],
+      "exact": true
+    }
+  ],
+  "fit_receipt": 1,
+  "verified_pairs": 1,
+  "fit": [
+    "fits",
+    "fits"
+  ],
+  "trace_fields": {
+    "batch_digests": true,
+    "layout_digests": true,
+    "data_verification": true,
+    "order_verification": true,
+    "losses": true,
+    "grad_norms": true,
+    "tokens_per_step_list": true,
+    "samples_per_step_list": true,
+    "parameter_steps": true,
+    "stepped_parameters": true,
+    "signals": true,
+    "canonical_sha256": true,
+    "steps": true,
+    "batch": true
+  },
+  "first_update_checks_by_rank": [
+    {
+      "head_input_sha256": true,
+      "head_input_gradient_sha256": true,
+      "optimizer_gradient_sha256": true,
+      "optimizer_parameter_sha256": true,
+      "local_gradients": true
+    },
+    {
+      "head_input_sha256": true,
+      "head_input_gradient_sha256": true,
+      "optimizer_gradient_sha256": true,
+      "optimizer_parameter_sha256": true,
+      "local_gradients": true
+    }
+  ],
+  "peak_allocated_gib": [
+    17.8891863822937,
+    17.889185905456543
+  ],
+  "steady_tokens_per_second_per_gpu": [
+    409.1475486832424,
+    1018.1233974299303
+  ],
+  "exact": true,
+  "steady_speedup": {
+    "median": 2.4884015575959135,
+    "pairs": [
+      2.4884015575959135
+    ]
+  }
+}

@@ -4,19 +4,19 @@
 - Model `thinkingmachines/Inkling-2-Mini`
 - Category `sft-step-time`
 - Team lead @frinkleko
-- Candidate branch `opt-inkling/frozen-bank-short-tile`
+- Candidate branch `opt-inkling/frozen-bank-row-tiles`
 
 ## Change
 
-The Mini checkpoint uses 1,152-wide down projections in its frozen NVFP4 and MXFP8 expert banks. These projections used eager decode because they do not divide into 256-column tiles. The fused decoder now selects a 128-column tile when the input width requires it, which produces the same BF16 weights.
+Inkling Mini's frozen NVFP4 and MXFP8 down projections are 1,152 columns wide. The fused Triton decoder now handles those projections with 128-column tiles and groups several rows into one thread block on Hopper. Each row still uses its own scale and produces the same BF16 bits.
 
 ## Result
 
-On two H100s, median paired speedups across seven fitting shapes have a geometric mean of **1.6270×**, with three pairs per shape. All training recordings matched inputs, order, losses, gradient norms and optimizer participation. The largest fitting batches at 1K, 2K and 4K gained **28.6%, 29.8% and 30.0%**. Both arms exhausted memory at 16K×1 and 32K×1 in three runs per arm. This benchmark uses the quantized EP2 recipe to exercise frozen expert decoding. [Matrix and correctness](evidence/inkling-quantized-ep2-h100/matrix-audit.json)
+On two H100s, native-head quantized EP2 SFT measured **1.68446×** geometric mean of paired medians over seven fitting shapes, with three pairs of 25 updates at each point. All 21 pairs matched training traces and the first gradients and updated parameters on both ranks. The largest fitting batches used **73.09 GiB** of peak allocated memory in both arms. Both arms ran out of memory at 16K×1 and 32K×1 in three attempts per arm. A separate 1K×1 proof matched 200 updates. [Whole matrix](evidence/inkling-frozen-bank-row-tiles/production-matrix.json) · [Fit audit](evidence/inkling-frozen-bank-row-tiles/7634948/fit-audit.json) · [200-update proof](evidence/inkling-frozen-bank-row-tiles/7635798/1024x1-audit.json)
 
 ## Reproduce
 
-Stage the [benchmark assets](evidence/inkling-quantized-ep2-h100) outside both clean checkouts and set `INKLING_BENCHMARK_DIR` to that directory. Run in the released Halo Hopper image on one node with two H100s and a writable node-local `HALO_DATA_ROOT`. This measures 4K×1 and prepares a separate dataset, model and compiler cache for each command. The clean launches took 205 seconds and 186 seconds. [Cold check](evidence/inkling-quantized-ep2-h100/7605822/paired-exactness.json)
+Stage the benchmark assets outside both clean checkouts and set `INKLING_BENCHMARK_DIR` to that directory. Run in the released Halo Hopper image on one node with two H100s and a writable node-local `HALO_DATA_ROOT`. The 4K×1 command prepares a separate dataset, model and compiler cache per launch. Stock and candidate took **209.41** and **187.93** seconds. [Benchmark assets](evidence/inkling-quantized-ep2-h100) · [Cold check](evidence/inkling-frozen-bank-row-tiles/7634308/paired-exactness.json)
 
 ```bash
 bash "${INKLING_BENCHMARK_DIR:?stage the benchmark assets}/inkling-ep2-reproduce.sh" \

@@ -1,0 +1,102 @@
+{
+  "kind": "Inkling production row tile and frozen weight reuse interaction",
+  "description": "Both arms use the production row-tiled bank decoder and fused SwiGLU. Only candidate retains decoded weights for the replay input-gradient GEMM. Three 25-update pairs at 4K x3 on dual H100s.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "inkling-body-canonical-4096",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "4096"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-weight-reuse-4096x3",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-reuse-frozen-weight.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "25",
+        "--timing",
+        "--sequence",
+        "4096",
+        "--batch",
+        "3",
+        "--head-mode",
+        "native",
+        "--body",
+        "fused"
+      ],
+      "arm_overrides": {
+        "candidate": {
+          "env": {
+            "INKLING_PROBE_REUSE_FROZEN_WEIGHT": "1"
+          }
+        }
+      },
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 650
+    },
+    {
+      "name": "inkling-weight-reuse-4096x3-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-weight-reuse-4096x3"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    }
+  ]
+}

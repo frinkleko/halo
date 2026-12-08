@@ -1,0 +1,4 @@
+image=public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
+baseline=77242951e8bca2d14e6e3829baff02604ed1aabb
+candidate=77242951e8bca2d14e6e3829baff02604ed1aabb
+image_format=sif

@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -31,10 +31,10 @@ track: "opt-inkling"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Faster frozen expert decoding in Inkling Mini"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Decode short packed expert rows with Triton and group rows per Hopper thread block."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -59,7 +59,7 @@ run:
   config: scripts/benchmarks/reference/configs/inkling2-mini-sft-lora-1gpu.yaml
   gpus: 2
   hardware: H100
-  minutes: 3.42
+  minutes: 3.50
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -71,42 +71,45 @@ run:
 result:
   metric: steady training throughput, geometric mean of shape medians
   unit: tokens/s/GPU
-  baseline: 1123.8132342521753
-  value: 1830.3063102386316
+  baseline: 1119.8840148393456
+  value: 1887.2587030726636
   repeats: 3
   seed: 42
-  conditions: Thinking Machines Inkling-2-Mini at fcd43a4241eb71e9f56f5f4d4bb125438cc613d9.
-    Quantized EP2 attention LoRA on one dual-H100 node per point, using 8 optimizer
-    updates, windows 6–8, and three counterbalanced repetitions per arm. Canonical
-    UltraChat data, exact recorded losses, gradient norms and update participation.
-    Geometric mean of the seven paired medians is 1.6270x. Geometric means of arm
-    medians are reported as baseline and value. At 1Kx13, 2Kx7, 4Kx4, 8Kx2, 16Kx1
-    and 32Kx1 both arms exhausted memory in three attempts each. The previously measured
-    1Kx14 fit probe also exhausted memory on both arms. By shape no slowdown was observed.
-    The separately measured cold 4Kx1 command took 204.71 and 186.04 seconds and is
-    outside the timed matrix.
+  conditions: >-
+    Inkling-2-Mini revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 with
+    frozen NVFP4 and MXFP8 experts, native-head EP2 attention LoRA and canonical
+    UltraChat batches on two H100s per point. Three counterbalanced pairs of 25
+    updates per shaped run, warmed steps 6 through 25. Each pair preserves
+    canonical data, batch layout, optimizer participation, logged training traces,
+    and first-update gradient and parameter hashes on both ranks. The geometric
+    mean of the seven paired medians is 1.68446x and all 21 pairs are faster.
+    At 1Kx13, 2Kx7, 4Kx4, 8Kx2, 16Kx1 and 32Kx1 both arms exhausted memory
+    in three attempts each. A separate 1Kx1 pair matched 200 updates.
+    The 4Kx1 clean shell proof ran in 209.41 and 187.93 seconds and is outside
+    the throughput matrix. Peak allocated memory at the largest fitting batches
+    was 73.09 GiB in both arms.
   points:
   - label: 1024x1
-    baseline: 411.37350953391314
-    value: 1027.2234971615435
+    baseline: 404.437236295095
+    value: 1003.920576001415
   - label: 1024x12
-    baseline: 1691.726683046286
-    value: 2175.318110088826
+    baseline: 1648.739308642139
+    value: 2134.442059776823
   - label: 2048x1
-    baseline: 714.9210870306617
-    value: 1614.0237043877282
+    baseline: 703.2369046823231
+    value: 1766.0324696469904
   - label: 2048x6
-    baseline: 1741.4212533049954
-    value: 2260.8343440566487
+    baseline: 1690.2433215005765
+    value: 2203.237426674321
   - label: 4096x1
-    baseline: 985.1950541006931
-    value: 1710.032458383945
+    baseline: 1097.465764192407
+    value: 2092.352304632267
   - label: 4096x3
-    baseline: 1755.6216653161023
-    value: 2281.987356958825
+    baseline: 1697.1826184071008
+    value: 2210.453279842018
   - label: 8192x1
-    baseline: 1510.6970169426681
-    value: 2162.6312790799466
+    baseline: 1496.3657322465035
+    value: 2211.363798373313
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -178,11 +181,12 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts:
 - competition/evidence/inkling-quantized-ep2-h100
+- competition/evidence/inkling-frozen-bank-row-tiles
 agents:
 - name: Codex
   model: GPT-6
 notes: This custom comparison exercises the release checkpoint’s frozen NVFP4 and
-  MXFP8 expert banks with the stock decoder and trainer on both arms.
+  MXFP8 expert banks with the native output head and trainer on both arms.
 limitations: Two H100s in one node and native frozen-expert EP2 attention LoRA. Measured
   speedups use 1K to 8K fitting shapes. Both arms OOM at 16K and 32K with this recipe.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
