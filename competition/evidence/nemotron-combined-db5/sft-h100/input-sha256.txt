@@ -1,0 +1,6 @@
+701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-gXwRC7gB/ice/micromamba
+eaca27b405725f75b08f4ed87da181f8ba81ae45f09a7538596032912cb929ed  /tmp/halo-prep-7622556.Nq1YJq/runner.py
+0ca5f81fadbad5846d78bb7203e5e36db3ef16b00f18228f9bf892cd4c3c0675  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-gXwRC7gB/results/7622556/plan.json
+b73f0b32443093ad34bdb72d983afa79594b239989a2a4196c98c3de2b774059  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-gXwRC7gB/ice/run.sbatch
+9c4c822ae525d0e910f600cdbe90465882cbae76d4c1ca49a907be16552c23f3  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-gXwRC7gB/assets/nemotron-lightning-native-lora-200steps.yaml
+addddc8a76a9be650d0470e1ae41cb4568701432edca968d382cc52d6af948ed  /storage/ice1/7/2/xshen332/halo-competition-prep-20261130/cases/run-gXwRC7gB/assets/nemotron-native-lora.py

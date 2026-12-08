@@ -8,6 +8,8 @@ Native EP1 attention and Mamba LoRA at 4,096 tokens and batch one on a single H2
 
 Against the CPU-only optimization tree, the same training recipe gained **1.1872×** with all three pairs faster. Maximum paired absolute loss and gradient-norm differences were 0.006035 and 3.260211. [Incremental timings](incremental/summary.json) · [Incremental audit](incremental/paired-audit.json)
 
+The single-H100 run at `f828b946` repeated the same 4K×1 training comparison against `db5cca3f2`. The three 200-update pairs measured **1.18708×** median trained throughput, with arm medians **7,069.95 → 8,393.78 tokens/s/GPU** and **61.589 → 61.287 GiB** allocated. The median process ran **152.97 → 135.60 seconds**. The first update took **34.88 → 35.77 seconds**. Data, layout and optimizer-step records matched, and all pinned loss checks passed. Maximum paired differences were 0.004729 in loss and 1.614798 in logged gradient norm. [H100 audit](sft-h100/paired-audit.json) · [Execution plan](sft-h100/plan.json)
+
 For the supplementary experiment, mount the included probe and recipe at one path visible to both clean checkouts in the pinned Hopper image. On one H200 with sufficient node-local disk, prepare the checkpoint and canonical data once through the stock checkout. Run the same `measure` command in both checkouts while interleaving three pairs. [Execution plan](sft/plan.json)
 
 ```bash

@@ -1,0 +1,64 @@
+{
+  "kind": "Nemotron H100 native SFT training portability",
+  "description": "Three 200-update fixed 4K\u00d71 EP1 LoRA pairs on one H100. Compare current combined Mamba/CPU milestone with the same organizer base. The original H200 result remains independently recorded.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-model-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "prepare",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora-200steps.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--lengths",
+        "4096",
+        "--gpu-family",
+        "H100"
+      ],
+      "parser": "json",
+      "timeout_s": 2400,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "nemotron-lightning-native-lora-4096x1",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora-200steps.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        },
+        "num_steps": {
+          "min": 200,
+          "max": 200
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": false,
+      "timeout_s": 720
+    }
+  ]
+}
