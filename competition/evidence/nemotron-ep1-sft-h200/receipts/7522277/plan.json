@@ -1,0 +1,145 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Nemotron 3.5 Lightning native EP1 LoRA on one H200, stock db5 against the head-major diagonal, FP32 inter-chunk carry and guarded FP64-prefix production combination. Three interleaved pairs at 4K, 8K, 16K and a final opportunistic 32K point. Same stock canonical causal sequence hashes, seeds and 16-step configuration.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-model-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "prepare",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--lengths",
+        "4096",
+        "8192",
+        "16384",
+        "32768"
+      ],
+      "parser": "json",
+      "timeout_s": 2400,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "nemotron-lightning-native-lora-4096x1",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "4096"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 420
+    },
+    {
+      "name": "nemotron-lightning-native-lora-8192x1",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "8192"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 420
+    },
+    {
+      "name": "nemotron-lightning-native-lora-16384x1",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "16384"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 420
+    },
+    {
+      "name": "nemotron-lightning-native-lora-32768x1",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "32768"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 210
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "212dcb17e3fc5f2344d639a5ec072f122c895c37"
+  },
+  "status": "pass",
+  "attempts": 17,
+  "parity": {},
+  "workloads": {
+    "nemotron-lightning-native-lora-1024x1": {
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0217666166438497,
+        "2": 0.8496112329263524,
+        "3": 1.0166110936066406
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.0166110936066406,
+        "mad": 0.00515552303720912,
+        "min": 0.8496112329263524,
+        "p95": 1.0212510643401287,
+        "max": 1.0217666166438497
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 3753.6152531123744,
+        "mad": 10.743051446885602,
+        "min": 3722.1121218948415,
+        "p95": 3763.2839994145716,
+        "max": 3764.35830455926
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 3803.1299095575528,
+        "mad": 23.758503167675826,
+        "min": 3189.113683127967,
+        "p95": 3824.512562408461,
+        "max": 3826.8884127252286
+      }
+    },
+    "nemotron-lightning-native-lora-2048x1": {
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.1546541773977437,
+        "2": 1.1395596721561512,
+        "3": 1.1372246653060467
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.1395596721561512,
+        "mad": 0.0023350068501044596,
+        "min": 1.1372246653060467,
+        "p95": 1.1531447268735844,
+        "max": 1.1546541773977437
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 6512.577594665056,
+        "mad": 17.69938209841348,
+        "min": 6426.613091207447,
+        "p95": 6528.507038553627,
+        "max": 6530.276976763469
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 7420.515652281705,
+        "mad": 14.251776909079126,
+        "min": 7406.263875372626,
+        "p95": 7439.527826884668,
+        "max": 7441.640290729441
+      }
+    }
+  }
+}

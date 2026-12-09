@@ -1,0 +1,98 @@
+{
+  "scope": "Unscored 8K\u00d714 maximum-batch instability",
+  "baseline_completed": 2,
+  "candidate_completed": 3,
+  "baseline_failed": {
+    "block": 1,
+    "outcome": "Explicit CUDA OOM",
+    "requested_gib": 1.75,
+    "free_gib": 1.27,
+    "reserved_unallocated_gib": 8.53
+  },
+  "both_oom_at_next_batch": 15,
+  "completed_interleaved_pairs": [
+    {
+      "block": 2,
+      "throughput_ratio": 1.2039307225737501,
+      "allocated_gib": [
+        132.84293270111084,
+        126.34758138656616
+      ],
+      "reserved_gib": [
+        138.64453125,
+        138.373046875
+      ],
+      "exact_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification",
+        "batch",
+        "num_steps",
+        "stepped_parameters",
+        "parameter_steps"
+      ],
+      "step1_loss": {
+        "head": [
+          1.240544319152832
+        ],
+        "band": [
+          1.2281378138065338,
+          1.2529486787319184
+        ],
+        "outside": [],
+        "pass": true
+      },
+      "stepwise_loss": {
+        "pass": true,
+        "outside": []
+      }
+    },
+    {
+      "block": 3,
+      "throughput_ratio": 1.2032616645411829,
+      "allocated_gib": [
+        132.8416509628296,
+        126.34726095199585
+      ],
+      "reserved_gib": [
+        138.64453125,
+        138.0859375
+      ],
+      "exact_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification",
+        "batch",
+        "num_steps",
+        "stepped_parameters",
+        "parameter_steps"
+      ],
+      "step1_loss": {
+        "head": [
+          1.240544319152832
+        ],
+        "band": [
+          1.2281378138065338,
+          1.2529486787319184
+        ],
+        "outside": [],
+        "pass": true
+      },
+      "stepwise_loss": {
+        "pass": true,
+        "outside": []
+      }
+    }
+  ],
+  "note": "Two stock launches fit; one did not. The complete-pair threshold is three."
+}

@@ -23,6 +23,8 @@ Packed-text preparation throughput rose from **2,405.8 to 3,993.5 rows/s (1.6600
 
 The same combined source also measured **1.19038×** median paired step throughput on one H200 at 4K×1 with EP1 LoRA. All three 200-update pairs matched input data, batch layout and optimizer update counts and passed the pinned loss checks. [Supplementary audit](evidence/nemotron-combined-db5/sft/paired-audit.json)
 
+The supplementary single-H200 SFT sweep covers batch one and the largest commonly fitting batch at each length. It records **1.18140×** noise-adjusted training throughput across twelve points and a clean combined-source cold rerun. [SFT matrix and reproducible command](evidence/nemotron-ep1-sft-h200/README.md)
+
 An earlier independent CPU comparison on the H100 host measured **1.4694×**. [Earlier H100-host receipt](evidence/nemotron-data-processing-h100/report.txt)
 
 ## How to reproduce
@@ -39,7 +41,7 @@ Run from a clean checkout on a node with 16 CPU cores available. The slower of t
 
 ## Limits
 
-The primary result covers packed-text preparation on the pinned FineWeb-Edu sample. The supplementary training result covers the stated single-H200 EP1 LoRA shape. Its paired absolute differences stayed below 0.005055 in loss and 4.140406 in gradient norm. [Numerical evidence](evidence/nemotron-combined-db5/README.md)
+The primary result covers packed-text preparation on the pinned FineWeb-Edu sample. The single-H200 4K×1 long run's paired absolute differences stayed below 0.005055 in loss and 4.140406 in gradient norm. The training sweep covers EP1 LoRA and records earlier intermittent stock OOMs at two batch limits. [Long-run evidence](evidence/nemotron-combined-db5/README.md) · [Sweep evidence](evidence/nemotron-ep1-sft-h200/README.md#sft-comparison)
 
 ## Acknowledgment
 

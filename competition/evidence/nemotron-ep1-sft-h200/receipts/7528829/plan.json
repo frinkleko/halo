@@ -1,0 +1,87 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Native Lightning EP1 LoRA short-context extension on one H200. Unmodified db5 compared with the validated Hopper scan combination at 1K and 2K, fixed batch 1 and three interleaved pairs per point.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-model-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "prepare",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--lengths",
+        "1024",
+        "2048"
+      ],
+      "parser": "json",
+      "timeout_s": 2400,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "nemotron-lightning-native-lora-1024x1",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "1024"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 420
+    },
+    {
+      "name": "nemotron-lightning-native-lora-2048x1",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "2048"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 420
+    }
+  ]
+}

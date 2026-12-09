@@ -1,0 +1,173 @@
+{
+  "scope": "Nemotron Lightning native EP1 LoRA on one H200",
+  "points": {
+    "1024": {
+      "unchanged_batch_and_layout_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification"
+      ],
+      "canonical_sha256": "b04282cc307e8680c55e6ce9a1209c6235936362cf931b76761ba9547f6094e4",
+      "semantic_config_sha256": "f29bf1cb54e55eba822fcbeb04261816c71463be7f4f9dd8591cd93925bd7334",
+      "loss_checks": {
+        "step1": {
+          "head": [
+            1.4484421014785767,
+            1.4484421014785767,
+            1.4484421014785767
+          ],
+          "band": [
+            1.4363076388835907,
+            1.465323954820633
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "stepwise": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean": [
+          {
+            "pass": true,
+            "base_mean": 1.2425938142670525,
+            "head_mean": 1.242130618625217,
+            "allowed": 0.006212969071335263,
+            "outside": []
+          }
+        ]
+      },
+      "max_paired_loss_absolute_difference": 0.01079714298248291,
+      "max_paired_grad_norm_absolute_difference": 0.04753696918487549,
+      "rates_by_pair": [
+        [
+          3722.1121218948415,
+          3803.1299095575528
+        ],
+        [
+          3753.6152531123744,
+          3189.113683127967
+        ],
+        [
+          3764.35830455926,
+          3826.8884127252286
+        ]
+      ],
+      "metrics_medians_by_arm": {
+        "baseline": {
+          "tokens_per_second_per_gpu": 3753.6152531123744,
+          "whole_child_wall_s": 38.277262025047094,
+          "time_to_first_step_s": 32.36340689659119,
+          "peak_mem_allocated_gib": 59.60216236114502,
+          "peak_mem_reserved_gib": 61.958984375
+        },
+        "candidate": {
+          "tokens_per_second_per_gpu": 3803.1299095575528,
+          "whole_child_wall_s": 38.24626177828759,
+          "time_to_first_step_s": 32.30246114730835,
+          "peak_mem_allocated_gib": 59.59523153305054,
+          "peak_mem_reserved_gib": 61.9609375
+        }
+      }
+    },
+    "2048": {
+      "unchanged_batch_and_layout_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification"
+      ],
+      "canonical_sha256": "23674f6f3fd3634c962615bf35118012dda0816810a53578138aeb860dd958f8",
+      "semantic_config_sha256": "3715b73e1a7031776b0b822064d0cbb1d76046d03f3d41c4d9774417d15c2abd",
+      "loss_checks": {
+        "step1": {
+          "head": [
+            1.600532054901123,
+            1.600532054901123,
+            1.600532054901123
+          ],
+          "band": [
+            1.584675318002701,
+            1.616688960790634
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "stepwise": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean": [
+          {
+            "pass": true,
+            "base_mean": 1.2126777450243633,
+            "head_mean": 1.2121545341279771,
+            "allowed": 0.006063388725121817,
+            "outside": []
+          }
+        ]
+      },
+      "max_paired_loss_absolute_difference": 0.005986332893371582,
+      "max_paired_grad_norm_absolute_difference": 0.045516371726989746,
+      "rates_by_pair": [
+        [
+          6426.613091207447,
+          7420.515652281705
+        ],
+        [
+          6530.276976763469,
+          7441.640290729441
+        ],
+        [
+          6512.577594665056,
+          7406.263875372626
+        ]
+      ],
+      "metrics_medians_by_arm": {
+        "baseline": {
+          "tokens_per_second_per_gpu": 6512.577594665056,
+          "whole_child_wall_s": 39.023133757989854,
+          "time_to_first_step_s": 32.41886234283447,
+          "peak_mem_allocated_gib": 60.26246356964111,
+          "peak_mem_reserved_gib": 61.9609375
+        },
+        "candidate": {
+          "tokens_per_second_per_gpu": 7420.515652281705,
+          "whole_child_wall_s": 38.38687638519332,
+          "time_to_first_step_s": 32.35772156715393,
+          "peak_mem_allocated_gib": 60.113426208496094,
+          "peak_mem_reserved_gib": 60.775390625
+        }
+      }
+    }
+  }
+}

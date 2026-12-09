@@ -1,0 +1,180 @@
+{
+  "scope": "Nemotron Lightning native EP1 LoRA on one H200",
+  "points": {
+    "4096": {
+      "unchanged_batch_and_layout_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification"
+      ],
+      "canonical_sha256": "5ad2a51b108b0f91ded9b290348f4f58e36418d60fafe5e3a73ab74c8ee14005",
+      "semantic_config_sha256": "81110495d93c7ff7c3d9f8c2639ce4cc40183e91d6d485cbc592a95336750715",
+      "loss_checks": {
+        "step1": {
+          "head": [
+            1.279142141342163,
+            1.279142141342163,
+            1.279142141342163
+          ],
+          "band": [
+            1.2658697998523711,
+            1.2914429271221162
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "stepwise": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean": [
+          {
+            "pass": true,
+            "base_mean": 1.2766288545396594,
+            "head_mean": 1.2765920877456665,
+            "allowed": 0.0063831442726982966,
+            "outside": []
+          }
+        ]
+      },
+      "max_paired_loss_absolute_difference": 0.0007971525192260742,
+      "max_paired_grad_norm_absolute_difference": 0.00655752420425415,
+      "rates_by_pair": [
+        [
+          9310.741021058157,
+          11125.83135811233
+        ],
+        [
+          9316.260680356323,
+          11135.5949133259
+        ],
+        [
+          9314.495225207449,
+          11129.560508367551
+        ]
+      ],
+      "metrics_medians_by_arm": {
+        "baseline": {
+          "tokens_per_second_per_gpu": 9314.495225207449,
+          "whole_child_wall_s": 226.21376386802876,
+          "time_to_first_step_s": 44.565831899642944,
+          "peak_mem_allocated_gib": 130.22311162948608,
+          "peak_mem_reserved_gib": 139.10546875
+        },
+        "candidate": {
+          "tokens_per_second_per_gpu": 11129.560508367551,
+          "whole_child_wall_s": 194.77735942503205,
+          "time_to_first_step_s": 42.54740500450134,
+          "peak_mem_allocated_gib": 123.96589040756226,
+          "peak_mem_reserved_gib": 135.912109375
+        }
+      },
+      "capacity": {
+        "largest_fitting_batch": {
+          "baseline": 27,
+          "candidate": 29
+        },
+        "largest_common_batch": 27,
+        "next_batch_cuda_oom": true,
+        "audited_probes": {
+          "baseline": [
+            {
+              "batch": 24,
+              "outcome": "fits",
+              "receipt": "batch-24",
+              "peak_allocated_gib": 122.30147123336792,
+              "peak_reserved_gib": 130.09765625
+            },
+            {
+              "batch": 48,
+              "outcome": "does not fit",
+              "receipt": "batch-48"
+            },
+            {
+              "batch": 36,
+              "outcome": "does not fit",
+              "receipt": "batch-36"
+            },
+            {
+              "batch": 30,
+              "outcome": "does not fit",
+              "receipt": "batch-30"
+            },
+            {
+              "batch": 27,
+              "outcome": "fits",
+              "receipt": "batch-27",
+              "peak_allocated_gib": 130.2237524986267,
+              "peak_reserved_gib": 139.072265625
+            },
+            {
+              "batch": 28,
+              "outcome": "does not fit",
+              "receipt": "batch-28"
+            }
+          ],
+          "candidate": [
+            {
+              "batch": 24,
+              "outcome": "fits",
+              "receipt": "batch-24",
+              "peak_allocated_gib": 116.74118089675903,
+              "peak_reserved_gib": 127.876953125
+            },
+            {
+              "batch": 48,
+              "outcome": "does not fit",
+              "receipt": "batch-48"
+            },
+            {
+              "batch": 36,
+              "outcome": "does not fit",
+              "receipt": "batch-36"
+            },
+            {
+              "batch": 30,
+              "outcome": "does not fit",
+              "receipt": "batch-30"
+            },
+            {
+              "batch": 27,
+              "outcome": "fits",
+              "receipt": "batch-27",
+              "peak_allocated_gib": 123.96752309799194,
+              "peak_reserved_gib": 135.712890625
+            },
+            {
+              "batch": 28,
+              "outcome": "fits",
+              "receipt": "batch-28",
+              "peak_allocated_gib": 126.37425374984741,
+              "peak_reserved_gib": 138.810546875
+            },
+            {
+              "batch": 29,
+              "outcome": "fits",
+              "receipt": "batch-29",
+              "peak_allocated_gib": 128.78452491760254,
+              "peak_reserved_gib": 138.9296875
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Native Lightning H200 at 8K×13 with matching stock/candidate runs. The prior 8K search recorded stock batch 14 as intermittent. Keep its raw receipts and test this adjacent fixed size in three pairs. Retry on the H200 node that passed the full 4K×27 trial; timeout leaves room for ordinary throughput variance.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-model-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "prepare",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--lengths",
+        "8192",
+        "--batch-cap",
+        "32"
+      ],
+      "parser": "json",
+      "timeout_s": 2400,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "nemotron-lightning-native-lora-8192x13",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--seq",
+        "8192",
+        "--batch",
+        "13"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 750
+    }
+  ]
+}

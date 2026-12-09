@@ -1,0 +1,375 @@
+{
+  "scope": "Supplementary single-H200 Nemotron Lightning EP1 LoRA SFT",
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "candidate_training_runtime_difference": [
+    "halo/data/pipeline/text_rows.py",
+    "halo/data/preprocessed/preparation.py",
+    "halo/data/preprocessed/tokenization.py"
+  ],
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "num_pairs_per_point": 3,
+  "adjusted_geometric_mean_speedup": 1.1814052292389954,
+  "raw_geometric_mean_speedup": 1.1826961215402099,
+  "points": [
+    {
+      "sequence": 1024,
+      "batch": 1,
+      "job": "7528829",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "b04282cc307e8680c55e6ce9a1209c6235936362cf931b76761ba9547f6094e4",
+      "throughput_by_pair": [
+        [
+          3722.1121218948415,
+          3803.1299095575528
+        ],
+        [
+          3753.6152531123744,
+          3189.113683127967
+        ],
+        [
+          3764.35830455926,
+          3826.8884127252286
+        ]
+      ],
+      "raw_speedup": 1.013191191186716,
+      "noise_margin": 0.029279672026011196,
+      "adjusted_speedup": 1.0,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 59.60216236114502,
+        "candidate": 59.59523153305054
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 1024,
+      "batch": 106,
+      "job": "7647159",
+      "warmup_before_timing": true,
+      "candidate_commit": "8dfefd91ced72c78122eac536f2d42858b8a75c4",
+      "canonical_sha256": "dbfa377c6a7c1d1437fc55e89e0620b358c6b9f55162a9507969c3da597258c4",
+      "throughput_by_pair": [
+        [
+          9220.795783578613,
+          11043.988635570178
+        ],
+        [
+          9224.944043716952,
+          11045.700222736852
+        ],
+        [
+          9220.69832402606,
+          11045.995021376282
+        ]
+      ],
+      "raw_speedup": 1.1979118160721254,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.1979118160721254,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 129.0534472465515,
+        "candidate": 122.91743993759155
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 2048,
+      "batch": 1,
+      "job": "7528829",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "23674f6f3fd3634c962615bf35118012dda0816810a53578138aeb860dd958f8",
+      "throughput_by_pair": [
+        [
+          6426.613091207447,
+          7420.515652281705
+        ],
+        [
+          6530.276976763469,
+          7441.640290729441
+        ],
+        [
+          6512.577594665056,
+          7406.263875372626
+        ]
+      ],
+      "raw_speedup": 1.139413011886478,
+      "noise_margin": 0.011129023008076973,
+      "adjusted_speedup": 1.139413011886478,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 60.26246356964111,
+        "candidate": 60.113426208496094
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 2048,
+      "batch": 54,
+      "job": "7548564",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "4ad8f1e0975045586f1f12e0ac1b7dd5d9f4eb88ccd579958bd509901d524581",
+      "throughput_by_pair": [
+        [
+          9429.227810223505,
+          11221.703206052747
+        ],
+        [
+          9429.060865618703,
+          11218.401928147661
+        ],
+        [
+          9431.106588431658,
+          11219.512115066997
+        ]
+      ],
+      "raw_speedup": 1.1898654206765904,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.1898654206765904,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 130.27282047271729,
+        "candidate": 124.02085256576538
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 4096,
+      "batch": 1,
+      "job": "7522277",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "d691f6b0a932bdfeb53698db8d40208af444ba9e6c966a664c77543a73024674",
+      "throughput_by_pair": [
+        [
+          8042.935528509708,
+          9601.261846047308
+        ],
+        [
+          8004.063014207243,
+          9597.31877049915
+        ],
+        [
+          8058.920358530989,
+          9594.580139752612
+        ]
+      ],
+      "raw_speedup": 1.1932606865341189,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.1932606865341189,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 61.586791038513184,
+        "candidate": 61.28744888305664
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 4096,
+      "batch": 27,
+      "job": "7549114",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "5ad2a51b108b0f91ded9b290348f4f58e36418d60fafe5e3a73ab74c8ee14005",
+      "throughput_by_pair": [
+        [
+          9310.741021058157,
+          11125.83135811233
+        ],
+        [
+          9316.260680356323,
+          11135.5949133259
+        ],
+        [
+          9314.495225207449,
+          11129.560508367551
+        ]
+      ],
+      "raw_speedup": 1.1948645889310312,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.1948645889310312,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 130.22311162948608,
+        "candidate": 123.96589040756226
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 8192,
+      "batch": 1,
+      "job": "7522277",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "cdc0569ba40cd083097c2b03eefddabf47d12420d62c0512a52802fe2ec81f87",
+      "throughput_by_pair": [
+        [
+          8559.467867509553,
+          10249.198960621183
+        ],
+        [
+          8551.614660560272,
+          10241.172197411202
+        ],
+        [
+          8550.34747569281,
+          10255.708529395579
+        ]
+      ],
+      "raw_speedup": 1.1985103828274801,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.1985103828274801,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 64.2176251411438,
+        "candidate": 63.62746810913086
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 8192,
+      "batch": 14,
+      "job": "7648981",
+      "warmup_before_timing": false,
+      "candidate_commit": "8dfefd91ced72c78122eac536f2d42858b8a75c4",
+      "canonical_sha256": "2fe85ac7ff851f79662192eb1f27fa128c0f11e6d8439bef20b45b324f57cd21",
+      "throughput_by_pair": [
+        [
+          8920.475008031899,
+          10729.268885557061
+        ],
+        [
+          8931.86337654016,
+          10731.097958632165
+        ],
+        [
+          8918.477279931618,
+          10726.436734568953
+        ]
+      ],
+      "raw_speedup": 1.2027687848345008,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.2027687848345008,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 132.84154415130615,
+        "candidate": 126.34694051742554
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 16384,
+      "batch": 1,
+      "job": "7522277",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "3873f19abcbf9736e933c394986f6fe8cafc566584db0bad6d8a0b76607257d4",
+      "throughput_by_pair": [
+        [
+          8535.92391761878,
+          10375.678598370376
+        ],
+        [
+          8530.542029237271,
+          10363.93387259139
+        ],
+        [
+          8528.040624969339,
+          10365.336542009689
+        ]
+      ],
+      "raw_speedup": 1.2150853376589565,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.2150853376589565,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 69.49766206741333,
+        "candidate": 68.31576204299927
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 16384,
+      "batch": 6,
+      "job": "7545842",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "796a71a0d1be5f7d4bea3ffab0e62c20ae07d2532a822ceb6ac5e74327e07975",
+      "throughput_by_pair": [
+        [
+          8565.136900073434,
+          10427.242537294193
+        ],
+        [
+          8566.002525623544,
+          10439.326092415557
+        ],
+        [
+          8568.038437060764,
+          10435.199424143737
+        ]
+      ],
+      "raw_speedup": 1.2182111075649174,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.2182111075649174,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 122.28442096710205,
+        "candidate": 116.70629930496216
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 32768,
+      "batch": 1,
+      "job": "7522277",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "d3097080ab2e8f3c73f95d03e58d964d559c3439a0e322882792c92830af73c5",
+      "throughput_by_pair": [
+        [
+          8123.245542752293,
+          9971.26189125749
+        ],
+        [
+          8117.577854030637,
+          9969.085883824699
+        ],
+        [
+          8119.201374316538,
+          9972.866119165688
+        ]
+      ],
+      "raw_speedup": 1.2281087057157585,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.2281087057157585,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 80.05981254577637,
+        "candidate": 77.69273138046265
+      },
+      "loss_checks_passed": true
+    },
+    {
+      "sequence": 32768,
+      "batch": 3,
+      "job": "7544353",
+      "warmup_before_timing": true,
+      "candidate_commit": "212dcb17e3fc5f2344d639a5ec072f122c895c37",
+      "canonical_sha256": "1dcf16240a36bb2de0ba1f5cb6711832b9616eb785e4c6f42fb70b3907a106cd",
+      "throughput_by_pair": [
+        [
+          8122.053668722826,
+          9888.839459645878
+        ],
+        [
+          8122.3791194233345,
+          9895.13989070165
+        ],
+        [
+          8125.186287048118,
+          9896.276085978492
+        ]
+      ],
+      "raw_speedup": 1.2182563440112084,
+      "noise_margin": 0.01,
+      "adjusted_speedup": 1.2182563440112084,
+      "peak_allocated_gib_by_arm": {
+        "baseline": 122.30015325546265,
+        "candidate": 116.69926500320435
+      },
+      "loss_checks_passed": true
+    }
+  ]
+}

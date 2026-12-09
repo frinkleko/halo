@@ -161,10 +161,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/evidence/nemotron-combined-db5", "competition/evidence/nemotron-data-processing-h100", "competition/evidence/nemotron-data-processing-db5"]
+artifacts: ["competition/evidence/nemotron-combined-db5", "competition/evidence/nemotron-data-processing-h100", "competition/evidence/nemotron-data-processing-db5", "competition/evidence/nemotron-ep1-sft-h200"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "The CPU primary ran on an Intel Xeon Gold 6226 CPU-only host. The earlier H100-host CPU result was 1.4694x on Xeon Platinum 8462Y+. On one H200 the combined source gave 1.19038x median paired training throughput in native EP1 LoRA at 4Kx1, with three pairs of 200 updates and passing pinned loss checks."
-limitations: "The primary result covers the pinned packed-text preparation workload. The supplementary training result covers one fixed EP1 LoRA shape. Its paired absolute differences stayed below 0.005055 in loss and 4.140406 in gradient norm."
+notes: "The CPU primary ran on an Intel Xeon Gold 6226 CPU-only host. The earlier H100-host CPU result was 1.4694x on Xeon Platinum 8462Y+. On one H200 the combined source gave 1.19038x median paired training throughput in native EP1 LoRA at 4Kx1, with three pairs of 200 updates and passing pinned loss checks. A supplementary 12-point EP1 SFT sweep gave 1.18140x after the pinned noise rule. The combined source passed four independent 16Kx1 cold launches in 12m12s on one H200."
+limitations: "The primary result covers the pinned packed-text preparation workload. The supplementary sweep covers single-H200 EP1 LoRA and retains earlier intermittent stock OOMs at two batch limits. The 4Kx1 long run's paired absolute differences stayed below 0.005055 in loss and 4.140406 in gradient norm."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

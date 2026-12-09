@@ -1,0 +1,87 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Native Lightning single-H200 EP1 LoRA at 16K. Discover the largest fitting stock and candidate batch using the same 16-step trainer and explicit CUDA OOM. Measure the common maximum in three pairs. The existing batch-one point remains separate.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-model-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "prepare",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--lengths",
+        "16384",
+        "--batch-cap",
+        "16"
+      ],
+      "parser": "json",
+      "timeout_s": 2400,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "nemotron-lightning-native-lora-16384xmax",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-max-batch.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "16384"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 450
+    }
+  ],
+  "correctness": [
+    {
+      "name": "nemotron-native-max-fit-16384",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-max-batch.py",
+        "discover",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "16384",
+        "--cap",
+        "16"
+      ],
+      "parser": "json",
+      "bounds": {
+        "largest_fitting_batch": {
+          "min": 1
+        }
+      },
+      "timeout_s": 2400,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "scope": "Nemotron Lightning native EP1 LoRA on one H200",
+  "points": {
+    "8192": {
+      "unchanged_batch_and_layout_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification"
+      ],
+      "canonical_sha256": "2fe85ac7ff851f79662192eb1f27fa128c0f11e6d8439bef20b45b324f57cd21",
+      "semantic_config_sha256": "9f80882dffb6cdb02d5f940ae25505b7acae194ce57499b967700ae25e71a108",
+      "loss_checks": {
+        "step1": {
+          "head": [
+            1.2346599102020264,
+            1.2346599102020264,
+            1.2346599102020264
+          ],
+          "band": [
+            1.2223635864257814,
+            1.2470578002929686
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "stepwise": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean": [
+          {
+            "pass": true,
+            "base_mean": 1.2555351628197562,
+            "head_mean": 1.2556253724628024,
+            "allowed": 0.006277675814098781,
+            "outside": []
+          }
+        ]
+      },
+      "max_paired_loss_absolute_difference": 0.0006971359252929688,
+      "max_paired_grad_norm_absolute_difference": 0.08453506231307983,
+      "rates_by_pair": [
+        [
+          9069.040332258222,
+          10952.28907783247
+        ],
+        [
+          9073.213631665667,
+          10950.437659435924
+        ],
+        [
+          9072.152253412756,
+          10954.80011698288
+        ]
+      ],
+      "metrics_medians_by_arm": {
+        "baseline": {
+          "tokens_per_second_per_gpu": 9072.152253412756,
+          "whole_child_wall_s": 225.03532409697073,
+          "time_to_first_step_s": 45.291213512420654,
+          "peak_mem_allocated_gib": 127.5645055770874,
+          "peak_mem_reserved_gib": 135.37109375
+        },
+        "candidate": {
+          "tokens_per_second_per_gpu": 10952.28907783247,
+          "whole_child_wall_s": 192.65602088498417,
+          "time_to_first_step_s": 43.40689396858215,
+          "peak_mem_allocated_gib": 121.53315830230713,
+          "peak_mem_reserved_gib": 132.833984375
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "validation_reference": "7522277 16384x1, three stock repeats",
+  "canonical_sha256": "3873f19abcbf9736e933c394986f6fe8cafc566584db0bad6d8a0b76607257d4",
+  "exact_fields": [
+    "batch_digests",
+    "layout_digests",
+    "tokens_per_step_list",
+    "samples_per_step_list",
+    "canonical_sha256",
+    "order_verification",
+    "data_verification",
+    "parameter_steps",
+    "stepped_parameters",
+    "world_size",
+    "measured_from_step",
+    "num_steps"
+  ],
+  "excluded_scratch_path_fields": [
+    "dataset",
+    "model_name_or_path",
+    "output_dir"
+  ],
+  "normalized_config_sha256": "2ebd43bd4556adef08a92cd162d4b5644e3471e8c121bfd68300000aca15fb8a",
+  "unique_scratch_roots": 4,
+  "arms": {
+    "baseline": {
+      "launches": [
+        {
+          "launch": "measure-nemotron-lightning-native-lora-cold-repro-16384x1-01-baseline",
+          "cold_wall_s": 178.2243827432394,
+          "child_wall_s": 73.41481849597767,
+          "tok_s_gpu": 8247.044095563038,
+          "peak_gib": 69.4970211982727,
+          "model_fetch_s": 51.717114307917655,
+          "data_build_s": 26.511543300002813,
+          "step1_loss": {
+            "head": [
+              1.116515874862671
+            ],
+            "band": [
+              1.1053507161140441,
+              1.1276810336112977
+            ],
+            "outside": [],
+            "pass": true
+          },
+          "stepwise_loss": {
+            "pass": true,
+            "outside": []
+          }
+        },
+        {
+          "launch": "measure-nemotron-lightning-native-lora-cold-repro-16384x1-02-baseline",
+          "cold_wall_s": 174.50958915706724,
+          "child_wall_s": 72.2565550878644,
+          "tok_s_gpu": 8228.987486960596,
+          "peak_gib": 69.49621248245239,
+          "model_fetch_s": 53.18312986334786,
+          "data_build_s": 24.7720457050018,
+          "step1_loss": {
+            "head": [
+              1.116515874862671
+            ],
+            "band": [
+              1.1053507161140441,
+              1.1276810336112977
+            ],
+            "outside": [],
+            "pass": true
+          },
+          "stepwise_loss": {
+            "pass": true,
+            "outside": []
+          }
+        }
+      ],
+      "median_cold_wall_s": 176.36698595015332
+    },
+    "candidate": {
+      "launches": [
+        {
+          "launch": "measure-nemotron-lightning-native-lora-cold-repro-16384x1-01-candidate",
+          "cold_wall_s": 171.26315706502646,
+          "child_wall_s": 67.61972229275852,
+          "tok_s_gpu": 9971.622271783164,
+          "peak_gib": 68.31448030471802,
+          "model_fetch_s": 53.018822439946234,
+          "data_build_s": 26.199057281017303,
+          "step1_loss": {
+            "head": [
+              1.1178171634674072
+            ],
+            "band": [
+              1.1053507161140441,
+              1.1276810336112977
+            ],
+            "outside": [],
+            "pass": true
+          },
+          "stepwise_loss": {
+            "pass": true,
+            "outside": []
+          }
+        },
+        {
+          "launch": "measure-nemotron-lightning-native-lora-cold-repro-16384x1-02-candidate",
+          "cold_wall_s": 171.4953273278661,
+          "child_wall_s": 67.54668795410544,
+          "tok_s_gpu": 9963.711166135183,
+          "peak_gib": 68.3167233467102,
+          "model_fetch_s": 53.58838911913335,
+          "data_build_s": 26.008440458215773,
+          "step1_loss": {
+            "head": [
+              1.1178171634674072
+            ],
+            "band": [
+              1.1053507161140441,
+              1.1276810336112977
+            ],
+            "outside": [],
+            "pass": true
+          },
+          "stepwise_loss": {
+            "pass": true,
+            "outside": []
+          }
+        }
+      ],
+      "median_cold_wall_s": 171.37924219644628
+    }
+  },
+  "paired_cold_speedups": [
+    1.0406463701680442,
+    1.0175763496076977
+  ],
+  "paired_steady_speedups": [
+    1.20911470294526,
+    1.2108064548552757
+  ],
+  "passed": true
+}

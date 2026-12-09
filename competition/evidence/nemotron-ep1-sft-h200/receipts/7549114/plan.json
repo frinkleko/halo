@@ -1,0 +1,89 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Retry the 4K native Lightning maximum-batch comparison on a healthy H200. Initial batch 24 completed on the first allocation. Retain a complete paired search and three measured pairs on this allocation.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-model-and-canonical-data",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-lora.py",
+        "prepare",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--lengths",
+        "4096",
+        "--batch-cap",
+        "64"
+      ],
+      "parser": "json",
+      "timeout_s": 2400,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "nemotron-lightning-native-lora-4096xmax",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-max-batch.py",
+        "measure",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "4096"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        }
+      },
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "prime": true,
+      "timeout_s": 450
+    }
+  ],
+  "correctness": [
+    {
+      "name": "nemotron-native-max-fit-4096",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-max-batch.py",
+        "discover",
+        "/pilot/input/nemotron-native-lora",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "4096",
+        "--cap",
+        "64",
+        "--start",
+        "24"
+      ],
+      "parser": "json",
+      "bounds": {
+        "largest_fitting_batch": {
+          "min": 1
+        }
+      },
+      "timeout_s": 2400,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "Cold reproduction proof",
+  "description": "Exact combined-source check: four independent cold launches on a single H200 at 16K\u00d71 using the proven sealed recipe and public assets.",
+  "blocks": 2,
+  "workloads": [
+    {
+      "name": "nemotron-lightning-native-lora-cold-repro-16384x1",
+      "argv": [
+        "python",
+        "/assets/nemotron-native-reproduce.py",
+        "/pilot/input/cold-reproduction",
+        "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "16384",
+        "3873f19abcbf9736e933c394986f6fe8cafc566584db0bad6d8a0b76607257d4",
+        "--canonical-batch-cap",
+        "2"
+      ],
+      "parser": "json",
+      "metric": "cold_wall_s",
+      "direction": "lower",
+      "bounds": {
+        "valid_training": {
+          "min": 1
+        },
+        "cold_wall_s": {
+          "max": 420
+        }
+      },
+      "timeout_s": 425,
+      "env": {
+        "TOKENIZERS_PARALLELISM": "false",
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300"
+      }
+    }
+  ]
+}

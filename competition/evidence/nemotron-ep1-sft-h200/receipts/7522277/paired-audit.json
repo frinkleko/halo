@@ -1,0 +1,341 @@
+{
+  "scope": "Nemotron Lightning native EP1 LoRA on one H200",
+  "points": {
+    "4096": {
+      "unchanged_batch_and_layout_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification"
+      ],
+      "canonical_sha256": "d691f6b0a932bdfeb53698db8d40208af444ba9e6c966a664c77543a73024674",
+      "semantic_config_sha256": "abbe35546ba930fe3649c1e35651a652610c830f8f8b167a53bda506120707b1",
+      "loss_checks": {
+        "step1": {
+          "head": [
+            1.3893523216247559,
+            1.3893523216247559,
+            1.3893523216247559
+          ],
+          "band": [
+            1.3752940464019776,
+            1.4030777645111083
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "stepwise": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean": [
+          {
+            "pass": true,
+            "base_mean": 1.2361090156767103,
+            "head_mean": 1.2362389776441784,
+            "allowed": 0.006180545078383551,
+            "outside": []
+          }
+        ]
+      },
+      "max_paired_loss_absolute_difference": 0.00448453426361084,
+      "max_paired_grad_norm_absolute_difference": 0.009350359439849854,
+      "rates_by_pair": [
+        [
+          8042.935528509708,
+          9601.261846047308
+        ],
+        [
+          8004.063014207243,
+          9597.31877049915
+        ],
+        [
+          8058.920358530989,
+          9594.580139752612
+        ]
+      ],
+      "metrics_medians_by_arm": {
+        "baseline": {
+          "tokens_per_second_per_gpu": 8042.935528509708,
+          "whole_child_wall_s": 42.678353073075414,
+          "time_to_first_step_s": 32.983989000320435,
+          "peak_mem_allocated_gib": 61.586791038513184,
+          "peak_mem_reserved_gib": 61.966796875
+        },
+        "candidate": {
+          "tokens_per_second_per_gpu": 9597.31877049915,
+          "whole_child_wall_s": 41.7176304361783,
+          "time_to_first_step_s": 33.213727951049805,
+          "peak_mem_allocated_gib": 61.28744888305664,
+          "peak_mem_reserved_gib": 61.96484375
+        }
+      }
+    },
+    "8192": {
+      "unchanged_batch_and_layout_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification"
+      ],
+      "canonical_sha256": "cdc0569ba40cd083097c2b03eefddabf47d12420d62c0512a52802fe2ec81f87",
+      "semantic_config_sha256": "c53604777878ac8dc53eab439a463e4c1dd0a0cab2f55fafc622153ff4ed51f9",
+      "loss_checks": {
+        "step1": {
+          "head": [
+            1.2743737697601318,
+            1.2743737697601318,
+            1.2743737697601318
+          ],
+          "band": [
+            1.261880818605423,
+            1.2873733603954316
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "stepwise": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean": [
+          {
+            "pass": true,
+            "base_mean": 1.22556435002221,
+            "head_mean": 1.225367330180274,
+            "allowed": 0.00612782175011105,
+            "outside": []
+          }
+        ]
+      },
+      "max_paired_loss_absolute_difference": 0.0034055709838867188,
+      "max_paired_grad_norm_absolute_difference": 0.06286370754241943,
+      "rates_by_pair": [
+        [
+          8559.467867509553,
+          10249.198960621183
+        ],
+        [
+          8551.614660560272,
+          10241.172197411202
+        ],
+        [
+          8550.34747569281,
+          10255.708529395579
+        ]
+      ],
+      "metrics_medians_by_arm": {
+        "baseline": {
+          "tokens_per_second_per_gpu": 8551.614660560272,
+          "whole_child_wall_s": 50.41147598065436,
+          "time_to_first_step_s": 33.95278334617615,
+          "peak_mem_allocated_gib": 64.2176251411438,
+          "peak_mem_reserved_gib": 65.029296875
+        },
+        "candidate": {
+          "tokens_per_second_per_gpu": 10249.198960621183,
+          "whole_child_wall_s": 47.72312635509297,
+          "time_to_first_step_s": 33.63625884056091,
+          "peak_mem_allocated_gib": 63.62746810913086,
+          "peak_mem_reserved_gib": 64.27734375
+        }
+      }
+    },
+    "16384": {
+      "unchanged_batch_and_layout_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification"
+      ],
+      "canonical_sha256": "3873f19abcbf9736e933c394986f6fe8cafc566584db0bad6d8a0b76607257d4",
+      "semantic_config_sha256": "57071168946411ccb2b5d23d44b0dd4e40cf36e24d1d2b90aff34541732ac147",
+      "loss_checks": {
+        "step1": {
+          "head": [
+            1.1178171634674072,
+            1.1178171634674072,
+            1.1178171634674072
+          ],
+          "band": [
+            1.1053507161140441,
+            1.1276810336112977
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "stepwise": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean": [
+          {
+            "pass": true,
+            "base_mean": 1.211769167582194,
+            "head_mean": 1.2117660893334283,
+            "allowed": 0.00605884583791097,
+            "outside": []
+          }
+        ]
+      },
+      "max_paired_loss_absolute_difference": 0.0017209053039550781,
+      "max_paired_grad_norm_absolute_difference": 0.5165099501609802,
+      "rates_by_pair": [
+        [
+          8535.92391761878,
+          10375.678598370376
+        ],
+        [
+          8530.542029237271,
+          10363.93387259139
+        ],
+        [
+          8528.040624969339,
+          10365.336542009689
+        ]
+      ],
+      "metrics_medians_by_arm": {
+        "baseline": {
+          "tokens_per_second_per_gpu": 8530.542029237271,
+          "whole_child_wall_s": 65.73927205288783,
+          "time_to_first_step_s": 34.88456130027771,
+          "peak_mem_allocated_gib": 69.49766206741333,
+          "peak_mem_reserved_gib": 70.966796875
+        },
+        "candidate": {
+          "tokens_per_second_per_gpu": 10365.336542009689,
+          "whole_child_wall_s": 60.46795102627948,
+          "time_to_first_step_s": 34.66264271736145,
+          "peak_mem_allocated_gib": 68.31576204299927,
+          "peak_mem_reserved_gib": 70.1328125
+        }
+      }
+    },
+    "32768": {
+      "unchanged_batch_and_layout_fields": [
+        "batch_digests",
+        "layout_digests",
+        "tokens_per_step_list",
+        "samples_per_step_list",
+        "canonical_sha256",
+        "semantic_config_sha256",
+        "order_verification",
+        "data_verification"
+      ],
+      "canonical_sha256": "d3097080ab2e8f3c73f95d03e58d964d559c3439a0e322882792c92830af73c5",
+      "semantic_config_sha256": "9ef58632386de0052628fb6140a62d9a18c92e9649e801fa80072569b8d426fc",
+      "loss_checks": {
+        "step1": {
+          "head": [
+            1.1632810831069946,
+            1.1632810831069946,
+            1.1632810831069946
+          ],
+          "band": [
+            1.1513724660873412,
+            1.1746325159072877
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "stepwise": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "mean": [
+          {
+            "pass": true,
+            "base_mean": 1.2252489275402494,
+            "head_mean": 1.2253252214855619,
+            "allowed": 0.006126244637701247,
+            "outside": []
+          }
+        ]
+      },
+      "max_paired_loss_absolute_difference": 0.0012667179107666016,
+      "max_paired_grad_norm_absolute_difference": 0.05404776334762573,
+      "rates_by_pair": [
+        [
+          8123.245542752293,
+          9971.26189125749
+        ],
+        [
+          8117.577854030637,
+          9969.085883824699
+        ],
+        [
+          8119.201374316538,
+          9972.866119165688
+        ]
+      ],
+      "metrics_medians_by_arm": {
+        "baseline": {
+          "tokens_per_second_per_gpu": 8119.201374316538,
+          "whole_child_wall_s": 99.62263683322817,
+          "time_to_first_step_s": 37.04930067062378,
+          "peak_mem_allocated_gib": 80.05981254577637,
+          "peak_mem_reserved_gib": 82.283203125
+        },
+        "candidate": {
+          "tokens_per_second_per_gpu": 9971.26189125749,
+          "whole_child_wall_s": 87.56399988988414,
+          "time_to_first_step_s": 36.228583335876465,
+          "peak_mem_allocated_gib": 77.69273138046265,
+          "peak_mem_reserved_gib": 81.98828125
+        }
+      }
+    }
+  }
+}

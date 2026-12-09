@@ -1,0 +1,55 @@
+{
+  "kind": "Native SFT comparison",
+  "description": "Retest only the intermittent stock fit boundaries at 1Kx106 and 8Kx14. Use three interleaved 16-update pairs on one H200 and retain classified CUDA OOMs. Existing 1Kx105 and 8Kx13 timings remain the sustained-fit evidence.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "public-model-and-canonical-data",
+      "argv": [
+        "python", "/assets/nemotron-native-lora.py", "prepare",
+        "/pilot/input/nemotron-native-lora", "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json", "--lengths", "1024", "8192", "--batch-cap", "106"
+      ],
+      "parser": "json",
+      "timeout_s": 2400,
+      "env": {
+        "HF_XET_HIGH_PERFORMANCE": "1",
+        "HF_HUB_ETAG_TIMEOUT": "30",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "300",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "nemotron-lightning-native-lora-1024x106",
+      "argv": [
+        "python", "/assets/nemotron-native-lora.py", "measure",
+        "/pilot/input/nemotron-native-lora", "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json", "--seq", "1024", "--batch", "106"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {"valid_training": {"min": 1}},
+      "env": {"HF_HUB_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1", "TOKENIZERS_PARALLELISM": "false"},
+      "prime": true,
+      "timeout_s": 600
+    },
+    {
+      "name": "nemotron-lightning-native-lora-8192x14",
+      "argv": [
+        "python", "/assets/nemotron-native-lora.py", "measure",
+        "/pilot/input/nemotron-native-lora", "/assets/nemotron-lightning-native-lora.yaml",
+        "${RESULT_DIR}/metrics.json", "--seq", "8192", "--batch", "14"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {"valid_training": {"min": 1}},
+      "env": {"HF_HUB_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1", "TOKENIZERS_PARALLELISM": "false"},
+      "prime": true,
+      "timeout_s": 600
+    }
+  ]
+}

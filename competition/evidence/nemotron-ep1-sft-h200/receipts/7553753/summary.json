@@ -1,0 +1,45 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "212dcb17e3fc5f2344d639a5ec072f122c895c37"
+  },
+  "status": "pass",
+  "attempts": 9,
+  "parity": {},
+  "workloads": {
+    "nemotron-lightning-native-lora-1024x105": {
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.1990931353428933,
+        "2": 1.1983888277610857,
+        "3": 1.1985039709184562
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.1985039709184562,
+        "mad": 0.00011514315737048975,
+        "min": 1.1983888277610857,
+        "p95": 1.1990342189004495,
+        "max": 1.1990931353428933
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 9410.672484503277,
+        "mad": 2.124519416538533,
+        "min": 9408.547965086738,
+        "p95": 9413.581336415922,
+        "max": 9413.904542183995
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 11281.518028962637,
+        "mad": 0.20724951721967955,
+        "min": 11278.72834169023,
+        "p95": 11281.704553528134,
+        "max": 11281.725278479857
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "scope": "Native 1K H200 LoRA at the intermittently fitting common batch",
+  "fit_search": {
+    "baseline": {
+      "largest_observed_fitting_batch": 106,
+      "peak_allocated_gib": 129.05396604537964,
+      "explicit_cuda_oom_at": 107
+    },
+    "candidate": {
+      "largest_observed_fitting_batch": 116,
+      "peak_allocated_gib": 128.95343208312988,
+      "explicit_cuda_oom_at": 117
+    }
+  },
+  "completed": {
+    "baseline": [
+      1,
+      3
+    ],
+    "candidate": [
+      1,
+      2,
+      3
+    ]
+  },
+  "failures": [
+    {
+      "block": 2,
+      "arm": "baseline",
+      "outcome": "Explicit CUDA OOM",
+      "requested_gib": 1.66,
+      "free_gib": 1.4,
+      "reserved_unallocated_gib": 10.31
+    }
+  ],
+  "completed_pairs": [
+    {
+      "block": 1,
+      "throughput_ratio": 1.200102421713049,
+      "peak_allocated_gib": [
+        129.05376768112183,
+        122.91715002059937
+      ]
+    },
+    {
+      "block": 3,
+      "throughput_ratio": 1.1981659767436488,
+      "peak_allocated_gib": [
+        129.05555295944214,
+        122.92011022567749
+      ]
+    }
+  ],
+  "exact_fields_across_all_successful_launches": [
+    "batch_digests",
+    "layout_digests",
+    "tokens_per_step_list",
+    "samples_per_step_list",
+    "canonical_sha256",
+    "semantic_config_sha256",
+    "order_verification",
+    "data_verification",
+    "batch",
+    "num_steps",
+    "stepped_parameters",
+    "parameter_steps"
+  ],
+  "loss_checks": {
+    "step1": {
+      "head": [
+        1.3342386484146118,
+        1.3342386484146118,
+        1.3342386484146118
+      ],
+      "band": [
+        1.3201283240318298,
+        1.34679758310318
+      ],
+      "outside": [],
+      "pass": true
+    },
+    "stepwise": [
+      {
+        "pass": true,
+        "outside": []
+      },
+      {
+        "pass": true,
+        "outside": []
+      },
+      {
+        "pass": true,
+        "outside": []
+      }
+    ]
+  },
+  "missing_mean_loss_check": "Three completed stock repeats are required.",
+  "qualified": false
+}
