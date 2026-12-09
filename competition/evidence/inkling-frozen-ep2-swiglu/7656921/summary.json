@@ -1,0 +1,143 @@
+{
+  "commits": {
+    "baseline": "c76c18701b78b52f22b845b14cdab96145c71b61",
+    "candidate": "537bf753f2aaa220b57a7eab1fb9a6c0eaa9724d"
+  },
+  "status": "pass",
+  "attempts": 19,
+  "parity": {},
+  "workloads": {
+    "inkling-production-ep2-swiglu-2048x6": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.1377913156207569,
+        "2": 1.1364049696897,
+        "3": 1.136063617571844
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.1364049696897,
+        "mad": 0.00034135211785613073,
+        "min": 1.136063617571844,
+        "p95": 1.1376526810276513,
+        "max": 1.1377913156207569
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 2293.067071407236,
+        "mad": 0.7482863029185864,
+        "min": 2292.3187851043176,
+        "p95": 2294.690628205074,
+        "max": 2294.871023404834
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 2607.1194767100956,
+        "mad": 1.0609296159209407,
+        "min": 2605.8528157789897,
+        "p95": 2608.0743133644246,
+        "max": 2608.1804063260165
+      }
+    },
+    "inkling-production-ep2-swiglu-2048x6-audit": {
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      }
+    },
+    "inkling-production-ep2-swiglu-8192x1": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.132026778672543,
+        "2": 1.132534275403294,
+        "3": 1.1320361902932552
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.1320361902932552,
+        "mad": 9.411620712107549e-06,
+        "min": 1.132026778672543,
+        "p95": 1.1324844668922902,
+        "max": 1.132534275403294
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 2210.998819904127,
+        "mad": 1.8404513611963011,
+        "min": 2207.9139837703347,
+        "p95": 2212.6552261292036,
+        "max": 2212.839271265323
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 2504.0319464176587,
+        "mad": 0.9613655529228708,
+        "min": 2499.438534682574,
+        "p95": 2504.8971754152894,
+        "max": 2504.9933119705815
+      }
+    },
+    "inkling-production-ep2-swiglu-8192x1-audit": {
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      }
+    }
+  }
+}

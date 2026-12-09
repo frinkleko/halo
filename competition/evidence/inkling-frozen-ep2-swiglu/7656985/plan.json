@@ -1,0 +1,115 @@
+{
+  "kind": "Inkling production EP2 SwiGLU dispatch and source gates",
+  "description": "Rerun the frozen-loader CPU suite with CUDA hidden after the initial run compared GPU tensors with CPU fixtures. Reuse the same-SHA conventions and dispatch-test passes from the first job. Run the real GPU loader and production dispatch witness on two H100s.",
+  "blocks": 1,
+  "prepare": [
+    {
+      "name": "candidate-source-and-frozen-loader-gates",
+      "argv": [
+        "bash",
+        "-c",
+        "cd /pilot/arms/candidate && export PYTHONPATH=$PWD && CUDA_VISIBLE_DEVICES= python -m pytest -q -m cpu tests/cpu/parallelism/test_lazy_load_inkling2_frozen.py && torchrun --standalone --nproc_per_node=2 tests/gpu/parallelism/ep/test_lazy_load_inkling2_frozen.py --family inkling2_loop"
+      ],
+      "parser": "exit",
+      "timeout_s": 1200
+    },
+    {
+      "name": "inkling-body-canonical-2048",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "2048"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-production-ep2-swiglu-witness",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "8",
+        "--sequence",
+        "2048",
+        "--batch",
+        "6",
+        "--head-mode",
+        "native"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 600,
+      "arm_overrides": {
+        "candidate": {
+          "append_argv": [
+            "--require-production-fused"
+          ]
+        }
+      },
+      "bounds": {
+        "fit_receipt": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "inkling-production-ep2-swiglu-witness-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "1",
+        "--workload",
+        "inkling-production-ep2-swiglu-witness"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  ]
+}

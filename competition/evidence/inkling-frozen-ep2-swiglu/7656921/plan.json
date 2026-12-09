@@ -1,0 +1,160 @@
+{
+  "kind": "Inkling production EP2 fused activation qualification",
+  "description": "Native production versus production, 2K\u00d76 and 8K\u00d71 on one dual-H100 allocation. Both arms use the row-tiled decoder and native head. Three 25-update exact pairs per point. Retry after the first allocation failed CUDA preflight before either arm started.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "inkling-body-canonical-2048",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "2048"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "inkling-body-canonical-8192",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "8192"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-production-ep2-swiglu-2048x6",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "25",
+        "--timing",
+        "--sequence",
+        "2048",
+        "--batch",
+        "6",
+        "--head-mode",
+        "native"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 600
+    },
+    {
+      "name": "inkling-production-ep2-swiglu-2048x6-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-production-ep2-swiglu-2048x6"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    },
+    {
+      "name": "inkling-production-ep2-swiglu-8192x1",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "25",
+        "--timing",
+        "--sequence",
+        "8192",
+        "--batch",
+        "1",
+        "--head-mode",
+        "native"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 600
+    },
+    {
+      "name": "inkling-production-ep2-swiglu-8192x1-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-production-ep2-swiglu-8192x1"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    }
+  ]
+}

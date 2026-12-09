@@ -8,15 +8,15 @@
 
 ## Change
 
-Inkling Mini's frozen NVFP4 and MXFP8 down projections are 1,152 columns wide. The fused Triton decoder now handles those projections with 128-column tiles and groups several rows into one thread block on Hopper. Each row still uses its own scale and produces the same BF16 bits.
+The Hopper decoder groups rows from the frozen NVFP4 and MXFP8 banks and keeps each row's original scale. The packed expert activation fuses Mini's softcapped SwiGLU and replays its factors in backward during EP2 checkpointed training.
 
 ## Result
 
-On two H100s, native-head quantized EP2 SFT measured **1.68446×** geometric mean of paired medians over seven fitting shapes, with three pairs of 25 updates at each point. All 21 pairs matched training traces and the first gradients and updated parameters on both ranks. The largest fitting batches used **73.09 GiB** of peak allocated memory in both arms. Both arms ran out of memory at 16K×1 and 32K×1 in three attempts per arm. A separate 1K×1 proof matched 200 updates. [Whole matrix](evidence/inkling-frozen-bank-row-tiles/production-matrix.json) · [Fit audit](evidence/inkling-frozen-bank-row-tiles/7634948/fit-audit.json) · [200-update proof](evidence/inkling-frozen-bank-row-tiles/7635798/1024x1-audit.json)
+The candidate passes an exact two-rank training witness and the paired comparison against the previous decoder on two shapes. The full comparison of the combined source against the competition base is in progress. [Incremental and correctness evidence](evidence/inkling-frozen-ep2-swiglu/README.md)
 
 ## Reproduce
 
-Stage the benchmark assets outside both clean checkouts and set `INKLING_BENCHMARK_DIR` to that directory. Run in the released Halo Hopper image on one node with two H100s and a writable node-local `HALO_DATA_ROOT`. The 4K×1 command prepares a separate dataset, model and compiler cache per launch. Stock and candidate took **209.41** and **187.93** seconds. [Benchmark assets](evidence/inkling-quantized-ep2-h100) · [Cold check](evidence/inkling-frozen-bank-row-tiles/7634308/paired-exactness.json)
+Stage the benchmark assets outside both clean checkouts and set `INKLING_BENCHMARK_DIR` to that directory. Run in the released Halo Hopper image with two H100s on one node and a writable node-local `HALO_DATA_ROOT`. The command measures 4K batch one and prepares its own data, model and compiler caches. [Benchmark assets](evidence/inkling-quantized-ep2-h100)
 
 ```bash
 bash "${INKLING_BENCHMARK_DIR:?stage the benchmark assets}/inkling-ep2-reproduce.sh" \
