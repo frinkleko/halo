@@ -96,6 +96,7 @@ def test_fused_softcap_follows_the_training_checkpoint_scope(monkeypatch):
     )
     layer = EPInkling2LoopMoELayer.__new__(EPInkling2LoopMoELayer)
     torch.nn.Module.__init__(layer)
+    layer.ep_size = 2
     layer.act_fn = activation
     layer._fused_glu_mul = activation.forward
     packed = torch.zeros(3, 2304, dtype=torch.bfloat16)
@@ -123,6 +124,11 @@ def test_fused_softcap_follows_the_training_checkpoint_scope(monkeypatch):
     with activation.gate_softcap.register_forward_hook(lambda *_: None), RecomputeScope():
         torch.testing.assert_close(layer._glu_combine_packed(packed), eager)
     assert calls == [False, True]
+
+    layer.ep_size = 1
+    layer._lowp = None
+    layer._glu_combine_packed(packed)
+    assert calls == [False, True, True]
 
 
 def test_the_message_residual_matches_upstreams_attention():

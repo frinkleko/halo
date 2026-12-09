@@ -58,7 +58,7 @@ class EPInkling2LoopMoELayer(EPInkling2MoELayer):
     _fused_loop_swiglu_device: torch.device | None = None
 
     def _warm_expert_kernels(self, device: torch.device, dtype: torch.dtype, hidden: int, top_k: int) -> None:
-        fuse = not self._expert_kernels_warmed and self._supports_frozen_loop_swiglu(device, dtype)
+        fuse = not self._expert_kernels_warmed and self._supports_loop_swiglu(device, dtype)
         if fuse:
             with (
                 torch.inference_mode(False),
@@ -82,18 +82,29 @@ class EPInkling2LoopMoELayer(EPInkling2MoELayer):
             and getattr(self, "_hf_hook", None) is None
         ):
             # The original pass of a reentrant training checkpoint runs under no_grad.
-            scope = active_recompute_scope()
-            if scope is not None and scope.grad_enabled and self._has_native_loop_swiglu(gate_up.shape[1] // 2):
+            scope = None if self.ep_size == 1 else active_recompute_scope()
+            applies = (
+                (self._lowp is None or not self._lowp.enabled)
+                if self.ep_size == 1
+                else scope is not None and scope.grad_enabled
+            )
+            if applies and self._has_native_loop_swiglu(gate_up.shape[1] // 2):
                 return InklingSoftcapSwiGLU.apply(gate_up)
         return super()._glu_combine_packed(gate_up)
 
-    def _supports_frozen_loop_swiglu(self, device: torch.device, dtype: torch.dtype) -> bool:
+    def _supports_loop_swiglu(self, device: torch.device, dtype: torch.dtype) -> bool:
+        layout = (
+            self.ep_size == 2
+            if self.has_frozen_banks
+            else self.ep_size == 1 and (self._lowp is None or not self._lowp.enabled)
+        )
         return (
             fused_glu_enabled()
-            and launcher_global_world_size() == self.ep_size == 2
+            and layout
+            and launcher_global_world_size() == self.ep_size
             and self.expert_tp_size == 1
-            and self.has_frozen_banks
             and self._use_grouped_mm
+            and self._stores_fused_glu
             and getattr(self, "_hf_hook", None) is None
             and device.type == "cuda"
             and dtype == torch.bfloat16
