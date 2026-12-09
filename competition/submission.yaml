@@ -54,7 +54,7 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "bash -c 'PYTHONPATH=\"$PWD\" CUDA_DEVICE_MAX_CONNECTIONS=1 torchrun --standalone --nproc-per-node=2 \"$MISTRAL_LOAD_PROBE\" load \"$(mktemp)\" \"$MISTRAL_LOAD_CHECKPOINT\"'"
+  command: 'bash "$MISTRAL_REPLAY_SCRIPT" --measure "$MISTRAL_REPLAY_STATE"'
   config: ""        # path of the configuration it uses, if any
   gpus: 2
   hardware: "H200"
@@ -160,7 +160,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: ["competition/evidence/mistral-native-fp8-ep2"]
 agents: [{name: "Codex", model: "GPT-6"}]
 notes: "Median paired load speedup 1.8000x. The independent three-pair confirmation was 1.7002x with exact full parameter digests on both ranks. A separate three-pair first-output run measured 2.13157x with identical logit digests. The median paired time to a first SFT update on staged checkpoints was 1.7244x, with arm medians 104.25 and 61.75 seconds and exact adapter gradient and update digests in deterministic EP2. In three independent ten-update pairs from staged checkpoints, the trainer process measured 1.5283x (arm medians 124.22 and 81.41 seconds), steady throughput 1.0021x, and the recorded training traces matched."
-limitations: "Load-only custom benchmark on two H200s. The shared four-launch cold reproduction took 28 minutes 50 seconds including the one-time download and stock conversion. The equivalent earlier cold reproduction took 29 minutes. The evidence directory contains the shared staging helper for both checkouts."
+limitations: "Load-only custom benchmark on two H200s. The shared four-launch cold reproduction took 28 minutes 50 seconds including the one-time download and stock conversion on a node with 32 host CPUs and 180 GiB of RAM. The per-checkout command uses the same probe after staging both inputs. The evidence directory contains the shared helper and both historical cold receipts."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

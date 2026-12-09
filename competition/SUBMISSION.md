@@ -7,7 +7,7 @@
 
 ## Change
 
-Read the Mistral static FP8 weights and inverse scales in the same expert range. Decode each bank directly into its BF16 destination without staging an FP32 bank.
+Read the Mistral static FP8 weights and inverse scales in the same expert range. Decode each bank directly into its BF16 destination without staging an FP32 bank. The public proposal described native rank-local decoding. [Halo issue #282](https://github.com/whitecircle/halo/issues/282)
 
 ## Result
 
@@ -23,12 +23,12 @@ Three independent ten-update pairs measured a **1.5283×** trainer-process speed
 
 ## Reproduction
 
-In the Hopper image, stage the benchmark script at a path outside both checkouts. Download the shards named by the pinned public index once and prepare the stock BF16 source with Halo's offline converter. Set `MISTRAL_LOAD_PROBE` to the staged script and `MISTRAL_LOAD_CHECKPOINT` to the BF16 directory on stock or the FP8 directory on the candidate. The full clean-cache run reproduced four loads in **29 minutes**, including setup and conversion. [Clean-cache plan and receipts](evidence/mistral-native-fp8-ep2/reproduction)
+Use the Halo 1.3.0 Hopper image on one node with two H200s, 32 host CPUs, 180 GiB host RAM and 450 GiB free on node-local scratch. Stage both checkpoint formats once, then run the manifest's command from each clean checkout. The helper selects the format from the checked-out commit. [Replay commands](evidence/mistral-native-fp8-ep2/reproduction/README.md)
 
-The helper runs the same download, stock conversion and four-load order on two H200s. It completed in **28 minutes 50 seconds** from fresh scratch. Mount both clean checkouts and an absolute node-local scratch directory with at least 450 GiB free. [Shared command receipt](evidence/mistral-native-fp8-ep2/reproduction/confirm-7590581/reproduction-audit.json)
+The shared four-launch cold proof completed in **28 minutes 50 seconds** from fresh scratch, including the public download and stock BF16 conversion. The earlier expanded cold proof finished in **29 minutes**. [Shared command receipt](evidence/mistral-native-fp8-ep2/reproduction/confirm-7590581/reproduction-audit.json) · [Earlier receipt](evidence/mistral-native-fp8-ep2/reproduction)
 
 ```bash
-bash competition/evidence/mistral-native-fp8-ep2/reproduction/reproduce.sh "$STOCK_CHECKOUT" "$PWD" "$HALO_SCRATCH"
+bash "$MISTRAL_REPLAY_SCRIPT" --measure "$MISTRAL_REPLAY_STATE"
 ```
 
 ## Acknowledgment
