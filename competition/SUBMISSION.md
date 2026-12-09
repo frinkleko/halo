@@ -5,6 +5,7 @@
 - Category `tokenization`
 - Reference row `gpt-oss-20b-tokenization-cpu16`
 - Team lead @frinkleko
+- Planned public branch `opt-gpt-oss/tokenization-and-weight-sync`
 
 ## Change
 
