@@ -1,0 +1,32 @@
+{
+  "description": "Fresh node-local staging of the pinned public Mistral Small 4 119B release and the baseline's BF16 conversion. Run the submission's literal per-checkout load command twice on each clean tree in stock/head/head/stock order. Report the combined wall time separately from each in-process load metric.",
+  "kind": "Full checkpoint load cold reproducibility",
+  "blocks": 2,
+  "prepare": [
+    {
+      "name": "mistral-stage-cold-replay-inputs",
+      "argv": [
+        "bash", "/assets/mistral-replay-contract.sh", "prepare",
+        "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+        "210baf9610caf8cbf1f318881fee288bc0fb0d7d",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 2200
+    }
+  ],
+  "workloads": [
+    {
+      "name": "mistral-manifest-load-cold-replay",
+      "argv": ["bash", "/assets/mistral-replay-contract.sh", "measure", "${RESULT_DIR}/metrics.json"],
+      "parser": "json",
+      "metric": "max_rank_seconds",
+      "direction": "lower",
+      "timeout_s": 180,
+      "arm_overrides": {
+        "baseline": {"append_argv": ["baseline"]},
+        "candidate": {"append_argv": ["candidate"]}
+      }
+    }
+  ]
+}

@@ -25,3 +25,5 @@ For the full cold proof, run the helper directly from the submission directory. 
 ```bash
 bash "$MISTRAL_REPLAY_SCRIPT" "$STOCK_CHECKOUT" "$CANDIDATE_CHECKOUT" "$HALO_SCRATCH"
 ```
+
+The literal manifest command ran twice per clean checkout in the released image on two H200s. The first pair took 58.84 s and 32.25 s inside the loader. The second pair took 51.60 s and 24.60 s. Each rank's tokenizer digest matched every run. Staging and four commands took 23m57.41s, with 24m35s including allocation setup. The earlier run on a different node took 28m50s through the same stages. The submitted 1.8000× comes from the original three-pair comparison. [Literal command audit](confirm-7658517/reproduction-contract-audit.json) · [Primary score](../summary.json)

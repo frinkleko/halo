@@ -1,0 +1,62 @@
+{
+  "job": "7658517",
+  "source_pins": {
+    "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "210baf9610caf8cbf1f318881fee288bc0fb0d7d",
+    "image_format": "sif"
+  },
+  "checkpoint": {
+    "id": "mistralai/Mistral-Small-4-119B-2603",
+    "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+    "seconds": 221.01390603592154,
+    "checkpoint_bytes": 120922973936,
+    "metadata_sha256": {
+      "config.json": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+      "model.safetensors.index.json": "30f9eae8bd2738cad0cd3bd4f7db8e3aac177f2b644bba0ff35a46a15efc8f39"
+    },
+    "indexed_only": true,
+    "prepare_command_wall_seconds": 1163
+  },
+  "prepare_runner_wall_s": 1163.8456086040242,
+  "load_commands": [
+    {
+      "arm": "baseline",
+      "block": 1,
+      "input_format": "bf16",
+      "command_wall_s": 86.72239471005742,
+      "load_s": 58.83701239794027
+    },
+    {
+      "arm": "candidate",
+      "block": 1,
+      "input_format": "fp8",
+      "command_wall_s": 57.134877481963485,
+      "load_s": 32.25275565497577
+    },
+    {
+      "arm": "candidate",
+      "block": 2,
+      "input_format": "fp8",
+      "command_wall_s": 51.77723868994508,
+      "load_s": 24.59835215297062
+    },
+    {
+      "arm": "baseline",
+      "block": 2,
+      "input_format": "bf16",
+      "command_wall_s": 77.91730754706077,
+      "load_s": 51.59660215396434
+    }
+  ],
+  "cold_prepare_through_four_loads_wall_s": 1437.41,
+  "allocation_wall_s": 1475,
+  "replay_budget_remaining_s": 362.5899999999999,
+  "allocation_budget_remaining_s": 325,
+  "two_pair_cold_speedups": [
+    1.8242476093314288,
+    2.097563358435507
+  ],
+  "two_pair_cold_median": 1.9609054838834679,
+  "tokenizer_sha256": "c78bdb1b52bc213ded00b9643e89e9d79f047bf02b21a46f8361aee4c4cbc66e"
+}

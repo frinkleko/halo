@@ -1,0 +1,5 @@
+cluster=ice-slurm
+job_id=7658517
+nodes=1
+cpus_per_task=32
+memory_per_node=184320

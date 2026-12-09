@@ -25,7 +25,7 @@ Three independent ten-update pairs measured a **1.5283×** trainer-process speed
 
 Use the Halo 1.3.0 Hopper image on one node with two H200s, 32 host CPUs, 180 GiB host RAM and 450 GiB free on node-local scratch. Stage both checkpoint formats once, then run the manifest's command from each clean checkout. The helper selects the format from the checked-out commit. [Replay commands](evidence/mistral-native-fp8-ep2/reproduction/README.md)
 
-The shared four-launch cold proof completed in **28 minutes 50 seconds** from fresh scratch, including the public download and stock BF16 conversion. The earlier expanded cold proof finished in **29 minutes**. [Shared command receipt](evidence/mistral-native-fp8-ep2/reproduction/confirm-7590581/reproduction-audit.json) · [Earlier receipt](evidence/mistral-native-fp8-ep2/reproduction)
+The literal command passed a four-launch cold replay with one public download and one stock BF16 conversion. It took **23m57.41s** through the last load and **24m35s** including allocation setup. The earlier shared cold proof took **28m50s**. [Literal command receipt](evidence/mistral-native-fp8-ep2/reproduction/confirm-7658517/reproduction-contract-audit.json) · [Earlier shared receipt](evidence/mistral-native-fp8-ep2/reproduction/confirm-7590581/reproduction-audit.json)
 
 ```bash
 bash "$MISTRAL_REPLAY_SCRIPT" --measure "$MISTRAL_REPLAY_STATE"
