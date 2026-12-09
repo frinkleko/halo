@@ -25,6 +25,7 @@ from halo.distributed.expert_parallel.families.roster import MOE_LAYER_MAP, froz
 from halo.distributed.expert_parallel.parallelize import apply_ep_layers
 from halo.distributed.pipeline_parallel.model_rules import reject_unsupported_pp_structure
 from halo.distributed.tensor_parallel.parallelize_attention import reject_unshardable_tp_model
+from halo.kernels.inkling_softcap_swiglu import InklingSoftcapSwiGLU
 from halo.model_loading.lazy_safetensors.conversion import MergeMessageQueries
 from halo.models.attention.layout import attention_layout, attention_layout_from_config
 from halo.models.families.inkling2 import (
@@ -35,6 +36,7 @@ from halo.models.families.inkling2 import (
     _router_forward,
     apply_inkling2_patches,
 )
+from halo.models.gradient_checkpointing import RecomputeScope
 from halo.models.introspection.loops import layer_passes, parameter_calls
 from halo.models.moe.family_specs import INKLING2, INKLING2_LOOP, find_moe_family_spec
 from halo.models.mtp.spec import require_mtp_head_spec
@@ -86,6 +88,41 @@ def test_the_patches_reach_minis_copies():
     assert loop_modeling.Inkling2LoopBlockAttentionResidual.forward is _block_attention_residual_forward
     assert loop_modeling.Inkling2LoopMessageAttentionResidual.forward is _message_attention_residual_forward
     assert loop_modeling.get_relative_distance is not UPSTREAM_LOOP_GET_RELATIVE_DISTANCE
+
+
+def test_fused_softcap_follows_the_training_checkpoint_scope(monkeypatch):
+    activation = loop_modeling.Inkling2LoopSoftcappedSwiGLU(
+        loop_modeling.Inkling2LoopTextConfig(mlp_gate_softcap=4.0, mlp_up_softcap=25.0)
+    )
+    layer = EPInkling2LoopMoELayer.__new__(EPInkling2LoopMoELayer)
+    torch.nn.Module.__init__(layer)
+    layer.act_fn = activation
+    layer._fused_glu_mul = activation.forward
+    packed = torch.zeros(3, 2304, dtype=torch.bfloat16)
+    # Stand in for a warmed device without launching a CUDA kernel in the CPU tier.
+    layer._fused_loop_swiglu_device = packed.device
+    eager = activation(*packed.chunk(2, dim=-1))
+    calls = []
+
+    def fused(projected):
+        calls.append(torch.is_grad_enabled())
+        return projected[:, :1152]
+
+    monkeypatch.setattr(InklingSoftcapSwiGLU, "apply", staticmethod(fused))
+    scope = RecomputeScope()
+    with scope, torch.no_grad():
+        layer._glu_combine_packed(packed)
+    with scope:
+        layer._glu_combine_packed(packed)
+    assert calls == [False, True]
+
+    with torch.no_grad(), RecomputeScope():
+        torch.testing.assert_close(layer._glu_combine_packed(packed), eager)
+    with RecomputeScope():
+        torch.testing.assert_close(layer._glu_combine_packed(packed.T.contiguous().T), eager)
+    with activation.gate_softcap.register_forward_hook(lambda *_: None), RecomputeScope():
+        torch.testing.assert_close(layer._glu_combine_packed(packed), eager)
+    assert calls == [False, True]
 
 
 def test_the_message_residual_matches_upstreams_attention():

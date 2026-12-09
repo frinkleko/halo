@@ -6,10 +6,21 @@ from __future__ import annotations
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from transformers.models.inkling2_loop.modeling_inkling2_loop import Inkling2LoopSoftcappedSwiGLU
 
 from halo.distributed.expert_parallel.moe_layer.frozen_banks import EPFrozenBankMixin
 from halo.distributed.expert_parallel.moe_layer.shared_experts_layer import EPGroupLimitedMoELayerBase
+from halo.kernels.fused_glu import fused_glu_enabled
+from halo.kernels.inkling_softcap_swiglu import (
+    InklingSoftcapSwiGLU,
+    supports_inkling_softcap_swiglu,
+    warm_inkling_softcap_swiglu,
+)
+from halo.models.gradient_checkpointing import active_recompute_scope
 from halo.models.moe.family_specs import INKLING2, INKLING2_LOOP
+from halo.runtime.ranks import launcher_global_world_size
+
+_NATIVE_LOOP_SWIGLU_FORWARD = Inkling2LoopSoftcappedSwiGLU.forward
 
 
 class EPInkling2MoELayer(EPFrozenBankMixin, EPGroupLimitedMoELayerBase):
@@ -44,3 +55,63 @@ class EPInkling2LoopMoELayer(EPInkling2MoELayer):
 
     HF_MODULE_NAMES = ("Inkling2LoopSparseMoeBlock",)
     FAMILY = INKLING2_LOOP
+    _fused_loop_swiglu_device: torch.device | None = None
+
+    def _warm_expert_kernels(self, device: torch.device, dtype: torch.dtype, hidden: int, top_k: int) -> None:
+        fuse = not self._expert_kernels_warmed and self._supports_frozen_loop_swiglu(device, dtype)
+        if fuse:
+            with (
+                torch.inference_mode(False),
+                torch.enable_grad(),
+                torch.autograd.graph.saved_tensors_hooks(lambda value: value, lambda value: value),
+            ):
+                warm_inkling_softcap_swiglu(device)
+        super()._warm_expert_kernels(device, dtype, hidden, top_k)
+        if fuse:
+            self._fused_loop_swiglu_device = device
+
+    def _glu_combine_packed(self, gate_up: torch.Tensor) -> torch.Tensor:
+        if (
+            self.training
+            and self._fused_loop_swiglu_device == gate_up.device
+            and gate_up.dtype == torch.bfloat16
+            and gate_up.ndim == 2
+            and gate_up.shape[0] > 0
+            and gate_up.shape[1] % 2 == 0
+            and gate_up.is_contiguous()
+            and getattr(self, "_hf_hook", None) is None
+        ):
+            # The original pass of a reentrant training checkpoint runs under no_grad.
+            scope = active_recompute_scope()
+            if scope is not None and scope.grad_enabled and self._has_native_loop_swiglu(gate_up.shape[1] // 2):
+                return InklingSoftcapSwiGLU.apply(gate_up)
+        return super()._glu_combine_packed(gate_up)
+
+    def _supports_frozen_loop_swiglu(self, device: torch.device, dtype: torch.dtype) -> bool:
+        return (
+            fused_glu_enabled()
+            and launcher_global_world_size() == self.ep_size == 2
+            and self.expert_tp_size == 1
+            and self.has_frozen_banks
+            and self._use_grouped_mm
+            and getattr(self, "_hf_hook", None) is None
+            and device.type == "cuda"
+            and dtype == torch.bfloat16
+            and torch.__version__.split("+", 1)[0] == "2.11.0"
+            and torch.cuda.get_device_capability(device) == (9, 0)
+            and self._has_native_loop_swiglu(self._expert_intermediate_width())
+        )
+
+    def _has_native_loop_swiglu(self, width: int) -> bool:
+        activation = self.act_fn
+        return (
+            type(activation) is Inkling2LoopSoftcappedSwiGLU
+            and getattr(self._fused_glu_mul, "__func__", None) is _NATIVE_LOOP_SWIGLU_FORWARD
+            and supports_inkling_softcap_swiglu(width, activation.gate_softcap.softcap, activation.up_softcap.softcap)
+            and all(
+                not (
+                    part._forward_pre_hooks or part._forward_hooks or part._backward_hooks or part._backward_pre_hooks
+                )
+                for part in activation.modules()
+            )
+        )
