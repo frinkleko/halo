@@ -16,7 +16,7 @@ The combined source measured **1.87783×** steady SFT throughput on two H100s ac
 
 ## Reproduce
 
-Stage the assets outside both checkouts and run the same command from each clean checkout in the released Halo Hopper image. On one node with two H100s, the four independent cold 4K×1 launches took **787.7 seconds** in total. The command prepares its own canonical data, model and compiler caches. [Benchmark assets](evidence/inkling-quantized-ep2-h100) · [Cold replay](evidence/inkling-frozen-ep2-swiglu/7657359/paired-exactness.json)
+Stage `inkling-ep2-reproduce.sh` and `inkling-frozen-bank-routing.py` outside both checkouts. Run the same command from each clean checkout in the released Halo Hopper image. The harness renders frozen EP2 settings over the pinned single-GPU recipe. On one node with two H100s, the four independent cold 4K×1 launches took **787.7 seconds** in total. The command prepares its own canonical data, model and compiler caches. [Benchmark assets](evidence/inkling-quantized-ep2-h100) · [Cold replay](evidence/inkling-frozen-ep2-swiglu/7657359/paired-exactness.json) · [Rendered configuration](evidence/inkling-frozen-ep2-swiglu/resolved-4096x1.yaml)
 
 ```bash
 bash "${INKLING_BENCHMARK_DIR:?stage the benchmark assets}/inkling-ep2-reproduce.sh" \

@@ -56,7 +56,7 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 run:
   command: bash "${INKLING_BENCHMARK_DIR:?stage the benchmark assets}/inkling-ep2-reproduce.sh"
     "$(mktemp -d "${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/inkling-results-XXXXXXXX")"
-  config: scripts/benchmarks/reference/configs/inkling2-mini-sft-lora-1gpu.yaml
+  config: competition/evidence/inkling-frozen-ep2-swiglu/resolved-4096x1.yaml
   gpus: 2
   hardware: H100
   minutes: 3.50
