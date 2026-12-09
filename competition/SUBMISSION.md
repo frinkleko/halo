@@ -12,11 +12,11 @@ The Hopper decoder groups rows from the frozen NVFP4 and MXFP8 banks and keeps e
 
 ## Result
 
-The candidate passes an exact two-rank training witness and the paired comparison against the previous decoder on two shapes. The full comparison of the combined source against the competition base is in progress. [Incremental and correctness evidence](evidence/inkling-frozen-ep2-swiglu/README.md)
+The combined source measured **1.87783×** steady SFT throughput on two H100s across the seven shared fitting shapes. All 21 pairs of 25 updates matched the training trace and the first gradients and parameter updates on both ranks. Both arms peaked at **73.09 GiB** at the largest fitting batch and ran out of memory at 16K×1 and 32K×1. An independent 1K×1 pair matched **200 updates**. [Combined matrix](evidence/inkling-frozen-ep2-swiglu/production-matrix.json) · [Supporting evidence](evidence/inkling-frozen-ep2-swiglu/README.md)
 
 ## Reproduce
 
-Stage the benchmark assets outside both clean checkouts and set `INKLING_BENCHMARK_DIR` to that directory. Run in the released Halo Hopper image with two H100s on one node and a writable node-local `HALO_DATA_ROOT`. The command measures 4K batch one and prepares its own data, model and compiler caches. [Benchmark assets](evidence/inkling-quantized-ep2-h100)
+Stage the assets outside both checkouts and run the same command from each clean checkout in the released Halo Hopper image. On one node with two H100s, the four independent cold 4K×1 launches took **787.7 seconds** in total. The command prepares its own canonical data, model and compiler caches. [Benchmark assets](evidence/inkling-quantized-ep2-h100) · [Cold replay](evidence/inkling-frozen-ep2-swiglu/7657359/paired-exactness.json)
 
 ```bash
 bash "${INKLING_BENCHMARK_DIR:?stage the benchmark assets}/inkling-ep2-reproduce.sh" \

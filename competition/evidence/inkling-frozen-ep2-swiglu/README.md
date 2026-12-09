@@ -15,4 +15,10 @@ Both arms trained the same pinned UltraChat batches for 25 updates, with a nativ
 
 An independent eight-step pair matched the full training records. The production witness registered 384 fused forward calls, 384 recomputes and 384 backwards on each rank. The CPU dispatch test and conventions passed. The loader suite passed with CUDA hidden for its CPU fixtures, and the separate two-rank GPU loader passed ten checks. [Dispatch counters](7656985/dispatch-counters.json) · [Exactness](7656985/witness-audit.json) · [Gate logs](7656985/launches.tar.gz)
 
-The `1.68446×` matrix in the [decoder evidence](../inkling-frozen-bank-row-tiles/production-matrix.json) refers to the earlier decoder-only source against `db5cca3f2`. The combined source is undergoing the full comparison to that commit.
+## Full comparison to the competition base
+
+Against `db5cca3f2`, the two-H100 comparison gains **1.87783×** across seven shared fitting shapes using the reference kit's noise rule. All 21 pairs are exact. Both sides exceed memory at each of the six next-fit points, including 16K and 32K at batch one. [Complete matrix](production-matrix.json) · [Fit audit](7657331/fit-audit.json)
+
+Four clean 4K×1 launches took **787.7 seconds** including data and model preparation for each launch. Two separately measured 200-step runs at 1K×1 matched all training records and the full first-step gradient and parameter digests. The same production source on two H200s at 16K×1 gained **1.31670×** across three exact pairs at **93.16 GiB** allocated in both arms. [Cold audit](7657359/paired-exactness.json) · [200-update audit](7657338/inkling-body-1024x1-audit.json) · [H200 audit](7657711/inkling-body-16384x1-audit.json)
+
+The first batch-one allocation timed out with a GPU at 345 MHz and up to 93°C under load. The reported batch-one results come from two healthy repeat allocations, with both GPUs at 1,980 MHz median under load and at most 56°C. The original completed timings and timeout remain archived. [Failed allocation](7657318/launches.tar.gz) · [Decoder-only matrix](../inkling-frozen-bank-row-tiles/production-matrix.json)
