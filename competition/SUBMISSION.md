@@ -4,6 +4,7 @@
 - Model `mistralai/Mistral-Small-4-119B-2603`
 - Category `weight-sync`
 - Team lead @frinkleko
+- Planned public branch `opt-mistral/native-static-fp8`
 
 ## Change
 
