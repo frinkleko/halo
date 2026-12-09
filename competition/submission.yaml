@@ -163,7 +163,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["competition/evidence/gemma-data-processing-h100"]
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+agents: [{name: "Codex", model: "GPT-6"}]
 notes: ""           # free form: anything else the judges should know
 limitations: "Benchmarks the packed raw-text data preparation stage on 16 host CPU cores. The H100 is the host type."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
