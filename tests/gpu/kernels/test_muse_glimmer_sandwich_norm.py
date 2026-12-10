@@ -51,23 +51,28 @@ def _exercise_exact_pair(device, width):
         torch.testing.assert_close(a, b, atol=0, rtol=0)
 
 
-def _exercise_exact_tail(device, width):
+def _exercise_exact_norm(device, width, add_residual):
     torch.manual_seed(71511)
     norm = MuseGlimmerTextCenteredRMSNorm(width).to(device=device, dtype=torch.bfloat16).requires_grad_(False)
     norm.weight.copy_(torch.randn_like(norm.weight) * 0.17)
     values, residual = (
         torch.randn((142, width), dtype=torch.bfloat16, device=device, requires_grad=True) for _ in range(2)
     )
-    expected = residual + norm(values)
-    actual = muse_glimmer.frozen_residual_norm(values, residual, norm.weight, norm.eps)
+    if add_residual:
+        expected = residual + norm(values)
+        actual = muse_glimmer.frozen_residual_norm(values, residual, norm.weight, norm.eps)
+    else:
+        expected = norm(values)
+        actual = muse_glimmer.frozen_centered_norm(values, norm.weight, norm.eps)
+    inputs = (values, residual) if add_residual else (values,)
     dy = (values.detach().float() / (1.0 + norm.weight.float())).bfloat16()
-    expected_grads = torch.autograd.grad(expected, (values, residual), dy)
-    actual_grads = torch.autograd.grad(actual, (values, residual), dy)
+    expected_grads = torch.autograd.grad(expected, inputs, dy)
+    actual_grads = torch.autograd.grad(actual, inputs, dy)
     for want, got in zip((expected, *expected_grads), (actual, *actual_grads), strict=True):
         assert torch.equal(want.view(torch.int16), got.view(torch.int16))
 
 
-def _exercise(device, metrics, layer_idx, reentrant, freeze, train_tail=False):
+def _exercise(device, metrics, layer_idx, reentrant, freeze, train_tail, train_input):
     torch.manual_seed(33749)
     config = MuseGlimmerTextConfig(
         hidden_size=512,
@@ -82,7 +87,7 @@ def _exercise(device, metrics, layer_idx, reentrant, freeze, train_tail=False):
     config._attn_implementation = "sdpa"
     base = MuseGlimmerTextDecoderLayer(config, layer_idx).to(device=device, dtype=torch.bfloat16)
     with torch.no_grad():
-        for norm in (base.post_attention_layernorm, base.pre_feedforward_layernorm):
+        for norm in (base.input_layernorm, base.post_attention_layernorm, base.pre_feedforward_layernorm):
             norm.weight.copy_(torch.randn_like(norm.weight) * 0.17)
     candidate = deepcopy(base)
     for layer in (base, candidate):
@@ -107,6 +112,9 @@ def _exercise(device, metrics, layer_idx, reentrant, freeze, train_tail=False):
     if train_tail:
         for layer in (base, candidate):
             layer.post_feedforward_layernorm.weight.requires_grad_(True)
+    if train_input:
+        for layer in (base, candidate):
+            layer.input_layernorm.weight.requires_grad_(True)
     index = torch.arange(71, device=device)
     offsets = index[:, None] - index[None, :]
     allowed = (index[:, None] // 35 == index[None, :] // 35) & (offsets >= 0)
@@ -122,6 +130,7 @@ def _exercise(device, metrics, layer_idx, reentrant, freeze, train_tail=False):
     with (
         patch.object(muse_glimmer, "frozen_sandwich_norm", wraps=muse_glimmer.frozen_sandwich_norm) as operation,
         patch.object(muse_glimmer, "frozen_residual_norm", wraps=muse_glimmer.frozen_residual_norm) as tail,
+        patch.object(muse_glimmer, "frozen_centered_norm", wraps=muse_glimmer.frozen_centered_norm) as input_norm,
     ):
         for model in (stock, optimized):
             output = model(hidden, position_embeddings=rotary, attention_mask=mask)
@@ -131,6 +140,7 @@ def _exercise(device, metrics, layer_idx, reentrant, freeze, train_tail=False):
             hidden.grad = None
         assert operation.call_count == (2 if freeze else 0), operation.call_count
         assert tail.call_count == (2 if freeze and not train_tail else 0), tail.call_count
+        assert input_norm.call_count == (2 if freeze and not train_input else 0), input_norm.call_count
         with torch.no_grad():
             torch.testing.assert_close(
                 stock.eval()(hidden, position_embeddings=rotary, attention_mask=mask),
@@ -140,7 +150,8 @@ def _exercise(device, metrics, layer_idx, reentrant, freeze, train_tail=False):
             )
         assert operation.call_count == (2 if freeze else 0), operation.call_count
         assert tail.call_count == (2 if freeze and not train_tail else 0), tail.call_count
-    label = f"{layer_idx}_{reentrant}_{freeze}_{train_tail}"
+        assert input_norm.call_count == (2 if freeze and not train_input else 0), input_norm.call_count
+    label = f"{layer_idx}_{reentrant}_{freeze}_{train_tail}_{train_input}"
     metrics[f"out_relative_l2_{label}"] = _compare(*outputs, exact=not freeze)
     assert all(grad is not None for row in gradients for grad in row)
     metrics[f"max_gradient_relative_l2_{label}"] = max(
@@ -155,18 +166,24 @@ def run(ctx):
     checks, metrics = {}, {}
     for width in (512, 6656):
         record_check(checks, f"exact eager residual width={width}", partial(_exercise_exact_pair, ctx.device, width))
-        record_check(checks, f"exact eager tail width={width}", partial(_exercise_exact_tail, ctx.device, width))
-    for layer, reentrant, freeze, train_tail in (
-        (0, False, True, False),
-        (1, False, True, False),
-        (0, True, True, False),
-        (0, False, False, False),
-        (0, False, True, True),
+        for add_residual in (False, True):
+            record_check(
+                checks,
+                f"exact eager norm width={width} add_residual={add_residual}",
+                partial(_exercise_exact_norm, ctx.device, width, add_residual),
+            )
+    for layer, reentrant, freeze, train_tail, train_input in (
+        (0, False, True, False, False),
+        (1, False, True, False, False),
+        (0, True, True, False, False),
+        (0, False, False, False, False),
+        (0, False, True, True, False),
+        (0, False, True, False, True),
     ):
         record_check(
             checks,
-            f"layer={layer} reentrant={reentrant} frozen_norms={freeze} train_tail={train_tail}",
-            partial(_exercise, ctx.device, metrics, layer, reentrant, freeze, train_tail),
+            f"layer={layer} reentrant={reentrant} frozen_norms={freeze} train_tail={train_tail} train_input={train_input}",
+            partial(_exercise, ctx.device, metrics, layer, reentrant, freeze, train_tail, train_input),
         )
     return {"checks": checks, "metrics": metrics}
 

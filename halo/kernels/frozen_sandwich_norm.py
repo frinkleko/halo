@@ -7,7 +7,9 @@ from torch.autograd.function import once_differentiable
 
 
 @triton.jit(do_not_specialize=["count"])
-def _pointwise(x, grad, weight, inverse, dmean, out, count, width: tl.constexpr, op: tl.constexpr, block: tl.constexpr):
+def _pointwise(
+    x, grad, weight, inverse, dmean, out, count, width: tl.constexpr, op: tl.constexpr, block: tl.constexpr
+):
     index = tl.program_id(0).to(tl.int64) * block + tl.arange(0, block)
     valid = index < count
     values = tl.load(x + index, valid, 0).to(tl.float32)
@@ -40,7 +42,9 @@ def _apply_pointwise(x, grad, weight, inverse, dmean, dtype, op):
 
 
 def _is_aligned_cuda(*tensors):
-    return all(t.is_cuda and t.dtype == torch.bfloat16 and t.is_contiguous() and t.data_ptr() % 16 == 0 for t in tensors)
+    return all(
+        t.is_cuda and t.dtype == torch.bfloat16 and t.is_contiguous() and t.data_ptr() % 16 == 0 for t in tensors
+    )
 
 
 def _norm(values, weight, eps, residual=None):
@@ -49,7 +53,9 @@ def _norm(values, weight, eps, residual=None):
         inverse = torch.rsqrt(squared.mean(-1, keepdim=True) + eps)
         del squared
         if residual is not None and residual.shape == values.shape and _is_aligned_cuda(residual):
-            return _apply_pointwise(values, residual, weight, inverse, inverse, torch.bfloat16, "normalize_add"), inverse
+            return _apply_pointwise(
+                values, residual, weight, inverse, inverse, torch.bfloat16, "normalize_add"
+            ), inverse
         normalized = _apply_pointwise(values, values, weight, inverse, inverse, torch.bfloat16, "normalize")
     else:
         fp32 = values.to(torch.float32, copy=True)
@@ -99,24 +105,29 @@ def frozen_sandwich_norm(x, residual, post_weight, pre_weight, post_eps, pre_eps
     return _SandwichNorm.apply(x, residual, post_weight, pre_weight, post_eps, pre_eps)
 
 
-class _ResidualNorm(torch.autograd.Function):
+class _FrozenNorm(torch.autograd.Function):
     @staticmethod
     def forward(ctx, x, residual, weight, eps):
-        summed, inverse = _norm(x, weight, eps, residual)
+        output, inverse = _norm(x, weight, eps, residual)
         ctx.save_for_backward(x, weight, inverse)
-        return summed
+        return output
 
     @staticmethod
     @once_differentiable
-    def backward(ctx, summed_grad):
+    def backward(ctx, grad):
         x, weight, inverse = ctx.saved_tensors
-        dx = _norm_backward(x, summed_grad, weight, inverse) if ctx.needs_input_grad[0] else None
-        return dx, summed_grad, None, None
+        dx = _norm_backward(x, grad, weight, inverse) if ctx.needs_input_grad[0] else None
+        return dx, grad if ctx.needs_input_grad[1] else None, None, None
+
+
+def frozen_centered_norm(x, weight, eps):
+    """Normalize with frozen centered weights and the eager FP32 reductions."""
+    return _FrozenNorm.apply(x, None, weight, eps)
 
 
 def frozen_residual_norm(x, residual, weight, eps):
     """Add a BF16 residual after a frozen centered RMSNorm with a compact tape."""
-    return _ResidualNorm.apply(x, residual, weight, eps)
+    return _FrozenNorm.apply(x, residual, weight, eps)
 
 
 def warm_frozen_sandwich_norm(device: torch.device, width: int, post_eps: float, pre_eps: float) -> None:

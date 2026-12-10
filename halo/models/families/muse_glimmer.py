@@ -14,7 +14,12 @@ from transformers.models.muse_glimmer.modeling_muse_glimmer import (
     MuseGlimmerTextDecoderLayer,
 )
 
-from halo.kernels.frozen_sandwich_norm import frozen_residual_norm, frozen_sandwich_norm, warm_frozen_sandwich_norm
+from halo.kernels.frozen_sandwich_norm import (
+    frozen_centered_norm,
+    frozen_residual_norm,
+    frozen_sandwich_norm,
+    warm_frozen_sandwich_norm,
+)
 from halo.kernels.tiled_cross_entropy import TiledCrossEntropy, resolve_cross_entropy_tile_rows
 from halo.models.gradient_checkpointing import patch_layer_forward
 from halo.models.upstream.upstream_guard import takes_legacy_cache_names, verify_upstream_parameters
@@ -96,7 +101,7 @@ def install_muse_glimmer_tiled_cross_entropy(model: nn.Module) -> None:
             module.loss_function = MethodType(_muse_glimmer_causal_loss, module)
 
 
-def _frozen_centered_norm(norm: nn.Module, device: torch.device) -> bool:
+def _is_frozen_centered_norm(norm: nn.Module, device: torch.device) -> bool:
     return (
         type(norm) is MuseGlimmerTextCenteredRMSNorm
         and type(norm.weight) is nn.Parameter
@@ -125,13 +130,18 @@ def _sandwich_layer_forward(upstream):
             or residual.dtype != torch.bfloat16
             or not residual.is_contiguous()
             or residual.numel() == 0
-            or not _frozen_centered_norm(post, residual.device)
-            or not _frozen_centered_norm(pre, residual.device)
+            or not _is_frozen_centered_norm(post, residual.device)
+            or not _is_frozen_centered_norm(pre, residual.device)
         ):
             return upstream(self, hidden_states, position_embeddings, attention_mask, position_ids, cache, **kwargs)
 
+        input_norm = self.input_layernorm
+        if _is_frozen_centered_norm(input_norm, residual.device):
+            hidden_states = frozen_centered_norm(residual, input_norm.weight, input_norm.eps)
+        else:
+            hidden_states = input_norm(residual)
         attention, _ = self.self_attn(
-            hidden_states=self.input_layernorm(hidden_states),
+            hidden_states=hidden_states,
             position_embeddings=position_embeddings,
             attention_mask=attention_mask,
             position_ids=position_ids,
@@ -147,7 +157,7 @@ def _sandwich_layer_forward(upstream):
             hidden_states = pre(residual)
         mlp = self.mlp(hidden_states)
         tail = self.post_feedforward_layernorm
-        if mlp.dtype == residual.dtype and mlp.is_contiguous() and _frozen_centered_norm(tail, residual.device):
+        if mlp.dtype == residual.dtype and mlp.is_contiguous() and _is_frozen_centered_norm(tail, residual.device):
             return frozen_residual_norm(mlp, residual, tail.weight, tail.eps)
         return residual + tail(mlp)
 
