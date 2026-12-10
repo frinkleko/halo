@@ -1,0 +1,8 @@
+WARNING: Overriding HOME environment variable with APPTAINERENV_HOME is not permitted
+muse-glimmer-30b-sft-lora-1gpu: base db5cca3f2f52, head 2067e40e340c
+point                    base tokens/s/GPU   head tokens/s/GPU  speedup  base GiB  head GiB  checks
+seq 4k, batch 1                    2,154.2             2,377.1    1.103      71.2      71.2  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+gain (geometric mean over 1 of 1 points): 1.103 (+10.3%, 1 points outside noise)
+
+No result block:
+- --points left out 1024x1, 1024xmax, 2048x1, 2048xmax, 4096xmax, 8192x1, 8192xmax, 16384x1, 16384xmax, 32768x1, 32768xmax; the result block reports every point of the row

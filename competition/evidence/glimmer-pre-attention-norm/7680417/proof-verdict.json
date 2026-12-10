@@ -1,0 +1,55 @@
+{
+  "pass": true,
+  "comparison_scope": "same-allocation partial proof",
+  "checks": {
+    "matrix_passed": true,
+    "paired_shape_and_labels": true,
+    "cold_under_30_minutes_each": true,
+    "cold_batch_digest_equal": true,
+    "cold_data_match_matrix": true,
+    "proof_canonical_match_matrix": true,
+    "cold_kit_match_matrix": true,
+    "cold_same_shape": true,
+    "proof_same_config": true,
+    "proof_per_arm_config_sha256": true,
+    "proof_commits_and_hardware": true,
+    "proof_200_steps": true,
+    "proof_exact_canonical_order_and_labels": true,
+    "proof_same_batch_and_layout_digests": true,
+    "proof_prefix_matches_cold": true,
+    "proof_same_token_and_sample_counts": true,
+    "proof_200_finite_losses": true,
+    "proof_200_finite_grad_norms": true,
+    "proof_first_loss_within_1_percent": true,
+    "proof_mean_loss_within_0_5_percent": true,
+    "proof_at_least_98_percent_of_losses_within_5_percent": true
+  },
+  "cold_wall_seconds": {
+    "base": 229,
+    "head": 248
+  },
+  "cold_under_30_minutes_total": true,
+  "cold_training_tokens_per_second_per_gpu": {
+    "base": 2156.2635920040307,
+    "head": 2383.8980907291925
+  },
+  "comparison": {
+    "losses": {
+      "first_absolute": 0.0,
+      "first_relative": 0.0,
+      "max_absolute": 0.016018986701965332,
+      "mean_absolute": 0.0022027938067913054,
+      "baseline_mean_from_step_2": 0.8757769817383445,
+      "candidate_mean_from_step_2": 0.8763398129736358,
+      "steps_outside_5_percent": []
+    },
+    "grad_norms": {
+      "first_absolute": 0.0,
+      "first_relative": 0.0,
+      "max_absolute": 9.82421875,
+      "mean_absolute": 0.342900390625,
+      "baseline_mean_from_step_2": 0.7552999371859297,
+      "candidate_mean_from_step_2": 0.8707502355527639
+    }
+  }
+}
