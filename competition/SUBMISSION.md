@@ -13,7 +13,7 @@ Fuse pointwise work around the frozen centered norms and the post-MLP residual a
 
 ## Result
 
-The combined tail candidate passed the released-image kernel and first-step gradient checks, the two paired incremental points and a clean 4K×1 replay with a separate 200-step training proof. Its full comparison against the competition base is in progress. [Tail qualification](evidence/glimmer-tail-over-pointwise/README.md)
+The official row measured **1.0694×** on one H200. All nine shapes that fit on both versions were faster, and all official checks passed across three paired repetitions. The candidate completed 32K×1, where the baseline ran out of memory. [Official report](evidence/glimmer-tail-over-pointwise/7662023/report.txt) · [First-gradient and training checks](evidence/glimmer-tail-over-pointwise/README.md)
 
 ## Reproduce
 
