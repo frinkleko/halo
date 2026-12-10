@@ -1,0 +1,19 @@
+{
+  "kind": "Custom EP2 SFT cold reproduction",
+  "description": "Exercise the same packaged 4Kx1 command twice per arm, with independent cold Hub, model, DeepEP and compiler caches. Check launch wall time and training traces in the released image.",
+  "blocks": 2,
+  "workloads": [
+    {
+      "name": "inkling-quantized-cold-4096x1",
+      "argv": [
+        "bash",
+        "/assets/inkling-ep2-reproduce.sh",
+        "${RESULT_DIR}"
+      ],
+      "parser": "json",
+      "metric": "wall_s",
+      "direction": "lower",
+      "timeout_s": 780
+    }
+  ]
+}

@@ -71,45 +71,45 @@ run:
 result:
   metric: steady training throughput, geometric mean of shape medians
   unit: tokens/s/GPU
-  baseline: 1135.7028905521581
-  value: 2132.6605892591524
+  baseline: 1124.5922192404835
+  value: 2082.0593776963487
   repeats: 3
   seed: 42
   conditions: >-
     Inkling-2-Mini revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 with
     frozen NVFP4 and MXFP8 experts, native-head EP2 attention LoRA and canonical
-    UltraChat batches on two H100s. Three interleaved 25-update pairs at each
-    point, with steps 6 through 25 timed. The seven-point geometric mean of arm
-    medians is 1.87783x after applying the pinned kit noise rule. All 21 pairs
-    matched data, layout, losses, optimizer participation and the first gradient
-    and parameter hashes on both ranks. Peak allocated at the largest fitting
-    batch was 73.09 GiB in both arms. Both arms exhausted memory at 1Kx13, 2Kx7,
-    4Kx4, 8Kx2, 16Kx1 and 32Kx1 in three attempts each. A separate 1Kx1 pair
-    matched 200 updates. Four independent cold 4Kx1 commands took 787.7 s in
-    aggregate. An earlier batch-one attempt hit thermal throttling and the
-    allocation limit; the original measurements and the healthy repeat are archived.
+    UltraChat batches on two H100s. Three interleaved 25-update pairs per point,
+    with steps 6 through 25 measured. The geometric mean over seven common
+    fitting shapes is 1.85139x using the pinned noise rule.
+    All 21 pairs matched data, layout, losses, optimizer participation and the
+    first-gradient and update hashes on both ranks. The largest observed
+    peak allocated was 73.09 GiB in each arm. Both arms ran out of memory at
+    1Kx13, 2Kx7, 4Kx4, 8Kx2, 16Kx1 and 32Kx1 in all three paired attempts.
+    A separate 1Kx1 pair matched 200 updates. The four independent 4Kx1 cold
+    commands took 800.1 s in total.
+    The max-batch allocation recorded one GPU at up to 89 C and is included.
   points:
   - label: 1024x1
-    baseline: 406.8133620362081
-    value: 1020.9397652556295
+    baseline: 404.8449066642028
+    value: 981.2409099052478
   - label: 1024x12
-    baseline: 1683.7814321486603
-    value: 2494.297046688601
+    baseline: 1657.9583739197976
+    value: 2438.495741178878
   - label: 2048x1
-    baseline: 707.5708703337183
-    value: 1927.5296942160205
+    baseline: 702.1343400515245
+    value: 1873.859738667163
   - label: 2048x6
-    baseline: 1734.7040056034891
-    value: 2601.102172061794
+    baseline: 1701.508413736465
+    value: 2528.4884129602515
   - label: 4096x1
-    baseline: 1103.0461278455596
-    value: 2369.5851803325213
+    baseline: 1103.4159751723
+    value: 2349.470843674927
   - label: 4096x3
-    baseline: 1745.524277231547
-    value: 2619.4393182808512
+    baseline: 1710.7011263926752
+    value: 2543.4169138622833
   - label: 8192x1
-    baseline: 1505.418671506341
-    value: 2532.0061466852485
+    baseline: 1502.9187228392702
+    value: 2503.620306087149
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -183,14 +183,16 @@ artifacts:
 - competition/evidence/inkling-quantized-ep2-h100
 - competition/evidence/inkling-frozen-bank-row-tiles
 - competition/evidence/inkling-frozen-ep2-swiglu
+- competition/evidence/inkling-hopper-ep1-and-ep2
 agents:
 - name: Codex
   model: GPT-6
 notes: This custom comparison exercises the release checkpoint’s frozen NVFP4 and
   MXFP8 expert banks with the native output head and trainer on both arms.
+  The official single-H100 BF16 EP1 row is supplemental evidence.
 limitations: The main result covers frozen-expert EP2 attention LoRA with the
   native head on one dual-H100 node. Both arms OOM at the 16K and 32K batch-one
-  points. A separate H200 16Kx1 transfer is recorded in the artifacts.
+  points. The earlier EP2 source has a separate H200 16Kx1 transfer in the artifacts.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

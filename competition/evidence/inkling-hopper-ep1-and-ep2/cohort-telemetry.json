@@ -1,0 +1,186 @@
+{
+  "minimum_utilization_pct": 80,
+  "samples_within": "Timed trainer launches including setup where GPU utilization meets the threshold",
+  "jobs": {
+    "7658503": [
+      {
+        "arm": "baseline",
+        "gpu": 1,
+        "samples": 1568,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 50
+      },
+      {
+        "arm": "candidate",
+        "gpu": 1,
+        "samples": 332,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 51
+      },
+      {
+        "arm": "baseline",
+        "gpu": 0,
+        "samples": 1573,
+        "median_sm_mhz": 1980,
+        "max_temp_c": 54
+      },
+      {
+        "arm": "candidate",
+        "gpu": 0,
+        "samples": 364,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 54
+      }
+    ],
+    "7671152": [
+      {
+        "arm": "baseline",
+        "gpu": 1,
+        "samples": 1580,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 51
+      },
+      {
+        "arm": "candidate",
+        "gpu": 1,
+        "samples": 322,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 51
+      },
+      {
+        "arm": "baseline",
+        "gpu": 0,
+        "samples": 1580,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 51
+      },
+      {
+        "arm": "candidate",
+        "gpu": 0,
+        "samples": 325,
+        "median_sm_mhz": 1980,
+        "max_temp_c": 51
+      }
+    ],
+    "7658504": [
+      {
+        "arm": "baseline",
+        "gpu": 1,
+        "samples": 2711,
+        "median_sm_mhz": 1980,
+        "max_temp_c": 54
+      },
+      {
+        "arm": "candidate",
+        "gpu": 1,
+        "samples": 1428,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 56
+      },
+      {
+        "arm": "baseline",
+        "gpu": 0,
+        "samples": 2710,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 54
+      },
+      {
+        "arm": "candidate",
+        "gpu": 0,
+        "samples": 1434,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 54
+      }
+    ],
+    "7671154": [
+      {
+        "arm": "baseline",
+        "gpu": 0,
+        "samples": 2717,
+        "median_sm_mhz": 1980,
+        "max_temp_c": 72
+      },
+      {
+        "arm": "candidate",
+        "gpu": 0,
+        "samples": 1441,
+        "median_sm_mhz": 1965,
+        "max_temp_c": 73
+      },
+      {
+        "arm": "baseline",
+        "gpu": 1,
+        "samples": 2712,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 60
+      },
+      {
+        "arm": "candidate",
+        "gpu": 1,
+        "samples": 1443,
+        "median_sm_mhz": 1965,
+        "max_temp_c": 61
+      }
+    ],
+    "7657326": [
+      {
+        "arm": "baseline",
+        "gpu": 1,
+        "samples": 6357,
+        "median_sm_mhz": 1980,
+        "max_temp_c": 59
+      },
+      {
+        "arm": "candidate",
+        "gpu": 1,
+        "samples": 4202,
+        "median_sm_mhz": 1950.0,
+        "max_temp_c": 59
+      },
+      {
+        "arm": "baseline",
+        "gpu": 0,
+        "samples": 6356,
+        "median_sm_mhz": 1980.0,
+        "max_temp_c": 63
+      },
+      {
+        "arm": "candidate",
+        "gpu": 0,
+        "samples": 4206,
+        "median_sm_mhz": 1950.0,
+        "max_temp_c": 63
+      }
+    ],
+    "7671153": [
+      {
+        "arm": "baseline",
+        "gpu": 1,
+        "samples": 6493,
+        "median_sm_mhz": 1950,
+        "max_temp_c": 89
+      },
+      {
+        "arm": "candidate",
+        "gpu": 1,
+        "samples": 4309,
+        "median_sm_mhz": 1845,
+        "max_temp_c": 89
+      },
+      {
+        "arm": "baseline",
+        "gpu": 0,
+        "samples": 6475,
+        "median_sm_mhz": 1980,
+        "max_temp_c": 59
+      },
+      {
+        "arm": "candidate",
+        "gpu": 0,
+        "samples": 4337,
+        "median_sm_mhz": 1965,
+        "max_temp_c": 59
+      }
+    ]
+  }
+}

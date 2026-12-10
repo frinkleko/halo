@@ -1,0 +1,98 @@
+{
+  "job": "7671151",
+  "scope": "custom quantized Inkling Mini EP2 LoRA",
+  "points": {
+    "4096x1": {
+      "pairs": [
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            209.83522268477827,
+            193.70582595886663
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            1101.756523670594,
+            2363.837638704919
+          ],
+          "raw_throughput_ratio": 2.1455172607733655,
+          "peak_allocated_gib": [
+            32.94277238845825,
+            32.942771911621094
+          ],
+          "peak_reserved_gib": [
+            36.978515625,
+            36.978515625
+          ]
+        },
+        {
+          "same_inputs": true,
+          "fit": [
+            "fits",
+            "fits"
+          ],
+          "launch_wall_s": [
+            207.18911581486464,
+            189.34944552415982
+          ],
+          "status": "exact",
+          "exact_fields": {
+            "num_steps": true,
+            "world_size": true,
+            "data_parallel_size": true,
+            "measured_from_step": true,
+            "losses": true,
+            "grad_norms": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "signals": true,
+            "order_verification": true,
+            "data_verification": true
+          },
+          "throughput_tokens_s_gpu": [
+            1103.0115277036589,
+            2371.614255207742
+          ],
+          "raw_throughput_ratio": 2.1501264453193576,
+          "peak_allocated_gib": [
+            32.94277238845825,
+            32.942771911621094
+          ],
+          "peak_reserved_gib": [
+            36.978515625,
+            36.978515625
+          ]
+        }
+      ],
+      "median_exact_paired_speedup": 2.1478218530463615,
+      "three_exact_timed_pairs": false,
+      "three_pairs_confirm_both_oom": false
+    }
+  },
+  "total_four_launch_seconds": 800.0796099826694
+}

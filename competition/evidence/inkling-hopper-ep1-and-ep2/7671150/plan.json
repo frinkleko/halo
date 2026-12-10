@@ -1,0 +1,249 @@
+{
+  "kind": "Custom EP2 SFT repeated CUDA fit limits",
+  "description": "Repeat each prior single-pair fit boundary three times on the same two H100s. Report CUDA OOM, complete training, or a separate infrastructure error for each launch. No throughput claim from failed shapes.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "build-inkling-production-tile-8192",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "8192"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    },
+    {
+      "name": "build-inkling-production-tile-16384",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "16384"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    },
+    {
+      "name": "build-inkling-production-tile-32768",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "32768"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    },
+    {
+      "name": "build-inkling-large-batch-1024",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "1024"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    },
+    {
+      "name": "build-inkling-large-batch-2048",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "2048"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    },
+    {
+      "name": "build-inkling-large-batch-4096",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--seq",
+        "4096"
+      ],
+      "parser": "exit",
+      "timeout_s": 480
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-production-short-tile-8192x2",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "8192",
+        "--no-trace",
+        "--batch",
+        "2",
+        "--allow-oom"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 650,
+      "blocks": 3
+    },
+    {
+      "name": "inkling-production-short-tile-16384x1",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "16384",
+        "--no-trace",
+        "--batch",
+        "1",
+        "--allow-oom"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 650,
+      "blocks": 3
+    },
+    {
+      "name": "inkling-production-short-tile-32768x1",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "32768",
+        "--no-trace",
+        "--batch",
+        "1",
+        "--allow-oom"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 650,
+      "blocks": 3
+    },
+    {
+      "name": "inkling-large-batch-1024x13",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "1024",
+        "--no-trace",
+        "--batch",
+        "13",
+        "--allow-oom"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 650,
+      "blocks": 3
+    },
+    {
+      "name": "inkling-large-batch-2048x7",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "2048",
+        "--no-trace",
+        "--batch",
+        "7",
+        "--allow-oom"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 650,
+      "blocks": 3
+    },
+    {
+      "name": "inkling-large-batch-4096x4",
+      "argv": [
+        "python",
+        "/assets/inkling-frozen-bank-routing.py",
+        "measure",
+        "${RESULT_DIR}/metrics.json",
+        "--root",
+        "/pilot/cache/inkling-real-routing",
+        "--sequence",
+        "4096",
+        "--no-trace",
+        "--batch",
+        "4",
+        "--allow-oom"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 650,
+      "blocks": 3
+    }
+  ]
+}
