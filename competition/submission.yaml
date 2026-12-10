@@ -58,7 +58,7 @@ run:
   config: "scripts/benchmarks/reference/configs/muse-glimmer-30b-sft-lora-1gpu.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"
-  minutes: 3.34
+  minutes: 0  # Waiting for this source's cold replay
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -70,71 +70,12 @@ run:
 result:
   metric: tokens per second per GPU, geometric mean over the reference row's points
   unit: tokens/s/GPU
-  repeats: 3
+  baseline: null
+  value: null
+  repeats: null
   seed: 42
-  baseline: 2155.8
-  value: 2305.4
-  conditions: 'reference row muse-glimmer-30b-sft-lora-1gpu (scripts/benchmarks/reference/rows.yaml), 25 steps, one discarded
-    warm-up launch per side, 3 interleaved repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 1.0694 (+6.94%):
-    the geometric mean of the speedups of the 9 points both sides fit, a point within noise counted as 1.0 (none). Not measured:
-    seq 32k, batch 1 does not fit on the base; seq 32k, largest batch that fits (1) does not fit on the base. Checks passed
-    on every repeat: finite_loss, batch_digests, order, data, step1_loss, loss_band, loss_mean. Peak allocated GiB, base/head:
-    seq 1k, batch 1 61.1/61.1; seq 1k, largest batch that fits (16) 111.8/111.8; seq 2k, batch 1 64.4/64.4; seq 2k, largest
-    batch that fits (8) 111.8/111.8; seq 4k, batch 1 71.2/71.2; seq 4k, largest batch that fits (5) 125.3/125.3; seq 8k, batch
-    1 84.7/84.7; seq 8k, largest batch that fits (2) 111.8/111.8; seq 16k, batch 1 111.8/111.8; seq 16k, largest batch that
-    fits (1) 111.8/111.8; seq 32k, batch 1 -/119.6; seq 32k, largest batch that fits (1) -/119.6. Median seconds from launch
-    to the end of step 1, base/head: seq 1k, batch 1 39.0/38.9; seq 1k, largest batch that fits (16) 45.4/45.1; seq 2k, batch
-    1 39.2/39.0; seq 2k, largest batch that fits (8) 44.7/44.8; seq 4k, batch 1 39.9/38.5; seq 4k, largest batch that fits
-    (5) 46.1/45.3; seq 8k, batch 1 40.6/40.8; seq 8k, largest batch that fits (2) 44.3/44.5; seq 16k, batch 1 45.2/44.1; seq
-    16k, largest batch that fits (1) 45.2/44.1; seq 32k, batch 1 -/51.6; seq 32k, largest batch that fits (1) -/51.6. Median
-    seconds from launch to the start of the measured window, base/head: seq 1k, batch 1 41.3/41.2; seq 1k, largest batch that
-    fits (16) 73.6/71.2; seq 2k, batch 1 43.2/42.7; seq 2k, largest batch that fits (8) 73.1/71.2; seq 4k, batch 1 47.4/45.4;
-    seq 4k, largest batch that fits (5) 81.9/78.6; seq 8k, batch 1 55.2/54.5; seq 8k, largest batch that fits (2) 73.3/71.6;
-    seq 16k, batch 1 74.7/71.6; seq 16k, largest batch that fits (1) 74.7/71.6; seq 32k, batch 1 -/108.3; seq 32k, largest
-    batch that fits (1) -/108.3. Step-1 gradient norm, the base''s median and range and the head''s median, printed and not
-    judged: seq 1k, batch 1 2.3 (2.3 to 2.3)/2.3; seq 1k, largest batch that fits (16) 1.3 (1.3 to 1.3)/1.3; seq 2k, batch
-    1 1.9 (1.9 to 1.9)/1.9; seq 2k, largest batch that fits (8) 3.7 (3.7 to 3.7)/3.7; seq 4k, batch 1 1.2 (1.2 to 1.2)/1.2;
-    seq 4k, largest batch that fits (5) 1.2 (1.2 to 1.2)/1.2; seq 8k, batch 1 1.8 (1.8 to 1.8)/1.8; seq 8k, largest batch
-    that fits (2) 1.2 (1.2 to 1.2)/1.2; seq 16k, batch 1 4.2 (4.2 to 4.3)/4.2; seq 16k, largest batch that fits (1) 4.2 (4.2
-    to 4.3)/4.2; seq 32k, batch 1 - (- to -)/3.6; seq 32k, largest batch that fits (1) - (- to -)/3.6. The update record,
-    printed and not judged: the fewest parameters an optimizer step ran over while they held a gradient, base/head, and whether
-    every repeat''s optimizer steps matched the first base repeat''s: seq 1k, batch 1 728/728, as the first base repeat; seq
-    1k, largest batch that fits (16) 728/728, as the first base repeat; seq 2k, batch 1 728/728, as the first base repeat;
-    seq 2k, largest batch that fits (8) 728/728, as the first base repeat; seq 4k, batch 1 728/728, as the first base repeat;
-    seq 4k, largest batch that fits (5) 728/728, as the first base repeat; seq 8k, batch 1 728/728, as the first base repeat;
-    seq 8k, largest batch that fits (2) 728/728, as the first base repeat; seq 16k, batch 1 728/728, as the first base repeat;
-    seq 16k, largest batch that fits (1) 728/728, as the first base repeat.'
-  points:
-  - label: seq 1k, batch 1
-    baseline: 1680.8
-    value: 1723.6
-  - label: seq 1k, largest batch that fits (16)
-    baseline: 2325.2
-    value: 2502.6
-  - label: seq 2k, batch 1
-    baseline: 2006.3
-    value: 2166.7
-  - label: seq 2k, largest batch that fits (8)
-    baseline: 2308.1
-    value: 2482.0
-  - label: seq 4k, batch 1
-    baseline: 2170.7
-    value: 2335.7
-  - label: seq 4k, largest batch that fits (5)
-    baseline: 2283.7
-    value: 2458.2
-  - label: seq 8k, batch 1
-    baseline: 2233.0
-    value: 2392.5
-  - label: seq 8k, largest batch that fits (2)
-    baseline: 2259.3
-    value: 2422.5
-  - label: seq 16k, batch 1
-    baseline: 2222.6
-    value: 2383.0
-  - label: seq 16k, largest batch that fits (1)
-    baseline: 2222.6
-    value: 2383.0
+  conditions: The complete reference row for this source is pending. Two same-allocation incumbent points are archived.
+  points: []
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -210,10 +151,11 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/evidence/glimmer-pressure-h200", "competition/evidence/glimmer-tiled-ce-h200", "competition/evidence/glimmer-pointwise-h200-4k", "competition/evidence/glimmer-tail-over-pointwise"]
+artifacts: ["competition/evidence/glimmer-pressure-h200", "competition/evidence/glimmer-tiled-ce-h200", "competition/evidence/glimmer-pointwise-h200-4k", "competition/evidence/glimmer-tail-over-pointwise", "competition/evidence/glimmer-pre-attention-norm"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "The official H200 row and cold and 200-step checks passed. A separate deterministic 16K pressure test matched initial parameters, complete first-step adapter gradients and five recorded losses and gradient norms across both pairs. Both candidate 16K runs exercised the memory-bounded loss."
-limitations: "The new loss targets BF16 single-rank Glimmer training under allocator pressure. The base ran out of memory at 32K. One earlier nondeterministic 16K pressure pair exceeded the preset first-gradient bound. The deterministic follow-up and the same-logits comparison are archived alongside that failure."
+notes: "The current source adds the frozen pre-attention norm. GPU and CPU checks and two direct incremental timing points are archived. The official full row and cold replay are pending."
+limitations: "The added norm applies to the existing single-rank Hopper BF16 training path with frozen weights. The first two-point timing allocation expired before its incremental leg. The direct retry and that earlier receipt are archived."
+
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

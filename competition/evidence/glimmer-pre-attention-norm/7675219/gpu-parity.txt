@@ -1,0 +1,35 @@
+[Rank 0]   PASS: exact eager residual width=512
+[Rank 0]   PASS: exact eager norm width=512 add_residual=False
+[Rank 0]   PASS: exact eager norm width=512 add_residual=True
+[Rank 0]   PASS: exact eager residual width=6656
+[Rank 0]   PASS: exact eager norm width=6656 add_residual=False
+[Rank 0]   PASS: exact eager norm width=6656 add_residual=True
+[Rank 0]   PASS: layer=0 reentrant=False frozen_norms=True train_tail=False train_input=False
+[Rank 0]   PASS: layer=1 reentrant=False frozen_norms=True train_tail=False train_input=False
+[Rank 0]   PASS: layer=0 reentrant=True frozen_norms=True train_tail=False train_input=False
+[Rank 0]   PASS: layer=0 reentrant=False frozen_norms=False train_tail=False train_input=False
+[Rank 0]   PASS: layer=0 reentrant=False frozen_norms=True train_tail=True train_input=False
+[Rank 0]   PASS: layer=0 reentrant=False frozen_norms=True train_tail=False train_input=True
+[Rank 0]
+--- metrics ---
+  tokens/s/GPU      : None
+  cluster tokens/s  : None
+  peak mem (GiB)    : None
+  avg step time (s) : None
+[Rank 0]
+--- checks ---
+[Rank 0]   exact eager residual width=512: PASS
+[Rank 0]   exact eager norm width=512 add_residual=False: PASS
+[Rank 0]   exact eager norm width=512 add_residual=True: PASS
+[Rank 0]   exact eager residual width=6656: PASS
+[Rank 0]   exact eager norm width=6656 add_residual=False: PASS
+[Rank 0]   exact eager norm width=6656 add_residual=True: PASS
+[Rank 0]   layer=0 reentrant=False frozen_norms=True train_tail=False train_input=False: PASS
+[Rank 0]   layer=1 reentrant=False frozen_norms=True train_tail=False train_input=False: PASS
+[Rank 0]   layer=0 reentrant=True frozen_norms=True train_tail=False train_input=False: PASS
+[Rank 0]   layer=0 reentrant=False frozen_norms=False train_tail=False train_input=False: PASS
+[Rank 0]   layer=0 reentrant=False frozen_norms=True train_tail=True train_input=False: PASS
+[Rank 0]   layer=0 reentrant=False frozen_norms=True train_tail=False train_input=True: PASS
+[Rank 0]
+RESULT: PASS
+__HALO_TEST_RESULT__ {"status": "pass", "checks": {"exact eager residual width=512": true, "exact eager norm width=512 add_residual=False": true, "exact eager norm width=512 add_residual=True": true, "exact eager residual width=6656": true, "exact eager norm width=6656 add_residual=False": true, "exact eager norm width=6656 add_residual=True": true, "layer=0 reentrant=False frozen_norms=True train_tail=False train_input=False": true, "layer=1 reentrant=False frozen_norms=True train_tail=False train_input=False": true, "layer=0 reentrant=True frozen_norms=True train_tail=False train_input=False": true, "layer=0 reentrant=False frozen_norms=False train_tail=False train_input=False": true, "layer=0 reentrant=False frozen_norms=True train_tail=True train_input=False": true, "layer=0 reentrant=False frozen_norms=True train_tail=False train_input=True": true}, "metrics": {"out_relative_l2_0_False_True_False_False": 0.0, "max_gradient_relative_l2_0_False_True_False_False": 0.0, "out_relative_l2_1_False_True_False_False": 0.0, "max_gradient_relative_l2_1_False_True_False_False": 0.0, "out_relative_l2_0_True_True_False_False": 0.0, "max_gradient_relative_l2_0_True_True_False_False": 0.0, "out_relative_l2_0_False_False_False_False": 0.0, "max_gradient_relative_l2_0_False_False_False_False": 0.0, "out_relative_l2_0_False_True_True_False": 0.0, "max_gradient_relative_l2_0_False_True_True_False": 0.0, "out_relative_l2_0_False_True_False_True": 0.0, "max_gradient_relative_l2_0_False_True_False_True": 0.0}}
