@@ -5,7 +5,7 @@
 - Category `sft-step-time`
 - Reference row `muse-glimmer-30b-sft-lora-1gpu`
 - Team lead @frinkleko
-- Candidate branch `opt-meta/glimmer-pointwise-residual`
+- Candidate branch `opt-meta/glimmer-pointwise-full-report`
 
 ## Change
 
@@ -13,7 +13,7 @@ Fuse pointwise work around the frozen centered norms and residual additions on s
 
 ## Result
 
-The new norm passes the in-image source and GPU tests. The direct timing checks, cold replay, 200-update loss checks and deterministic first-gradient check passed. The full official row is running. [Incremental record](evidence/glimmer-pre-attention-norm/README.md)
+The full official row measured **1.0953×** on one H200. All nine shapes that fit in both runs gained throughput across the three paired repetitions. The candidate completed 32K×1 at **119.6 GiB** allocated, where the baseline ran out of memory. [Official report](evidence/glimmer-pre-attention-norm/7683404/report.txt) · [Qualification](evidence/glimmer-pre-attention-norm/README.md)
 
 ## Reproduce
 

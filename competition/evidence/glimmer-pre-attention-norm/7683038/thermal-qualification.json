@@ -1,0 +1,18 @@
+{
+  "retained_recordings": [
+    "./muse-glimmer-30b-sft-lora-1gpu/max-batch/1024x1/recording.json",
+    "./muse-glimmer-30b-sft-lora-1gpu/max-batch/1024x2/recording.json",
+    "./muse-glimmer-30b-sft-lora-1gpu/max-batch/1024x4/recording.json",
+    "./muse-glimmer-30b-sft-lora-1gpu/max-batch/1024x8/recording.json",
+    "./muse-glimmer-30b-sft-lora-1gpu/max-batch/1024x16/recording.json",
+    "./muse-glimmer-30b-sft-lora-1gpu/max-batch/2048x1/recording.json",
+    "./muse-glimmer-30b-sft-lora-1gpu/max-batch/2048x2/recording.json",
+    "./muse-glimmer-30b-sft-lora-1gpu/max-batch/2048x4/recording.json"
+  ],
+  "sample_scope": "Last 300 samples when taken before the snapshot",
+  "samples_at_or_above_80_percent_utilization": 260,
+  "samples_below_600_mhz": 255,
+  "max_temperature_c": 93,
+  "verdict": "Cancelled for sustained thermal throttling after saving partial recordings.",
+  "retry_job": "7683404"
+}

@@ -1,0 +1,7 @@
+JobID|State|Elapsed|ExitCode|NodeList|AllocTRES
+7680415|CANCELLED by 3564172|03:04:07|0:0|atl1-1-03-018-2-0|billing=16,cpu=16,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1
+7680415.batch|CANCELLED|03:04:07|0:0|atl1-1-03-018-2-0|cpu=16,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1
+7680415.extern|CANCELLED|03:04:07|0:0|atl1-1-03-018-2-0|billing=16,cpu=16,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1
+7680415.0|COMPLETED|00:00:00|0:0|atl1-1-03-018-2-0|cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1
+7680415.1|FAILED|00:00:01|1:0|atl1-1-03-018-2-0|cpu=1,mem=100G,node=1
+7680415.2|COMPLETED|00:00:00|0:0|atl1-1-03-018-2-0|cpu=1,mem=100G,node=1
