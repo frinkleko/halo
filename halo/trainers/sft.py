@@ -14,6 +14,7 @@ import transformers
 from peft import PeftModelForCausalLM, PeftType
 from torch.distributed.tensor import DTensor
 from transformers import Trainer
+from transformers.loss.loss_utils import ForCausalLMLoss
 from transformers.models.inkling2_loop.modeling_inkling2_loop import (
     Inkling2LoopCausalLMOutputWithPast,
     Inkling2LoopForConditionalGeneration,
@@ -331,6 +332,7 @@ class DistributedSFTTrainer(DistributedTrainerMixin, SFTTrainer):
             or not torch.is_grad_enabled()
             or torch.is_autocast_enabled("cuda")
             or torch.compiler.is_compiling()
+            or torch._C._are_functorch_transforms_active()
             or type(labels) is not torch.Tensor
             or labels.ndim != 2
             or labels.size(-1) < 2
@@ -340,11 +342,16 @@ class DistributedSFTTrainer(DistributedTrainerMixin, SFTTrainer):
             or inputs.keys() - _MINI_TEXT_INPUTS
         ):
             return None
+        base = base_transformers_model(model)
+        if (
+            base.loss_function is not ForCausalLMLoss
+            or getattr(base.forward, "__func__", None) is not _MINI_NATIVE_FORWARD
+        ):
+            return None
         targets = shift_labels_left(labels)
         count = targets.ne(LABEL_IGNORE_INDEX).sum()
         if not bool(count):
             return None
-        base = base_transformers_model(model)
         head = base.lm_head
         numerators = None
 

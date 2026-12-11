@@ -65,7 +65,7 @@ def warm_frozen_liger_mean(device: torch.device, vocab_size: int) -> None:
     for token_count in (1, 2, 16):
         logits.zero_()
         _cross_entropy_tile(logits, labels, token_count, "mean")
-    cross_entropy_backward(logits, torch.full((), 0.5, device=device))
+    cross_entropy_backward(logits, torch.full((), 0.5, device=device, dtype=torch.float32))
 
 
 class FrozenLigerHead(torch.autograd.Function):
