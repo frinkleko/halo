@@ -1,5 +1,7 @@
 """Bound FP32 cross-entropy scratch while keeping native frozen-head GEMMs."""
 
+from functools import cache
+
 import torch
 import triton
 from liger_kernel.ops.cross_entropy import MAX_FUSED_SIZE, cross_entropy_backward, liger_cross_entropy_kernel
@@ -53,6 +55,17 @@ def _cross_entropy_tile(logits: torch.Tensor, labels: torch.Tensor, token_count:
         num_warps=32,
     )
     return losses
+
+
+@cache
+def warm_frozen_liger_mean(device: torch.device, vocab_size: int) -> None:
+    """Compile the mean-loss and scaled backward variants before a bounded head runs."""
+    logits = torch.zeros((2, vocab_size), device=device, dtype=torch.float32)
+    labels = torch.zeros(2, device=device, dtype=torch.long)
+    for token_count in (1, 2, 16):
+        logits.zero_()
+        _cross_entropy_tile(logits, labels, token_count, "mean")
+    cross_entropy_backward(logits, torch.full((), 0.5, device=device))
 
 
 class FrozenLigerHead(torch.autograd.Function):
