@@ -81,7 +81,7 @@ def _resolve_native_head_token_limit(device_budget: int, vocab_size: int) -> int
 
 def _find_frozen_inkling_model(model):
     peft = unwrap_toolkit_wrappers(model)
-    if type(peft) is not PeftModelForCausalLM or peft.active_peft_config.peft_type != PeftType.LORA:
+    if not isinstance(peft, PeftModelForCausalLM) or peft.active_peft_config.peft_type != PeftType.LORA:
         return None
     base = base_transformers_model(peft)
     if (
