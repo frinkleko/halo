@@ -1,0 +1,582 @@
+{
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "candidate": "c13792dad5a0ef5836dc40f1cc2b61407cc724c1",
+  "image_format": "sif",
+  "paired_medians_geomean": 1.8961956062129321,
+  "noise_adjusted_geomean": 1.8984395871596744,
+  "medians_by_arm_geomean": {
+    "baseline": 1133.2409767036784,
+    "candidate": 2151.3895319657554
+  },
+  "points": {
+    "1024x1": {
+      "baseline": 407.9799229360473,
+      "value": 1027.0745552855844,
+      "paired_speedup": {
+        "median": 2.5174634768647257,
+        "pairs": [
+          2.524371337005115,
+          2.510964730106363,
+          2.5174634768647257
+        ]
+      },
+      "arm_median_ratio": 2.5174634768647257,
+      "noise_margin": 0.016084564622993763,
+      "noise_adjusted_ratio": 2.5174634768647257,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        17.888981819152832,
+        17.888981342315674
+      ],
+      "audit": "7686116/measure-inkling-body-1024x1-audit-01-baseline/metrics.json"
+    },
+    "1024x12": {
+      "baseline": 1677.5280966566656,
+      "value": 2519.8132826576207,
+      "paired_speedup": {
+        "median": 1.502099003694567,
+        "pairs": [
+          1.502099003694567,
+          1.5042700984637276,
+          1.4959446855570047
+        ]
+      },
+      "arm_median_ratio": 1.502099003694567,
+      "noise_margin": 0.01,
+      "noise_adjusted_ratio": 1.502099003694567,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        73.08757305145264,
+        73.08757257461548
+      ],
+      "audit": "7686117/measure-inkling-body-1024x12-audit-01-baseline/metrics.json"
+    },
+    "2048x1": {
+      "baseline": 707.425791907505,
+      "value": 1932.0445797815557,
+      "paired_speedup": {
+        "median": 2.7172816895719265,
+        "pairs": [
+          2.6896083771603294,
+          2.7172816895719265,
+          2.7335877412096536
+        ]
+      },
+      "arm_median_ratio": 2.731091517842437,
+      "noise_margin": 0.011992447811571529,
+      "noise_adjusted_ratio": 2.731091517842437,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        22.907008171081543,
+        22.907007694244385
+      ],
+      "audit": "7686116/measure-inkling-body-2048x1-audit-01-baseline/metrics.json"
+    },
+    "2048x6": {
+      "baseline": 1728.4664032483006,
+      "value": 2639.9497843558715,
+      "paired_speedup": {
+        "median": 1.5282292670363622,
+        "pairs": [
+          1.5242043877062368,
+          1.530159688654009,
+          1.5282292670363622
+        ]
+      },
+      "arm_median_ratio": 1.5273364754991035,
+      "noise_margin": 0.01,
+      "noise_adjusted_ratio": 1.5273364754991035,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        73.08802080154419,
+        73.08802032470703
+      ],
+      "audit": "7687252/measure-inkling-body-2048x6-audit-01-baseline/metrics.json"
+    },
+    "4096x1": {
+      "baseline": 1100.999000114381,
+      "value": 2397.458042450593,
+      "paired_speedup": {
+        "median": 2.1718543281602183,
+        "pairs": [
+          2.1704087373459005,
+          2.1718543281602183,
+          2.1843330170871487
+        ]
+      },
+      "arm_median_ratio": 2.1775297181936812,
+      "noise_margin": 0.01047756097368089,
+      "noise_adjusted_ratio": 2.1775297181936812,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        32.94364643096924,
+        32.94364595413208
+      ],
+      "audit": "7686115/measure-inkling-body-4096x1-audit-01-baseline/metrics.json"
+    },
+    "4096x3": {
+      "baseline": 1735.8727156524624,
+      "value": 2655.558951282175,
+      "paired_speedup": {
+        "median": 1.5280013982191603,
+        "pairs": [
+          1.5270697197801568,
+          1.5312035959954848,
+          1.5280013982191603
+        ]
+      },
+      "arm_median_ratio": 1.5298120232761594,
+      "noise_margin": 0.01,
+      "noise_adjusted_ratio": 1.5298120232761594,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        73.08811521530151,
+        73.08811473846436
+      ],
+      "audit": "7687252/measure-inkling-body-4096x3-audit-01-baseline/metrics.json"
+    },
+    "8192x1": {
+      "baseline": 1500.7234197541936,
+      "value": 2538.3017875859096,
+      "paired_speedup": {
+        "median": 1.6913854706163398,
+        "pairs": [
+          1.6913854706163398,
+          1.6934071332950884,
+          1.6912728009852076
+        ]
+      },
+      "arm_median_ratio": 1.6913854706163398,
+      "noise_margin": 0.01,
+      "noise_adjusted_ratio": 1.6913854706163398,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        53.01631307601929,
+        53.01631259918213
+      ],
+      "audit": "7686115/measure-inkling-body-8192x1-audit-01-baseline/metrics.json"
+    }
+  },
+  "fit": {
+    "job": "7686114",
+    "scope": "custom quantized Inkling Mini EP2 LoRA",
+    "points": {
+      "8192x2": {
+        "pairs": [
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              115.60441645886749,
+              79.90735187288374
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              64.14844186464325,
+              61.53584731230512
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              64.04193610604852,
+              62.48756401613355
+            ],
+            "status": "fit-only"
+          }
+        ],
+        "median_exact_paired_speedup": null,
+        "three_exact_timed_pairs": false,
+        "three_pairs_confirm_both_oom": true
+      },
+      "16384x1": {
+        "pairs": [
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              63.2476968341507,
+              62.34385416703299
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              63.10641330014914,
+              61.24907050887123
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              63.53801270388067,
+              61.03853434091434
+            ],
+            "status": "fit-only"
+          }
+        ],
+        "median_exact_paired_speedup": null,
+        "three_exact_timed_pairs": false,
+        "three_pairs_confirm_both_oom": true
+      },
+      "32768x1": {
+        "pairs": [
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              73.14928620029241,
+              62.63674961589277
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              63.80552817275748,
+              63.93848417606205
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              63.43781766714528,
+              62.18706509890035
+            ],
+            "status": "fit-only"
+          }
+        ],
+        "median_exact_paired_speedup": null,
+        "three_exact_timed_pairs": false,
+        "three_pairs_confirm_both_oom": true
+      },
+      "1024x13": {
+        "pairs": [
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              70.39636759599671,
+              60.29247241001576
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              65.69056608574465,
+              60.68506137887016
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              62.48691680189222,
+              63.048552504274994
+            ],
+            "status": "fit-only"
+          }
+        ],
+        "median_exact_paired_speedup": null,
+        "three_exact_timed_pairs": false,
+        "three_pairs_confirm_both_oom": true
+      },
+      "2048x7": {
+        "pairs": [
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              70.29544134205207,
+              62.69512379774824
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              62.73618396604434,
+              61.28579644393176
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              63.23747388506308,
+              60.48462225915864
+            ],
+            "status": "fit-only"
+          }
+        ],
+        "median_exact_paired_speedup": null,
+        "three_exact_timed_pairs": false,
+        "three_pairs_confirm_both_oom": true
+      },
+      "4096x4": {
+        "pairs": [
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              62.88693702407181,
+              60.6345651820302
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              63.037503712810576,
+              60.68480629008263
+            ],
+            "status": "fit-only"
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "launch_wall_s": [
+              62.786907761823386,
+              60.584259261377156
+            ],
+            "status": "fit-only"
+          }
+        ],
+        "median_exact_paired_speedup": null,
+        "three_exact_timed_pairs": false,
+        "three_pairs_confirm_both_oom": true
+      }
+    }
+  },
+  "cold": {
+    "job": "7686175",
+    "scope": "custom quantized Inkling Mini EP2 LoRA",
+    "points": {
+      "4096x1": {
+        "pairs": [
+          {
+            "same_inputs": true,
+            "fit": [
+              "fits",
+              "fits"
+            ],
+            "launch_wall_s": [
+              216.73795917397365,
+              186.59246564097703
+            ],
+            "status": "exact",
+            "exact_fields": {
+              "num_steps": true,
+              "world_size": true,
+              "data_parallel_size": true,
+              "measured_from_step": true,
+              "losses": true,
+              "grad_norms": true,
+              "tokens_per_step_list": true,
+              "samples_per_step_list": true,
+              "batch_digests": true,
+              "layout_digests": true,
+              "stepped_parameters": true,
+              "parameter_steps": true,
+              "signals": true,
+              "order_verification": true,
+              "data_verification": true
+            },
+            "throughput_tokens_s_gpu": [
+              1092.9597329252556,
+              2406.3636358054173
+            ],
+            "raw_throughput_ratio": 2.201694685827901,
+            "peak_allocated_gib": [
+              32.94277238845825,
+              32.942771911621094
+            ],
+            "peak_reserved_gib": [
+              36.978515625,
+              36.978515625
+            ]
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "fits",
+              "fits"
+            ],
+            "launch_wall_s": [
+              209.02548153605312,
+              193.2001941781491
+            ],
+            "status": "exact",
+            "exact_fields": {
+              "num_steps": true,
+              "world_size": true,
+              "data_parallel_size": true,
+              "measured_from_step": true,
+              "losses": true,
+              "grad_norms": true,
+              "tokens_per_step_list": true,
+              "samples_per_step_list": true,
+              "batch_digests": true,
+              "layout_digests": true,
+              "stepped_parameters": true,
+              "parameter_steps": true,
+              "signals": true,
+              "order_verification": true,
+              "data_verification": true
+            },
+            "throughput_tokens_s_gpu": [
+              1096.7343382563788,
+              2408.5445793107465
+            ],
+            "raw_throughput_ratio": 2.1961057434746896,
+            "peak_allocated_gib": [
+              32.94277238845825,
+              32.942771911621094
+            ],
+            "peak_reserved_gib": [
+              36.978515625,
+              36.978515625
+            ]
+          }
+        ],
+        "median_exact_paired_speedup": 2.198900214651295,
+        "three_exact_timed_pairs": false,
+        "three_pairs_confirm_both_oom": false
+      }
+    },
+    "total_four_launch_seconds": 805.5561005291529
+  },
+  "long": {
+    "job": "7687253",
+    "audit": "measure-inkling-body-1024x1-audit-01-baseline/metrics.json",
+    "pairs": [
+      {
+        "fit": [
+          "fits",
+          "fits"
+        ],
+        "trace_fields": {
+          "batch_digests": true,
+          "layout_digests": true,
+          "data_verification": true,
+          "order_verification": true,
+          "losses": true,
+          "grad_norms": true,
+          "tokens_per_step_list": true,
+          "samples_per_step_list": true,
+          "parameter_steps": true,
+          "stepped_parameters": true,
+          "signals": true,
+          "canonical_sha256": true,
+          "steps": true,
+          "batch": true
+        },
+        "first_update_checks_by_rank": [
+          {
+            "head_input_sha256": true,
+            "head_input_gradient_sha256": true,
+            "optimizer_gradient_sha256": true,
+            "optimizer_parameter_sha256": true,
+            "local_gradients": true
+          },
+          {
+            "head_input_sha256": true,
+            "head_input_gradient_sha256": true,
+            "optimizer_gradient_sha256": true,
+            "optimizer_parameter_sha256": true,
+            "local_gradients": true
+          }
+        ],
+        "peak_allocated_gib": [
+          17.8891863822937,
+          17.889185905456543
+        ],
+        "steady_tokens_per_second_per_gpu": [
+          402.92472180297494,
+          982.9980740748445
+        ],
+        "exact": true
+      }
+    ]
+  },
+  "completed_points_in_interrupted_jobs": [
+    {
+      "job": "7686117",
+      "point": "1024x12"
+    }
+  ]
+}

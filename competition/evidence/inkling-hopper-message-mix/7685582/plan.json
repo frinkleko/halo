@@ -1,0 +1,278 @@
+{
+  "kind": "Inkling Mini Hopper checkpointed FP32 blend with an activation-volume cutoff",
+  "description": "Compare 2e5f1ca7 with candidate message blending on one node with two H100s. The 32 MiB tensor-volume cutoff keeps the small source path native. Check exactness and dispatch immediately around the cutoff, and record eight synthetic production-kernel timings spanning the threshold. After a real 4K dispatch witness, measure three same-allocation 25-update 1K and 4K pairs, with exactness, duration and memory retained. This retries the same source after ICE 7685155 completed the full CPU conventions suite but hit the process cleanup deadline before entering any GPU step.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "candidate-source-gates",
+      "argv": [
+        "bash",
+        "-c",
+        "cd /pilot/arms/candidate && export PYTHONPATH=$PWD && ruff check halo/kernels/inkling_message_mix.py halo/models/families/inkling2.py tests/gpu/models/test_inkling2_loop_message_mix.py tests/gpu/manifest.py && ruff format --check halo/kernels/inkling_message_mix.py halo/models/families/inkling2.py tests/gpu/models/test_inkling2_loop_message_mix.py tests/gpu/manifest.py && bash scripts/docs/check_links.sh agent-docs/models/inkling2.md && CUDA_VISIBLE_DEVICES= python -m pytest -q -m cpu tests/cpu/models/test_inkling2_loop.py tests/cpu/conventions/test_import_layering.py tests/cpu/conventions/test_class_forwards_through_helper.py tests/cpu/conventions/test_module_names.py tests/cpu/conventions/test_gpu_harness_conventions.py"
+      ],
+      "parser": "exit",
+      "timeout_s": 200,
+      "env": {
+        "HF_HUB_CACHE": "/pilot/cache/hf/hub",
+        "HF_DATASETS_CACHE": "/pilot/cache/hf/datasets",
+        "HF_MODULES_CACHE": "/pilot/cache/hf/modules",
+        "TRANSFORMERS_CACHE": "/pilot/cache/hf/hub"
+      }
+    },
+    {
+      "name": "validate-message-mix-cutoff",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "cd /pilot/arms/candidate && export PYTHONPATH=$PWD && python -m torch.distributed.run --standalone --nproc-per-node=2 tests/gpu/models/test_inkling2_loop_message_mix.py"
+      ],
+      "parser": "exit",
+      "timeout_s": 300
+    },
+    {
+      "name": "profile-message-mix-activation-volumes",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "cd /pilot/arms/candidate && export PYTHONPATH=$PWD && CUDA_VISIBLE_DEVICES=\"${CUDA_VISIBLE_DEVICES%%,*}\" python /assets/inkling-message-mix.py \"$1\" --production --mode paired --rows 640 1312 2016 2944 3616 3680 5152 7456",
+        "inkling-volume-profile",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "minimum_large_volume_speedup",
+      "direction": "higher",
+      "bounds": {
+        "exact": {
+          "min": 1,
+          "max": 1
+        },
+        "minimum_large_volume_speedup": {
+          "min": 1.1
+        }
+      },
+      "timeout_s": 180
+    },
+    {
+      "name": "inkling-body-canonical-1024",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "1024"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "inkling-body-canonical-4096",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "4096"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-ep2-message-mix-witness",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-message-mix-witness.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "8",
+        "--sequence",
+        "4096",
+        "--batch",
+        "1",
+        "--head-mode",
+        "native"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 600,
+      "blocks": 1,
+      "bounds": {
+        "fit_receipt": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "arm_overrides": {
+        "candidate": {
+          "env": {
+            "INKLING_PROBE_EP2_MESSAGE_MIX_WITNESS": "1"
+          }
+        }
+      }
+    },
+    {
+      "name": "inkling-ep2-message-mix-witness-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "1",
+        "--workload",
+        "inkling-ep2-message-mix-witness"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "inkling-ep2-message-mix-1024x1",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "25",
+        "--timing",
+        "--sequence",
+        "1024",
+        "--batch",
+        "1",
+        "--head-mode",
+        "native"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 600
+    },
+    {
+      "name": "inkling-ep2-message-mix-1024x1-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-ep2-message-mix-1024x1"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    },
+    {
+      "name": "inkling-ep2-message-mix-4096x1",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "25",
+        "--timing",
+        "--sequence",
+        "4096",
+        "--batch",
+        "1",
+        "--head-mode",
+        "native"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 600
+    },
+    {
+      "name": "inkling-ep2-message-mix-4096x1-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-ep2-message-mix-4096x1"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    }
+  ]
+}

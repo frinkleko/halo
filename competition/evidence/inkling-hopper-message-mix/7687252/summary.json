@@ -1,0 +1,143 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "c13792dad5a0ef5836dc40f1cc2b61407cc724c1"
+  },
+  "status": "pass",
+  "attempts": 19,
+  "parity": {},
+  "workloads": {
+    "inkling-body-2048x6": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.5242043877062368,
+        "2": 1.530159688654009,
+        "3": 1.5282292670363622
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.5282292670363622,
+        "mad": 0.0019304216176467826,
+        "min": 1.5242043877062368,
+        "p95": 1.5299666464922443,
+        "max": 1.530159688654009
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 1728.4664032483006,
+        "mad": 1.0097700721623823,
+        "min": 1727.4566331761382,
+        "p95": 1730.4972560686635,
+        "max": 1730.7229063820373
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 2639.9497843558715,
+        "mad": 5.413708521994067,
+        "min": 2634.5360758338775,
+        "p95": 2647.449159653897,
+        "max": 2648.2824235759
+      }
+    },
+    "inkling-body-2048x6-audit": {
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      }
+    },
+    "inkling-body-4096x3": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.5270697197801568,
+        "2": 1.5312035959954848,
+        "3": 1.5280013982191603
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.5280013982191603,
+        "mad": 0.000931678439003436,
+        "min": 1.5270697197801568,
+        "p95": 1.5308833762178524,
+        "max": 1.5312035959954848
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 1735.8727156524624,
+        "mad": 1.5775780057210795,
+        "min": 1734.2951376467413,
+        "p95": 1739.2924641536745,
+        "max": 1739.6724362093646
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 2655.558951282175,
+        "mad": 1.0421483893223922,
+        "min": 2652.4159366474532,
+        "p95": 2656.496884832565,
+        "max": 2656.601099671497
+      }
+    },
+    "inkling-body-4096x3-audit": {
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      }
+    }
+  }
+}

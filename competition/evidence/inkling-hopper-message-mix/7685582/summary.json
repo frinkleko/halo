@@ -1,0 +1,207 @@
+{
+  "commits": {
+    "baseline": "2e5f1ca753aedace66d3d21a2667f0b30a32a6a6",
+    "candidate": "c13792dad5a0ef5836dc40f1cc2b61407cc724c1"
+  },
+  "status": "pass",
+  "attempts": 26,
+  "parity": {},
+  "workloads": {
+    "inkling-ep2-message-mix-witness": {
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      }
+    },
+    "inkling-ep2-message-mix-witness-audit": {
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 1,
+        "mad": 0,
+        "min": 1,
+        "p95": 1.0,
+        "max": 1
+      }
+    },
+    "inkling-ep2-message-mix-1024x1": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 0.9734592646875718,
+        "2": 1.0115659943684958,
+        "3": 1.010877732966297
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.010877732966297,
+        "mad": 0.0006882614021987976,
+        "min": 0.9734592646875718,
+        "p95": 1.0114971682282758,
+        "max": 1.0115659943684958
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 1012.9497792144898,
+        "mad": 11.730115560612376,
+        "min": 1001.2196636538774,
+        "p95": 1031.8559990531157,
+        "max": 1033.9566901462963
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 1012.7997646453255,
+        "mad": 6.28504533671628,
+        "min": 1006.5147193086092,
+        "p95": 1022.8515152434816,
+        "max": 1023.9683764210545
+      }
+    },
+    "inkling-ep2-message-mix-1024x1-audit": {
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      }
+    },
+    "inkling-ep2-message-mix-4096x1": {
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0295352829060886,
+        "2": 1.0220280437276639,
+        "3": 1.0216035578393394
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 3,
+        "median": 1.0220280437276639,
+        "mad": 0.000424485888324444,
+        "min": 1.0216035578393394,
+        "p95": 1.028784558988246,
+        "max": 1.0295352829060886
+      },
+      "baseline": {
+        "samples": 3,
+        "median": 2355.0643432334186,
+        "mad": 4.033739032318408,
+        "min": 2338.926691449135,
+        "p95": 2358.694708362505,
+        "max": 2359.098082265737
+      },
+      "candidate": {
+        "samples": 3,
+        "median": 2408.007552977687,
+        "mad": 1.0657494100605618,
+        "min": 2406.9418035676263,
+        "p95": 2409.8574500189443,
+        "max": 2410.0629941346397
+      }
+    },
+    "inkling-ep2-message-mix-4096x1-audit": {
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 1.0
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 1.0,
+        "mad": 0.0,
+        "min": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 3,
+        "mad": 0,
+        "min": 3,
+        "p95": 3.0,
+        "max": 3
+      }
+    }
+  }
+}

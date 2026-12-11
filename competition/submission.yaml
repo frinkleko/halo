@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Faster frozen expert decoding and activation in Inkling Mini"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Decode packed expert rows in Hopper tiles and fuse the native softcapped SwiGLU during checkpointed training."
+description: "Decode packed expert rows in Hopper tiles, fuse the native softcapped SwiGLU, and fuse large checkpointed FP32 message blends."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -59,7 +59,7 @@ run:
   config: competition/evidence/inkling-frozen-ep2-swiglu/resolved-4096x1.yaml
   gpus: 2
   hardware: H100
-  minutes: 3.50
+  minutes: 3.62
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -71,45 +71,46 @@ run:
 result:
   metric: steady training throughput, geometric mean of shape medians
   unit: tokens/s/GPU
-  baseline: 1124.5922192404835
-  value: 2082.0593776963487
+  baseline: 1133.2409767036784
+  value: 2151.3895319657554
   repeats: 3
   seed: 42
   conditions: >-
-    Inkling-2-Mini revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 with
-    frozen NVFP4 and MXFP8 experts, native-head EP2 attention LoRA and canonical
-    UltraChat batches on two H100s. Three interleaved 25-update pairs per point,
-    with steps 6 through 25 measured. The geometric mean over seven common
-    fitting shapes is 1.85139x using the pinned noise rule.
-    All 21 pairs matched data, layout, losses, optimizer participation and the
-    first-gradient and update hashes on both ranks. The largest observed
-    peak allocated was 73.09 GiB in each arm. Both arms ran out of memory at
-    1Kx13, 2Kx7, 4Kx4, 8Kx2, 16Kx1 and 32Kx1 in all three paired attempts.
-    A separate 1Kx1 pair matched 200 updates. The four independent 4Kx1 cold
-    commands took 800.1 s in total.
-    The max-batch allocation recorded one GPU at up to 89 C and is included.
+    Inkling-2-Mini revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9, frozen
+    NVFP4/MXFP8 experts, native-head EP2 attention LoRA, canonical UltraChat
+    batches and two H100s. Three interleaved 25-update pairs per point, timed
+    from step 6 through 25. The seven-shape geometric mean is
+    1.89844x after applying the pinned noise rule.
+    All 21 pairs match training records and the first gradient and update
+    fingerprints on both ranks. The largest allocated peak was 73.09 GiB in
+    each arm. Both arms ran out of memory at 1Kx13, 2Kx7, 4Kx4, 8Kx2, 16Kx1
+    and 32Kx1 in three paired attempts. A separate pair matches 200 updates.
+    Four independent cold commands took 805.6 s in total.
+    The 1Kx12 point was fully verified before an inode quota interruption.
+    The incomplete higher-batch point and long proof were replayed on clean
+    allocations. The original partial receipts remain in the artifacts.
   points:
   - label: 1024x1
-    baseline: 404.8449066642028
-    value: 981.2409099052478
+    baseline: 407.9799229360473
+    value: 1027.0745552855844
   - label: 1024x12
-    baseline: 1657.9583739197976
-    value: 2438.495741178878
+    baseline: 1677.5280966566656
+    value: 2519.8132826576207
   - label: 2048x1
-    baseline: 702.1343400515245
-    value: 1873.859738667163
+    baseline: 707.425791907505
+    value: 1932.0445797815557
   - label: 2048x6
-    baseline: 1701.508413736465
-    value: 2528.4884129602515
+    baseline: 1728.4664032483006
+    value: 2639.9497843558715
   - label: 4096x1
-    baseline: 1103.4159751723
-    value: 2349.470843674927
+    baseline: 1100.999000114381
+    value: 2397.458042450593
   - label: 4096x3
-    baseline: 1710.7011263926752
-    value: 2543.4169138622833
+    baseline: 1735.8727156524624
+    value: 2655.558951282175
   - label: 8192x1
-    baseline: 1502.9187228392702
-    value: 2503.620306087149
+    baseline: 1500.7234197541936
+    value: 2538.3017875859096
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -184,12 +185,13 @@ artifacts:
 - competition/evidence/inkling-frozen-bank-row-tiles
 - competition/evidence/inkling-frozen-ep2-swiglu
 - competition/evidence/inkling-hopper-ep1-and-ep2
+- competition/evidence/inkling-hopper-message-mix
 agents:
 - name: Codex
   model: GPT-6
 notes: This custom comparison exercises the release checkpoint’s frozen NVFP4 and
   MXFP8 expert banks with the native output head and trainer on both arms.
-  The official single-H100 BF16 EP1 row is supplemental evidence.
+  The earlier source has a separately pinned official single-H100 BF16 EP1 result.
 limitations: The main result covers frozen-expert EP2 attention LoRA with the
   native head on one dual-H100 node. Both arms OOM at the 16K and 32K batch-one
   points. The earlier EP2 source has a separate H200 16Kx1 transfer in the artifacts.
