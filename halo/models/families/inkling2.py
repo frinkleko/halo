@@ -13,11 +13,14 @@ import torch.nn.functional as F
 import transformers.models.inkling2.modeling_inkling2 as inkling2_modeling
 import transformers.models.inkling2_loop.modeling_inkling2_loop as inkling2_loop_modeling
 
+from halo.kernels.inkling_message_mix import InklingMessageMix, supports_inkling_message_mix, warm_inkling_message_mix
 from halo.models.attention.inkling2_relative_flex import INKLING2_RELATIVE_FLEX
-from halo.models.gradient_checkpointing import patch_layer_forward
+from halo.models.gradient_checkpointing import active_recompute_scope, patch_layer_forward
 from halo.models.introspection.param_roles import FP32_INTERLAYER_RESIDUAL_ATTR
+from halo.models.kernel_warmups import register_kernel_warmup
 from halo.models.segment_markers import positions_restart
 from halo.models.upstream.upstream_guard import takes_legacy_cache_names, verify_upstream_parameters
+from halo.runtime.ranks import launcher_global_world_size
 
 # ``Inkling2TopKRouter``'s renormalization floor.
 _TOPK_WEIGHT_NORM_EPS = 1e-20
@@ -31,6 +34,9 @@ UPSTREAM_MESSAGE_ATTENTION_RESIDUAL_FORWARD = inkling2_loop_modeling.Inkling2Loo
 # whether a row restarts.
 _CROSSING_TAPS_ATTR = "_inkling2_crossing_taps"
 _RESTARTS_ATTR = "_inkling2_restarts"
+_MESSAGE_MIX_LAYOUT_ATTR = "_inkling2_message_mix_layout"
+# Amortize the layout checks and Triton dispatch over a large pointwise blend.
+_MESSAGE_MIX_MIN_BYTES = 32 * 2**20
 
 
 def _router_forward(self, hidden_states: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
@@ -66,15 +72,44 @@ def _gate_projection(linear: nn.Module, inputs: torch.Tensor) -> torch.Tensor:
     return linear(inputs.to(linear.weight.dtype)).float()
 
 
+def _warm_loop_message_mixes(model: nn.Module) -> None:
+    if launcher_global_world_size() != 2 or torch.__version__.split("+", 1)[0] != "2.11.0":
+        return
+    for gate in model.modules():
+        if type(gate) is inkling2_loop_modeling.Inkling2LoopMessageGate and getattr(gate, "_hf_hook", None) is None:
+            weight = gate.down_proj.weight
+            device = weight.device
+            if device.type == "cuda" and torch.cuda.get_device_capability(device) == (9, 0):
+                width = weight.shape[-1] // 2
+                warm_inkling_message_mix(device, width)
+                setattr(gate, _MESSAGE_MIX_LAYOUT_ATTR, (device, width))
+
+
 def _message_gate_forward(self, hidden_states: torch.Tensor, message: torch.Tensor) -> torch.Tensor:
     """Inkling-2-Mini's ``(1 - forget) * hidden + gain * message``. Upstream runs the two gate projections on fp32
     inputs against the weights it pins to fp32, which the run dtype casts."""
     hidden_states, message = hidden_states.float(), message.float()
     gate_hidden_states = torch.cat([self.norm(hidden_states), self.norm(message)], dim=-1)
     gate_hidden_states = self.down_proj(gate_hidden_states.to(self.down_proj.weight.dtype)).float()
-    forget_gate = torch.tanh(_gate_projection(self.forget_gate_proj, gate_hidden_states))
-    message_gate = torch.tanh(_gate_projection(self.message_gate_proj, gate_hidden_states))
-    return (1 - forget_gate) * hidden_states + message_gate * message
+    scope = active_recompute_scope()
+    may_fuse = (
+        self.training
+        and scope is not None
+        and scope.grad_enabled
+        and getattr(self, _MESSAGE_MIX_LAYOUT_ATTR, None) == (hidden_states.device, hidden_states.size(-1))
+        and not torch.compiler.is_compiling()
+        and not torch._C._are_functorch_transforms_active()
+        and hidden_states.nbytes >= _MESSAGE_MIX_MIN_BYTES
+    )
+    forget = _gate_projection(self.forget_gate_proj, gate_hidden_states)
+    if not may_fuse:
+        forget = forget.tanh()
+    gain = _gate_projection(self.message_gate_proj, gate_hidden_states)
+    if may_fuse:
+        if supports_inkling_message_mix(hidden_states, message, forget, gain):
+            return InklingMessageMix.apply(hidden_states, message, forget, gain)
+        forget = forget.tanh()
+    return (1 - forget) * hidden_states + gain.tanh() * message
 
 
 def _message_attention_residual_forward(self, block_states, partial_block_states, loop_layer_idx):
@@ -345,6 +380,7 @@ def apply_inkling2_patches() -> None:
     if message_residual.forward is not _message_attention_residual_forward:
         patch_layer_forward(message_residual, _message_attention_residual_forward)
         patch_layer_forward(message_gate, _message_gate_forward)
+        register_kernel_warmup(_warm_loop_message_mixes)
     # A later pass hands each looped layer its messages as an fp32 positional input, which one process keeps fp32. The
     # FSDP2 wrap's forward-input cast would round them to the run dtype at every looped layer, so it is left off.
     for name in ("SlidingLoopDecoderLayer", "FullLoopDecoderLayer"):
