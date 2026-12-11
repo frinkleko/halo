@@ -12,7 +12,7 @@ The Hopper decoder groups rows from frozen NVFP4 and MXFP8 banks and keeps each 
 
 ## Result
 
-The combined source measured **1.89844×** steady SFT throughput on two H100s across seven shared-fitting shapes. All 21 pairs of 25 updates matched the training trace and the first gradients and parameter updates on both ranks. Both arms peaked at **73.09 GiB** and ran out of memory at 16K×1 and 32K×1. A separate 1K×1 pair matched **200 updates**. [Primary EP2 matrix](evidence/inkling-hopper-message-mix/production-matrix.json) · [Earlier official EP1 result](evidence/inkling-hopper-ep1-and-ep2/7663181/report.txt)
+The combined source measured **1.89844×** steady SFT throughput on two H100s across seven shared-fitting shapes. All 21 pairs of 25 updates matched the training trace and the first gradients and parameter updates on both ranks. Both arms peaked at **73.09 GiB** and ran out of memory at 16K×1 and 32K×1. A separate 1K×1 pair matched **200 updates**. [Primary EP2 matrix](evidence/inkling-hopper-message-mix/production-matrix.json) · [Same-source official EP1 result](evidence/inkling-hopper-message-mix/7687807/report.txt)
 
 ## Reproduce
 

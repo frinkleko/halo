@@ -191,7 +191,7 @@ agents:
   model: GPT-6
 notes: This custom comparison exercises the release checkpoint’s frozen NVFP4 and
   MXFP8 expert banks with the native output head and trainer on both arms.
-  The earlier source has a separately pinned official single-H100 BF16 EP1 result.
+  The same source passed the official single-H100 BF16 EP1 row as a supplemental measurement.
 limitations: The main result covers frozen-expert EP2 attention LoRA with the
   native head on one dual-H100 node. Both arms OOM at the 16K and 32K batch-one
   points. The earlier EP2 source has a separate H200 16Kx1 transfer in the artifacts.
