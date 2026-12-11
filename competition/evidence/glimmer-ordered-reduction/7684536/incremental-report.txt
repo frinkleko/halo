@@ -1,0 +1,9 @@
+muse-glimmer-30b-sft-lora-1gpu: base 25cc7ace1136, head ce19e9450ecd
+point                    base tokens/s/GPU   head tokens/s/GPU  speedup  base GiB  head GiB  checks
+seq 2k, batch 8                    2,581.9             2,666.4    1.033     111.8     111.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 4k, batch 1                    2,413.0             2,479.1    1.027      71.2      71.2  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+gain (geometric mean over 2 of 2 points): 1.030 (+3.0%, 2 points outside noise)
+
+No result block:
+- --points left out 1024x1, 1024xmax, 2048x1, 2048xmax, 4096xmax, 8192x1, 8192xmax, 16384x1, 16384xmax, 32768x1, 32768xmax; the result block reports every point of the row
+- --points added 2048x8, which the row does not have

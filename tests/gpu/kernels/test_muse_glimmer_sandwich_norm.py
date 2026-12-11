@@ -14,6 +14,7 @@ from transformers.models.muse_glimmer.modeling_muse_glimmer import (
     MuseGlimmerTextDecoderLayer,
 )
 
+import halo.kernels.frozen_sandwich_norm as frozen_norm_kernels
 from halo.model_loading.finalization import finalize_loaded_model
 from halo.models.families import muse_glimmer
 from tests.common.harness import gpu_test_main, record_check
@@ -70,6 +71,54 @@ def _exercise_exact_norm(device, width, add_residual):
     actual_grads = torch.autograd.grad(actual, inputs, dy)
     for want, got in zip((expected, *expected_grads), (actual, *actual_grads), strict=True):
         assert torch.equal(want.view(torch.int16), got.view(torch.int16))
+
+
+def _pinned_reduction_runtime():
+    return (
+        str(torch.__version__) == "2.11.0+cu130"
+        and torch.version.git_version == "70d99e998b4955e0049d13a98d77ae1b14db1f45"
+        and torch.cuda.memory.get_allocator_backend() == "native"
+    )
+
+
+def _check_ordered_reduction_warmup(device):
+    apply = frozen_norm_kernels._apply_ordered_reduction
+    with patch.object(frozen_norm_kernels, "_apply_ordered_reduction", wraps=apply) as reduction:
+        frozen_norm_kernels.warm_frozen_sandwich_norm(device, 6656, 1e-6, 1e-6)
+    expected = [((16, 6656), True), ((16, 6656), False)] if _pinned_reduction_runtime() else []
+    assert [(tuple(call.args[0].shape), call.kwargs["square"]) for call in reduction.call_args_list] == expected
+
+
+def _exercise_ordered_reduction(device, rows, reentrant):
+    torch.manual_seed(6656)
+    norm = MuseGlimmerTextCenteredRMSNorm(6656).to(device=device, dtype=torch.bfloat16).requires_grad_(False)
+    norm.weight.copy_(torch.randn_like(norm.weight) * 0.17)
+    values, residual = (torch.randn((rows, 6656), dtype=torch.bfloat16, device=device) for _ in range(2))
+    dy = (values.float() / (1.0 + norm.weight.float())).bfloat16()
+
+    def run(forward):
+        inputs = tuple(tensor.detach().requires_grad_() for tensor in (values, residual))
+        output = checkpoint(forward, *inputs, use_reentrant=True) if reentrant else forward(*inputs)
+        output.backward(dy)
+        return output.detach(), *(tensor.grad for tensor in inputs)
+
+    expected = run(lambda inp, res: res + norm(inp))
+    apply_reduce = frozen_norm_kernels._apply_ordered_reduction
+    apply_pointwise = frozen_norm_kernels._apply_pointwise
+    with (
+        patch.object(frozen_norm_kernels, "_apply_ordered_reduction", wraps=apply_reduce) as reduction,
+        patch.object(frozen_norm_kernels, "_apply_pointwise", wraps=apply_pointwise) as pointwise,
+    ):
+        actual = run(lambda inp, res: muse_glimmer.frozen_residual_norm(inp, res, norm.weight, norm.eps))
+    for want, got in zip(expected, actual, strict=True):
+        assert torch.equal(want.view(torch.int16), got.view(torch.int16))
+    forwards = 2 if reentrant else 1
+    fused = rows >= 16 and _pinned_reduction_runtime()
+    assert [call.kwargs["square"] for call in reduction.call_args_list] == (
+        [True] * forwards + [False] if fused else []
+    )
+    stock_reductions = [call.args[-1] for call in pointwise.call_args_list if call.args[-1] in ("square", "inner")]
+    assert stock_reductions == ([] if fused else ["square"] * forwards + ["inner"])
 
 
 def _exercise(device, metrics, layer_idx, reentrant, freeze, train_tail, train_input):
@@ -164,6 +213,18 @@ def run(ctx):
     if torch.cuda.get_device_capability(ctx.device) != (9, 0):
         return {"checks": {"hopper_kernel_not_applicable": True}}
     checks, metrics = {}, {}
+    record_check(
+        checks,
+        "warm both ordered reductions at the release width",
+        partial(_check_ordered_reduction_warmup, ctx.device),
+    )
+    for rows in (15, 16):
+        for reentrant in (False, True):
+            record_check(
+                checks,
+                f"release-width reduction dispatch rows={rows} reentrant={reentrant}",
+                partial(_exercise_ordered_reduction, ctx.device, rows, reentrant),
+            )
     for width in (512, 6656):
         record_check(checks, f"exact eager residual width={width}", partial(_exercise_exact_pair, ctx.device, width))
         for add_residual in (False, True):
