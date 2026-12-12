@@ -59,6 +59,8 @@ With `use_liger_kernel: true` it swaps `Mistral4RMSNorm` for Liger's fused RMSNo
 
 `mistral3` checkpoints load as `Mistral3ForConditionalGeneration`, whose own head runs, so the Liger dispatch forces the fused loss off for them and keeps CE ([Liger Kernels](../optimization/liger-kernels.md#fused-loss-under-a-multimodal-wrapper)).
 
+Set `HALO_MISTRAL_TILED_LIGER_CE=1` to score large BF16 training logits in FP32 row tiles. The causal shift, single reduction, explicit trainer denominator and output logits are preserved. Backward replays one tile at a time. This lowers peak memory at the cost of an extra cross-entropy pass.
+
 RoPE stays unfused, as Liger's `liger_rotary_pos_emb` does not model YaRN with the llama-4 logarithmic scale. The spec leaves `rope` off, and `rope: true` in `liger_kernel_config` raises `NotImplementedError`.
 
 ## Model loading
@@ -73,6 +75,12 @@ Both `Mistral3ForConditionalGeneration` and `Mistral4ForCausalLM` are registered
 `auto_load_model(model_class=...)` pins another class.
 
 Inside the multimodal wrapper the text backbone is at `model.model.language_model`. The EP / CP / TP / FSDP plumbing checks that path first (then its `.layers`), falling back to `model.model.layers` for the standalone causal LM, so VLM checkpoints get the same selective TP / FSDP2 treatment.
+
+On single-node EP2, `frozen_quantized_experts: true` can keep the static E4M3 release's routed expert banks and their
+per-expert BF16 scales in their original format. Use explicit text-attention LoRA targets and BF16 grouped GEMM.
+The other weights decode at load. Expert projections decode one local bank at a time into the normal BF16 matmul
+layout for each forward and input-gradient calculation. This saves resident memory and adds decode time. Save only
+the attention adapters with this option.
 
 ## Configs
 

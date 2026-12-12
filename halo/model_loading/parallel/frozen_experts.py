@@ -17,7 +17,7 @@ from halo.checkpoint.reading import resolve_checkpoint_weights
 from halo.distributed.expert_parallel.families.roster import frozen_bank_families
 from halo.model_loading.finalization import get_quant_method
 from halo.model_loading.lazy_safetensors.conversion import dequantizes_loop_experts
-from halo.model_loading.lazy_safetensors.conversion_selection import family_key_mapping
+from halo.model_loading.lazy_safetensors.conversion_selection import family_key_mapping, is_mistral_static_fp8
 from halo.models.introspection.config_access import config_model_types
 from halo.models.moe.expert_lora_spec import ExpertLoraSpec
 from halo.models.moe.family_specs import FrozenExpertSlot, MoEFamilySpec, find_moe_family_spec_for_config
@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 _HEADER_FORMATS = {"U8": "nvfp4", "F8_E4M3": "mxfp8"}
 _FLOAT_HEADERS = frozenset({"BF16", "F16", "F32"})
-_SAFETENSORS_DTYPES = {"U8": torch.uint8, "F8_E4M3": torch.float8_e4m3fn, "F32": torch.float32}
+_SAFETENSORS_DTYPES = {"U8": torch.uint8, "F8_E4M3": torch.float8_e4m3fn, "F32": torch.float32, "BF16": torch.bfloat16}
 
 
 def supports_frozen_experts(spec: MoEFamilySpec | None) -> bool:
@@ -38,7 +38,7 @@ def reject_frozen_experts_family(config) -> None:
     """Refuse ``frozen_quantized_experts`` on a model whose family's EP layer holds no frozen banks."""
     if not supports_frozen_experts(find_moe_family_spec_for_config(config)):
         raise ValueError(
-            f"frozen_quantized_experts keeps a release's NVFP4/MXFP8 expert layout, which is implemented for "
+            f"frozen_quantized_experts keeps a release's quantized expert layout, which is implemented for "
             f"{[spec.model_types[0] for spec in frozen_bank_families()]}; this checkpoint is "
             f"{getattr(config, 'model_type', None)!r}."
         )
@@ -63,6 +63,9 @@ def reject_packed_release_without_frozen_experts(config) -> None:
     spec = find_moe_family_spec_for_config(config)
     method = get_quant_method(getattr(config, "quantization_config", None))
     if spec is None or method not in {slot.sidecars.quant_method for slot in spec.frozen_expert_slots}:
+        return
+    if method == "fp8" and is_mistral_static_fp8(config.to_dict()):
+        # The normal EP loader can also dequantize this release completely to BF16.
         return
     conversions = (
         entry
@@ -109,12 +112,19 @@ def _swap_in_packed_slot(
 ) -> None:
     """Swap ``slot``'s bf16 parameter on ``module`` for meta buffers of the packed weight and its sidecars."""
     sidecars = slot.sidecars
+    block_key = f"{disk_key}{sidecars.block_scale}"
+    scale_header = header(block_key)
+    if sidecars.quant_method == "fp8":
+        dtype, shape = weight_header
+        if dtype != "F8_E4M3" or len(shape) != 3 or scale_header != ("BF16", (shape[0], 1, 1)):
+            raise ValueError(f"{disk_key}: static FP8 experts need E4M3 [E,N,K] and BF16 scales [E,1,1].")
     del module._parameters[slot.weight]
     _meta_buffer(module, slot.weight, weight_header, disk_key)
-    block_key = f"{disk_key}{sidecars.block_scale}"
-    _meta_buffer(module, slot.scale, header(block_key), block_key)
+    _meta_buffer(module, slot.scale, scale_header, block_key)
     if _HEADER_FORMATS[weight_header[0]] != "nvfp4":
         return
+    if sidecars.global_scale is None:
+        raise ValueError(f"{disk_key}: a frozen NVFP4 slot requires a global scale.")
     global_key = f"{disk_key}{sidecars.global_scale}"
     _meta_buffer(module, slot.global_scale, header(global_key), global_key)
     if sidecars.global_denominator is not None:
@@ -155,7 +165,7 @@ def apply_frozen_bank_slots(model: nn.Module, model_path: str) -> None:
         if not all(dtype in _HEADER_FORMATS for dtype in stored):
             raise ValueError(
                 f"frozen_quantized_experts: {name} stores {disk_keys} as {stored}. A frozen bank needs a layer's expert "
-                f"projections all packed (NVFP4 or MXFP8), and a layer whose experts are all floats keeps them. "
+                f"projections all packed or static FP8, and a layer whose experts are all floats keeps them. "
                 f"Export the checkpoint again with every layer's expert projections in one format."
             )
         for slot, disk_key, weight_header in zip(slots, disk_keys, headers, strict=True):
@@ -165,7 +175,7 @@ def apply_frozen_bank_slots(model: nn.Module, model_path: str) -> None:
         if float_keys:
             raise ValueError(
                 f"frozen_quantized_experts: every expert tensor is stored as a float (e.g. {float_keys[0]!r}), not a "
-                f"packed NVFP4 or MXFP8 tensor. A bf16 checkpoint trains without frozen_quantized_experts."
+                f"quantized tensor. A bf16 checkpoint trains without frozen_quantized_experts."
             )
         raise ValueError("frozen_quantized_experts: the model has no fused expert container to keep frozen")
     unread = [rf"\.{re.escape(slot.hub_stem + suffix)}$" for slot in slots for suffix in slot.sidecars.unread]

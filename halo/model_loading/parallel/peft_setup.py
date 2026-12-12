@@ -28,6 +28,7 @@ from halo.models.attention.gpt_oss_sinks import SinksPolicy, stamped_sinks_polic
 from halo.models.introspection.param_roles import EMBEDDING_HEAD_MARKERS, is_normalization_module
 from halo.models.moe.config_fields import has_routed_experts
 from halo.models.moe.expert_lora_spec import ExpertLoraSpec, expert_target_projections
+from halo.models.moe.family_specs import MISTRAL4, find_moe_family_spec_for_config
 from halo.models.peft_adapters import adapted_tied_embeddings
 from halo.models.peft_targets import lora_target_paths, reject_lora_targets_hidden_by_cp
 from halo.runtime.consensus import reject_across_ranks, reject_divergent_settings
@@ -299,9 +300,22 @@ def build_peft_config(model: torch.nn.Module, model_config: ModelArguments) -> o
     ]:
         model_config.lora_target_modules = INCLUDE_LINEAR_LAYERS_SHORTHAND
     peft_config = get_peft_config(model_config)
-    if peft_config is not None and getattr(peft_config, "target_modules", None):
+    frozen_mistral = find_moe_family_spec_for_config(getattr(model, "config", None)) is MISTRAL4 and any(
+        layer.FAMILY is MISTRAL4 and layer.has_frozen_banks for _, layer in named_ep_layers(model)
+    )
+    has_targets = peft_config is not None and bool(getattr(peft_config, "target_modules", None))
+    matched = set()
+    if has_targets:
         reject_lora_targets_hidden_by_cp(model, peft_config)
         matched = lora_target_paths(model, peft_config)
+    if frozen_mistral and (
+        not matched
+        or peft_config.modules_to_save
+        or peft_config.bias != "none"
+        or any(type(model.get_submodule(path.rpartition(".")[0])).__name__ != "Mistral4Attention" for path in matched)
+    ):
+        raise ValueError("Mistral's frozen static FP8 experts need explicit text attention LoRA targets only.")
+    if has_targets:
         _exclude_unadaptable_lora_targets(model, peft_config, matched)
         peft_config.target_modules = resolve_lora_target_modules(model, peft_config, matched)
     return peft_config

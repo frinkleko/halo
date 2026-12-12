@@ -537,6 +537,26 @@ def _model_with_applied(applied):
     return types.SimpleNamespace(config=types.SimpleNamespace(_halo_liger_applied_config=applied))
 
 
+@pytest.mark.parametrize("tiled_ce", ["0", "1"])
+def test_mistral_tiled_ce_installs_without_changing_cpu_loss(monkeypatch, tiled_ce):
+    monkeypatch.setenv("HALO_MISTRAL_TILED_LIGER_CE", tiled_ce)
+    model = torch.nn.Module()
+    model.config = types.SimpleNamespace(
+        model_type="mistral3",
+        get_text_config=lambda: types.SimpleNamespace(model_type="mistral4"),
+        _halo_liger_applied_config={"cross_entropy": True},
+    )
+    model.loss_function = loss_utils.ForCausalLMLoss
+    finalize_liger_after_direct_load(_training_config(None), True, model)
+
+    assert (model.loss_function is not loss_utils.ForCausalLMLoss) == (tiled_ce == "1")
+    logits = torch.arange(12, dtype=torch.bfloat16).reshape(1, 3, 4).requires_grad_()
+    labels = torch.tensor([[1, 2, 3]])
+    expected = loss_utils.ForCausalLMLoss(logits, labels, 4, num_items_in_batch=2)
+    actual = model.loss_function(logits, labels, 4, num_items_in_batch=2)
+    torch.testing.assert_close(actual, expected, atol=0, rtol=0)
+
+
 def test_finalize_keeps_flag_for_effective_flce():
     """Zaya: the model returns no logits, and TRL's non-liger branches would slice a 1-token logit tensor."""
     training_config = _training_config(None)

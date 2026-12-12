@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import torch
 
+from halo.distributed.expert_parallel.moe_layer.frozen_banks import EPFrozenBankMixin
 from halo.distributed.expert_parallel.moe_layer.shared_experts_layer import EPGroupLimitedMoELayerBase
 from halo.models.moe.family_specs import MISTRAL4
 
 
-class EPMistral4MoELayer(EPGroupLimitedMoELayerBase):
+class EPMistral4MoELayer(EPFrozenBankMixin, EPGroupLimitedMoELayerBase):
     HF_MODULE_NAMES = ("Mistral4MoE",)
     FAMILY = MISTRAL4
 

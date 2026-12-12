@@ -19,6 +19,7 @@ from halo.distributed.tensor_parallel.parallelize_attention import (
     validate_tp_head_divisibility,
 )
 from halo.env import is_accelerate_launch
+from halo.model_loading.lazy_safetensors.conversion_selection import is_mistral_static_fp8
 from halo.model_loading.lazy_safetensors.meta_shell import MetaShellBuildError, instantiate_on_meta
 from halo.model_loading.parallel.frozen_experts import (
     reject_frozen_expert_lora,
@@ -37,7 +38,7 @@ from halo.models.moe.config_fields import (
     resolve_expert_count,
     resolve_expert_ffn_width,
 )
-from halo.models.moe.family_specs import find_moe_family_spec_for_config
+from halo.models.moe.family_specs import MISTRAL4, find_moe_family_spec_for_config
 
 
 def _divisors_up_to(value: int, ceiling: int) -> list[int]:
@@ -99,6 +100,7 @@ def reject_unsupported_model(
 ) -> None:
     """Refuse what this model's ``config.json`` cannot take under ``pc``, before the process groups."""
     reject_trainable_sinks_without_sinks(model_config, sinks_policy)
+    spec = find_moe_family_spec_for_config(model_config)
     # Read only by the EP layers; a model with none trains at the run dtype whatever these say.
     if (pc.ep_fp32_router or pc.ep_fp32_experts) and not wraps_experts:
         raise ValueError(
@@ -110,6 +112,19 @@ def reject_unsupported_model(
     if pc.frozen_quantized_experts:
         reject_frozen_experts_family(model_config)
         reject_frozen_expert_lora(model_config, pc.expert_lora)
+        if spec is MISTRAL4 and (
+            not is_mistral_static_fp8(model_config.to_dict())
+            or pc.world_size != 2
+            or pc.ep_size != 2
+            or pc.ep_scope != "node"
+            or max(pc.cp_size, pc.tp_size, pc.pp_size) > 1
+            or not pc.use_grouped_gemm
+            or pc.ep_fp32_experts
+        ):
+            raise ValueError(
+                "Mistral's frozen experts need the static FP8 release, single-node EP2 with BF16 grouped GEMM, "
+                "and no other parallel axis."
+            )
     else:
         reject_packed_release_without_frozen_experts(model_config)
     if pc.ep_size > 1:
@@ -124,7 +139,6 @@ def reject_unsupported_model(
                 f"(the topology gates narrow this further — a single-domain job takes 2 or the "
                 f"domain width)."
             )
-    spec = find_moe_family_spec_for_config(model_config)
     if pc.expert_tp_size > 1 and spec is not None and spec.expert_tp_refusal is not None:
         raise ValueError(
             f"expert_tensor_parallel_size={pc.expert_tp_size} cannot train {model_config.model_type!r}: expert TP sums "
