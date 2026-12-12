@@ -6,7 +6,7 @@ The bounded head retains the full BF16 input and gradient GEMMs. It computes Min
 
 At 1K×13, 2K×7, 4K×4 and 8K×2 the candidate completed eight updates in each of three attempts. The repeated candidate training records and first updates match on those four configurations. Each stock attempt OOMed. Further 4K×5 and 8K×3 probes hit CUDA OOM on both sides. [Short-length capacity](7700253) · [4K and 8K capacity](7700254) · [Next batches](7700906)
 
-The 1K×17, 1K×18, 2K×8 and 2K×9 candidate runs each completed all three 25-update repeats. Training records and first updates match across candidate repeats. Stock hit CUDA OOM in all twelve trials. At 1K×18 and 2K×9 the candidate allocates about **76.42 GiB**. [1K higher batches](7700877) · [2K higher batches](7700892)
+The 1K×17, 1K×18, 2K×8 and 2K×9 candidate runs each completed all three 25-update repeats. Training records and first updates match across candidate repeats. Stock hit CUDA OOM in all twelve trials. At 1K×18 and 2K×9 the candidate allocates about **76.42 GiB**. Both arms hit CUDA OOM in every 1K×19 and 2K×10 attempt. [1K higher batches](7700877) · [2K higher batches](7700892) · [Confirmed upper boundaries](7701293)
 
 Four isolated cold 4K×1 commands took **852.39 s**. Four cold 16K×1 commands took **1645.90 s**. Both candidate 16K launches completed 25 updates and their training records match. Both stock launches hit CUDA OOM. One GPU in the 16K cold allocation dropped to 345 MHz under high utilization, so the receipt serves as a capacity and wall-budget check. [4K cold replay](7700261) · [16K cold replay](7700287) · [16K replay scripts](capacity-replay)
 

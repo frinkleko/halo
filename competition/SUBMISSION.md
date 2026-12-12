@@ -12,7 +12,7 @@ The Hopper decoder groups rows from frozen NVFP4 and MXFP8 banks and keeps each 
 
 ## Result
 
-The combined source measured **1.90875×** steady SFT throughput on two H100s across seven shared-fitting shapes. All 21 pairs of 25 updates matched the training trace and the first gradients and parameter updates on both ranks. A separate 1K×1 pair matched **200 updates**. At 16K×1 the candidate completed three 25-update runs at **69.446 GiB** and the stock trainer hit CUDA OOM in each repeat. Candidate repeats matched the same-allocation literal Liger reference. Both arms reached CUDA OOM at 16K×2 and 32K×1. [EP2 matrix](evidence/inkling-h100-bounded-head/production-matrix.json) · [Capacity and exactness](evidence/inkling-h100-bounded-head)
+The combined source measured **1.90875×** steady SFT throughput on two H100s across seven shared-fitting shapes. All 21 pairs of 25 updates matched the training trace and the first gradients and parameter updates on both ranks. A separate 1K×1 pair matched **200 updates**. The largest fitting batches rise from 12 to 18 at 1K, 6 to 9 at 2K, 3 to 4 at 4K and 1 to 2 at 8K. The candidate completed three 25-update runs at 16K×1 at **69.446 GiB** and matched the same-allocation literal Liger reference. Stock OOMed at 16K×1, and both arms OOMed at 16K×2 and 32K×1. [EP2 matrix](evidence/inkling-h100-bounded-head/production-matrix.json) · [Capacity and exactness](evidence/inkling-h100-bounded-head)
 
 ## Reproduce
 

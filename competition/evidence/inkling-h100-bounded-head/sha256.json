@@ -128,10 +128,18 @@
   "7701177/gates.tsv": "7506c6905f507ff536b742a97a3daaf30d1d6853dc9eac5e828e61202b80e022",
   "7701177/pins.txt": "8e0082a4cf77f532a2727f1abe0d7137fa4d11b4ef7fc8cb71ee856b39a69a29",
   "7701177/slurm.txt": "39cd987a8553a2a02f36321f730c89437a8408e6436beac09989e704c1bd397e",
-  "README.md": "2df2e9d932bf9f687e26677f15b74d6b94bbb9b590dd2344120e5ce7aa811999",
+  "7701293/input-sha256.txt": "08df14487f7832d2f333ed27edd6e1e8cfc2f7f13f8f75fcfe42dd04caee1fac",
+  "7701293/measure-inkling-capacity-1024x19-audit-01-baseline.json": "5ca11eb54e1a5ca273ff6833bc840622576a64057d868fdd066297fff03a59b5",
+  "7701293/measure-inkling-capacity-2048x10-audit-01-baseline.json": "cb04f40d7ecc0bfcdfb070611e5a06b460303275122da3f2ca59399fd86e4499",
+  "7701293/pilot-receipts.tar.gz": "ec82d73ccd5e7f44f85616604004e04f155aaa2a385fd4491e2d1eaccfa0b73c",
+  "7701293/pins.txt": "9ac1c0e1ebfad78b1df753248cd9a316cea8204343328377c8cc0d01f3087ff9",
+  "7701293/plan.json": "b22678f676b8b0733989220ce4f90ac79e14dc99e7968eaa83a1c44a697eae03",
+  "7701293/slurm.txt": "9e4715eedfb5e95e338aca7de13b293c0b8f82b8b1185214a6b342e7becab6fc",
+  "7701293/summary.json": "992fc18ad47eb6868a71fc95ac6e37a06703ff13c92886ca016e0027f8b40fbe",
+  "README.md": "daf8a66f60891e1212f62a16b1232b8709791c9dadf575ff88f8e546ca4ff302",
   "capacity-replay/audit-inkling-ep2-production-bounded.py": "5aea1adaaa084b0a412f57ad70c71835ae940fe8128a1eec7c0adbf754360e0d",
   "capacity-replay/audit-inkling-frozen-head-cold.py": "61993202f2cddb8b8850d32794dd93eb72e6b2281a1fee086ce6f045c954b99b",
   "capacity-replay/inkling-ep2-reproduce.sh": "47a3423e893d0ad7809ee7429071388b2b101a496d270d481c934938a42599cb",
   "capacity-replay/inkling-frozen-bank-routing.py": "db897548e8182a3ff3fdfc6cd13b77948cf562e822dea52ab247f88adfa34f51",
-  "production-matrix.json": "11e7fc30f4d2fe04f3ef576b0c91b3b312297fef283d3ca007fa6052e1fc0984"
+  "production-matrix.json": "2d12cbd0639ebd4a1ae24461f045ed141bfb2d8b13dcef688dd5b7216eaed104"
 }

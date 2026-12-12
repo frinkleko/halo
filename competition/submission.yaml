@@ -91,9 +91,10 @@ result:
     stock CUDA OOMs. At 1Kx13, 2Kx7, 4Kx4 and 8Kx2 the candidate completed
     eight updates in all three repeats. At 1Kx17, 1Kx18, 2Kx8 and 2Kx9 the
     candidate completed 25 updates in all three repeats. The stock trainer
-    OOMed at each of these higher batches. Both arms OOMed at 4Kx5, 8Kx3,
-    16Kx2 and 32Kx1 in all three repeats. Capacity traces and every tested
-    batch are in the artifacts.
+    OOMed at each of these higher batches. Both arms OOMed at 1Kx19, 2Kx10,
+    4Kx5, 8Kx3, 16Kx2 and 32Kx1 in all three repeats. The largest batch
+    rises from 12 to 18 at 1K, 6 to 9 at 2K, 3 to 4 at 4K and 1 to 2 at 8K.
+    Capacity traces and every tested batch are in the artifacts.
   points:
   - label: 1024x1
     baseline: 407.4959981897435
