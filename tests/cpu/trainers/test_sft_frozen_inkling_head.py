@@ -5,8 +5,6 @@ import torch
 
 from halo.trainers.sft import _has_inkling_head_hooks, _resolve_native_head_token_limit, _scoped_forward
 
-pytestmark = pytest.mark.cpu
-
 
 def test_native_head_reserves_space_for_the_decoder():
     vocab_size = 1024
@@ -38,3 +36,7 @@ def test_scoped_forward_restores_the_model_after_an_exception():
         raise ValueError("test exception")
     assert "forward" not in vars(module)
     assert module(0) == 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
