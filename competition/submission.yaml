@@ -58,7 +58,7 @@ run:
   config: ""        # path of the configuration it uses, if any
   gpus: 2
   hardware: "H200"
-  minutes: 1.4453732451676236
+  minutes: 20.84285
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -160,7 +160,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: ["competition/evidence/mistral-native-fp8-ep2"]
 agents: [{name: "Codex", model: "GPT-6"}]
 notes: "Median paired load speedup 1.8000x. The independent three-pair confirmation was 1.7002x with exact full parameter digests on both ranks. A separate three-pair first-output run measured 2.13157x with identical logit digests. The median paired time to a first SFT update on staged checkpoints was 1.7244x, with arm medians 104.25 and 61.75 seconds and exact adapter gradient and update digests in deterministic EP2. In three independent ten-update pairs from staged checkpoints, the trainer process measured 1.5283x (arm medians 124.22 and 81.41 seconds), steady throughput 1.0021x, and the recorded training traces matched."
-limitations: "Load-only custom benchmark on two H200s. The literal run command was replayed twice per clean checkout. Download, stock conversion and four loads took 1437.41 seconds, or 1475 seconds including allocation setup. An earlier shared cold replay took 28 minutes 50 seconds. Both allocations had 32 host CPUs and 180 GiB RAM. The per-command duration records the slowest staged launch in the literal replay."
+limitations: "Load-only custom benchmark on two H200s. The literal run command was replayed twice per clean checkout. The cold run duration includes the measured one-time indexed download and stock conversion through completion of the first stock command. The slowest staged command took 86.7224 seconds. Download, stock conversion and four loads took 1437.41 seconds, or 1475 seconds including allocation setup. An earlier shared cold replay took 28 minutes 50 seconds. Both allocations had 32 host CPUs and 180 GiB RAM. Parameter hashing is a separate correctness launch."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
