@@ -198,7 +198,9 @@ agents:
   model: GPT-6
 notes: The main custom comparison uses the release checkpoint’s frozen NVFP4 and
   MXFP8 expert banks with the same training configuration in stock and candidate.
-  The official BF16 EP1 result in earlier evidence carries its own runtime SHA.
+  The same runtime measured 1.0975x on the official single-H100 BF16 EP1 row
+  inkling2-mini-sft-lora-1gpu, with three pairs per point, equal peak allocation
+  and all official checks passing at the five common-fitting points.
 limitations: The measured bounded path covers loss-only first-order frozen EP2
   attention LoRA under FSDP2 on two H100s. Both arms exceed capacity at 32Kx1.
   The throughput aggregate covers configurations that fit on both arms.

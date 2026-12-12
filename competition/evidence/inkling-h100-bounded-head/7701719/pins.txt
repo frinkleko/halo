@@ -1,0 +1,5 @@
+image=public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
+baseline=db5cca3f2f529557a50dc9c76d116469dfbbdb32
+candidate=1098fb20eb8fddab8bdc7ec5d4ea1c5865dc2b63
+row=inkling2-mini-sft-lora-1gpu
+points=all
