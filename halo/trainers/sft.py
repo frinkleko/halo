@@ -79,6 +79,23 @@ def _resolve_native_head_token_limit(device_budget: int, vocab_size: int) -> int
     return device_budget // (2 * 4 * vocab_size * torch.float32.itemsize)
 
 
+def _has_inkling_head_hooks(head: torch.nn.Module, softcap: torch.nn.Module) -> bool:
+    module_hooks = torch.nn.modules.module
+    return bool(
+        head._forward_hooks
+        or head._backward_pre_hooks
+        or head._backward_hooks
+        or softcap._forward_pre_hooks
+        or softcap._forward_hooks
+        or softcap._backward_pre_hooks
+        or softcap._backward_hooks
+        or module_hooks._global_forward_pre_hooks
+        or module_hooks._global_forward_hooks
+        or module_hooks._global_backward_pre_hooks
+        or module_hooks._global_backward_hooks
+    )
+
+
 def _find_frozen_inkling_model(model):
     peft = unwrap_toolkit_wrappers(model)
     if not isinstance(peft, PeftModelForCausalLM) or peft.active_peft_config.peft_type != PeftType.LORA:
@@ -105,10 +122,7 @@ def _find_frozen_inkling_model(model):
         or type(softcap) is not Inkling2LoopSoftcap
         or getattr(softcap.forward, "__func__", None) is not _MINI_NATIVE_SOFTCAP
         or softcap.softcap != text.final_logit_softcapping
-        or softcap._forward_pre_hooks
-        or softcap._forward_hooks
-        or softcap._backward_pre_hooks
-        or softcap._backward_hooks
+        or _has_inkling_head_hooks(head, softcap)
         or getattr(base.config, "output_router_logits", False)
         or getattr(text, "output_router_logits", False)
         or getattr(base.config, "mtp_loss_weight", 0)
@@ -346,6 +360,8 @@ class DistributedSFTTrainer(DistributedTrainerMixin, SFTTrainer):
         if (
             base.loss_function is not ForCausalLMLoss
             or getattr(base.forward, "__func__", None) is not _MINI_NATIVE_FORWARD
+            or _has_inkling_head_hooks(base.lm_head, base.logit_softcap)
+            or torch._dynamo.compiled_autograd.compiled_autograd_enabled
         ):
             return None
         targets = shift_labels_left(labels)

@@ -3,7 +3,7 @@
 import pytest
 import torch
 
-from halo.trainers.sft import _resolve_native_head_token_limit, _scoped_forward
+from halo.trainers.sft import _has_inkling_head_hooks, _resolve_native_head_token_limit, _scoped_forward
 
 pytestmark = pytest.mark.cpu
 
@@ -14,6 +14,17 @@ def test_native_head_reserves_space_for_the_decoder():
     assert _resolve_native_head_token_limit(400 * token_bytes, vocab_size) == 50
     assert _resolve_native_head_token_limit(800 * token_bytes - 1, vocab_size) == 99
     assert _resolve_native_head_token_limit(800 * token_bytes, vocab_size) == 100
+
+
+def test_head_output_and_global_hooks_keep_the_native_path():
+    head = torch.nn.Linear(2, 2)
+    softcap = torch.nn.Tanh()
+    with head.register_forward_pre_hook(lambda module, inputs: None):
+        assert not _has_inkling_head_hooks(head, softcap)
+        with head.register_forward_hook(lambda module, inputs, output: None):
+            assert _has_inkling_head_hooks(head, softcap)
+    with torch.nn.modules.module.register_module_forward_hook(lambda module, inputs, output: None):
+        assert _has_inkling_head_hooks(head, softcap)
 
 
 def test_scoped_forward_restores_the_model_after_an_exception():
