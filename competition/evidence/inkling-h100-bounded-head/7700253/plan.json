@@ -1,0 +1,186 @@
+{
+  "kind": "Inkling bounded EP2 final-source production capacity higher-batches-short",
+  "description": "Classify three independent same-node fit attempts per source and point, each up to 8 updates. Launches use the official pinned source db5cca3f2 and the final candidate on dual H100. Unmodified production dispatch is witnessed. Preserve every OOM allocation and stack frame, completed update count and both GPU peaks.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "inkling-body-canonical-1024",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "1024"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "inkling-body-canonical-2048",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "2048"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-capacity-1024x13",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-production-bounded-witness.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "8",
+        "--sequence",
+        "1024",
+        "--batch",
+        "13",
+        "--head-mode",
+        "native",
+        "--timing"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 600,
+      "arm_overrides": {
+        "candidate": {
+          "env": {
+            "INKLING_PRODUCTION_BOUNDED_EXPECT": "bounded"
+          }
+        }
+      },
+      "bounds": {
+        "fit_receipt": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "inkling-capacity-1024x13-audit",
+      "argv": [
+        "python",
+        "/assets/audit-inkling-frozen-head-capacity.py",
+        "audit-fit",
+        "${RESULT_DIR}/metrics.json",
+        "--workload",
+        "inkling-capacity-1024x13",
+        "--repeats",
+        "3"
+      ],
+      "parser": "json",
+      "metric": "classified_pairs",
+      "direction": "higher",
+      "blocks": 1,
+      "bounds": {
+        "classified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      },
+      "timeout_s": 45
+    },
+    {
+      "name": "inkling-capacity-2048x7",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-production-bounded-witness.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "8",
+        "--sequence",
+        "2048",
+        "--batch",
+        "7",
+        "--head-mode",
+        "native",
+        "--timing"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit"
+      },
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 600,
+      "arm_overrides": {
+        "candidate": {
+          "env": {
+            "INKLING_PRODUCTION_BOUNDED_EXPECT": "bounded"
+          }
+        }
+      },
+      "bounds": {
+        "fit_receipt": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "inkling-capacity-2048x7-audit",
+      "argv": [
+        "python",
+        "/assets/audit-inkling-frozen-head-capacity.py",
+        "audit-fit",
+        "${RESULT_DIR}/metrics.json",
+        "--workload",
+        "inkling-capacity-2048x7",
+        "--repeats",
+        "3"
+      ],
+      "parser": "json",
+      "metric": "classified_pairs",
+      "direction": "higher",
+      "blocks": 1,
+      "bounds": {
+        "classified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      },
+      "timeout_s": 45
+    }
+  ]
+}

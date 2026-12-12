@@ -1,0 +1,20 @@
+NCCL version 2.31.2+cuda13.3
+
+[2026-12-12 06:37:35] atl1-1-03-010-10-0:3061635:3061635 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-12 06:37:35] atl1-1-03-010-10-0:3061635:3061635 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-12 06:37:35] atl1-1-03-010-10-0:3061635:3061635 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+12/12/2026 06:37:35 - INFO - halo.runtime.process_group - World process group already has a >= timeout (0:30:00); not shortening to 0:30:00.
+12/12/2026 06:37:35 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+12/12/2026 06:37:35 - INFO - halo.runtime.process_group - Initialized distributed: backend=nccl timeout=0:30:00 world_size=1
+12/12/2026 06:37:36 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.cross_entropy' for op 'cross_entropy' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+[Rank 0] 
+--- checks ---
+[Rank 0]   mean_loss_accuracy_entropy: PASS
+[Rank 0]   mean_hidden_gradient: PASS
+[Rank 0]   sum_loss_accuracy_entropy: PASS
+[Rank 0]   sum_hidden_gradient: PASS
+[Rank 0] 
+RESULT: PASS
+__HALO_TEST_RESULT__ {"status": "pass", "checks": {"mean_loss_accuracy_entropy": true, "mean_hidden_gradient": true, "sum_loss_accuracy_entropy": true, "sum_hidden_gradient": true}, "metrics": {}}

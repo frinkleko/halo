@@ -31,10 +31,10 @@ track: "opt-inkling"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Faster frozen expert decoding and activation in Inkling Mini"
+title: "Faster and longer Inkling Mini SFT with frozen experts"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Decode packed expert rows in Hopper tiles, fuse the native softcapped SwiGLU, and fuse large checkpointed FP32 message blends."
+description: "Tile frozen expert decoding, fuse the expert activation and message blends, and bound the frozen output head on dual Hopper when native logits exceed the memory budget."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -59,7 +59,7 @@ run:
   config: competition/evidence/inkling-frozen-ep2-swiglu/resolved-4096x1.yaml
   gpus: 2
   hardware: H100
-  minutes: 3.62
+  minutes: 3.59
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -71,46 +71,51 @@ run:
 result:
   metric: steady training throughput, geometric mean of shape medians
   unit: tokens/s/GPU
-  baseline: 1133.2409767036784
-  value: 2151.3895319657554
+  baseline: 1135.808444496368
+  value: 2167.978832182409
   repeats: 3
   seed: 42
   conditions: >-
     Inkling-2-Mini revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9, frozen
-    NVFP4/MXFP8 experts, native-head EP2 attention LoRA, canonical UltraChat
-    batches and two H100s. Three interleaved 25-update pairs per point, timed
-    from step 6 through 25. The seven-shape geometric mean is
-    1.89844x after applying the pinned noise rule.
-    All 21 pairs match training records and the first gradient and update
-    fingerprints on both ranks. The largest allocated peak was 73.09 GiB in
-    each arm. Both arms ran out of memory at 1Kx13, 2Kx7, 4Kx4, 8Kx2, 16Kx1
-    and 32Kx1 in three paired attempts. A separate pair matches 200 updates.
-    Four independent cold commands took 805.6 s in total.
-    The 1Kx12 point was fully verified before an inode quota interruption.
-    The incomplete higher-batch point and long proof were replayed on clean
-    allocations. The original partial receipts remain in the artifacts.
+    NVFP4/MXFP8 experts, EP2 attention LoRA, canonical UltraChat batches and
+    two H100s. All 21 interleaved 25-update pairs across the seven common
+    points use the native head and match the training records and both ranks’
+    first gradient and update fingerprints. Steps 6 through 25 give a 1.90875x
+    geometric mean with the pinned noise rule and peak allocation of 73.09 GiB
+    in each arm. A separate pair matches 200 updates at 1Kx1. Four independent
+    cold 4Kx1 commands took 852.39 s.
+    At 16Kx1 the candidate completed three 25-update runs at 69.446 GiB; all
+    stock launches hit CUDA OOM. An independent same-allocation gate matched
+    the 16K candidate to the literal bounded Liger reference. Four cold 16Kx1
+    commands took 1645.90 s, with two 25-update candidate completions and two
+    stock CUDA OOMs. At 1Kx13, 2Kx7, 4Kx4 and 8Kx2 the candidate completed
+    eight updates in all three repeats. At 1Kx17, 1Kx18, 2Kx8 and 2Kx9 the
+    candidate completed 25 updates in all three repeats. The stock trainer
+    OOMed at each of these higher batches. Both arms OOMed at 4Kx5, 8Kx3,
+    16Kx2 and 32Kx1 in all three repeats. Capacity traces and every tested
+    batch are in the artifacts.
   points:
   - label: 1024x1
-    baseline: 407.9799229360473
-    value: 1027.0745552855844
+    baseline: 407.4959981897435
+    value: 1022.6914200756337
   - label: 1024x12
-    baseline: 1677.5280966566656
-    value: 2519.8132826576207
+    baseline: 1675.2823173477916
+    value: 2557.3919211700477
   - label: 2048x1
-    baseline: 707.425791907505
-    value: 1932.0445797815557
+    baseline: 707.2018605119093
+    value: 1928.4968943846895
   - label: 2048x6
-    baseline: 1728.4664032483006
-    value: 2639.9497843558715
+    baseline: 1742.0052537991046
+    value: 2690.2712215772194
   - label: 4096x1
-    baseline: 1100.999000114381
-    value: 2397.458042450593
+    baseline: 1101.8825962561073
+    value: 2403.9585575806755
   - label: 4096x3
-    baseline: 1735.8727156524624
-    value: 2655.558951282175
+    baseline: 1751.1635468643606
+    value: 2711.430007776973
   - label: 8192x1
-    baseline: 1500.7234197541936
-    value: 2538.3017875859096
+    baseline: 1502.6900587038529
+    value: 2545.089017009756
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -186,15 +191,16 @@ artifacts:
 - competition/evidence/inkling-frozen-ep2-swiglu
 - competition/evidence/inkling-hopper-ep1-and-ep2
 - competition/evidence/inkling-hopper-message-mix
+- competition/evidence/inkling-h100-bounded-head
 agents:
 - name: Codex
   model: GPT-6
-notes: This custom comparison exercises the release checkpoint’s frozen NVFP4 and
-  MXFP8 expert banks with the native output head and trainer on both arms.
-  The same source passed the official single-H100 BF16 EP1 row as a supplemental measurement.
-limitations: The main result covers frozen-expert EP2 attention LoRA with the
-  native head on one dual-H100 node. Both arms OOM at the 16K and 32K batch-one
-  points. The earlier EP2 source has a separate H200 16Kx1 transfer in the artifacts.
+notes: The main custom comparison uses the release checkpoint’s frozen NVFP4 and
+  MXFP8 expert banks with the same training configuration in stock and candidate.
+  The official BF16 EP1 result in earlier evidence carries its own runtime SHA.
+limitations: The measured bounded path covers loss-only first-order frozen EP2
+  attention LoRA under FSDP2 on two H100s. Both arms exceed capacity at 32Kx1.
+  The throughput aggregate covers configurations that fit on both arms.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

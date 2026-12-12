@@ -1,0 +1,29 @@
+{
+  "cold_replays": [
+    {
+      "arm": "baseline",
+      "wall_s": 169.62748249666765,
+      "fit": "does not fit"
+    },
+    {
+      "arm": "candidate",
+      "wall_s": 664.6855958262458,
+      "fit": "fits",
+      "peak_allocated_gib": 69.44614553451538
+    },
+    {
+      "arm": "baseline",
+      "wall_s": 165.36385618103668,
+      "fit": "does not fit"
+    },
+    {
+      "arm": "candidate",
+      "wall_s": 646.2211954602972,
+      "fit": "fits",
+      "peak_allocated_gib": 69.44614553451538
+    }
+  ],
+  "same_candidate_training": true,
+  "verified_replays": 4,
+  "sum_wall_s": 1645.8981299642473
+}

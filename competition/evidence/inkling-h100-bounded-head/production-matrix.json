@@ -1,0 +1,3239 @@
+{
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "candidate": "1098fb20eb8fddab8bdc7ec5d4ea1c5865dc2b63",
+  "image_format": "sif",
+  "paired_medians_geomean": 1.9073699746817336,
+  "noise_adjusted_geomean": 1.9087539300200558,
+  "medians_by_arm_geomean": {
+    "baseline": 1135.808444496368,
+    "candidate": 2167.978832182409
+  },
+  "points": {
+    "1024x1": {
+      "baseline": 407.4959981897435,
+      "value": 1022.6914200756337,
+      "paired_speedup": {
+        "median": 2.5083123155134257,
+        "pairs": [
+          2.500993158468849,
+          2.5083123155134257,
+          2.522952611943791
+        ]
+      },
+      "arm_median_ratio": 2.5096968427146003,
+      "noise_margin": 0.01,
+      "noise_adjusted_ratio": 2.5096968427146003,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        17.888981819152832,
+        17.888981342315674
+      ],
+      "audit": "7700189/measure-inkling-body-1024x1-audit-01-baseline/metrics.json"
+    },
+    "1024x12": {
+      "baseline": 1675.2823173477916,
+      "value": 2557.3919211700477,
+      "paired_speedup": {
+        "median": 1.5269682686649513,
+        "pairs": [
+          1.5284606280040025,
+          1.5269682686649513,
+          1.5237018152115172
+        ]
+      },
+      "arm_median_ratio": 1.5265438515573662,
+      "noise_margin": 0.01,
+      "noise_adjusted_ratio": 1.5265438515573662,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        73.08757305145264,
+        73.08757257461548
+      ],
+      "audit": "7700231/measure-inkling-body-1024x12-audit-01-baseline/metrics.json"
+    },
+    "2048x1": {
+      "baseline": 707.2018605119093,
+      "value": 1928.4968943846895,
+      "paired_speedup": {
+        "median": 2.721617670247915,
+        "pairs": [
+          2.695053677277788,
+          2.7269397919693588,
+          2.721617670247915
+        ]
+      },
+      "arm_median_ratio": 2.7269397919693588,
+      "noise_margin": 0.012952505416581234,
+      "noise_adjusted_ratio": 2.7269397919693588,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        22.907008171081543,
+        22.907007694244385
+      ],
+      "audit": "7700189/measure-inkling-body-2048x1-audit-01-baseline/metrics.json"
+    },
+    "2048x6": {
+      "baseline": 1742.0052537991046,
+      "value": 2690.2712215772194,
+      "paired_speedup": {
+        "median": 1.5441178435160636,
+        "pairs": [
+          1.5469259497520251,
+          1.5441178435160636,
+          1.5436190852689124
+        ]
+      },
+      "arm_median_ratio": 1.5443531043950989,
+      "noise_margin": 0.01,
+      "noise_adjusted_ratio": 1.5443531043950989,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        73.08802080154419,
+        73.08802032470703
+      ],
+      "audit": "7700236/measure-inkling-body-2048x6-audit-01-baseline/metrics.json"
+    },
+    "4096x1": {
+      "baseline": 1101.8825962561073,
+      "value": 2403.9585575806755,
+      "paired_speedup": {
+        "median": 2.179104080115078,
+        "pairs": [
+          2.182624304554306,
+          2.179104080115078,
+          2.1702857778973876
+        ]
+      },
+      "arm_median_ratio": 2.1816830266206786,
+      "noise_margin": 0.010152675965534201,
+      "noise_adjusted_ratio": 2.1816830266206786,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        32.94364643096924,
+        32.94364595413208
+      ],
+      "audit": "7700224/measure-inkling-body-4096x1-audit-01-baseline/metrics.json"
+    },
+    "4096x3": {
+      "baseline": 1751.1635468643606,
+      "value": 2711.430007776973,
+      "paired_speedup": {
+        "median": 1.547093136781356,
+        "pairs": [
+          1.547092649908209,
+          1.5498209443532847,
+          1.547093136781356
+        ]
+      },
+      "arm_median_ratio": 1.548359096802848,
+      "noise_margin": 0.01,
+      "noise_adjusted_ratio": 1.548359096802848,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        73.08811521530151,
+        73.08811473846436
+      ],
+      "audit": "7700236/measure-inkling-body-4096x3-audit-01-baseline/metrics.json"
+    },
+    "8192x1": {
+      "baseline": 1502.6900587038529,
+      "value": 2545.089017009756,
+      "paired_speedup": {
+        "median": 1.6925089695326765,
+        "pairs": [
+          1.6914538010198812,
+          1.6957805202778788,
+          1.6925089695326765
+        ]
+      },
+      "arm_median_ratio": 1.693688596838809,
+      "noise_margin": 0.01,
+      "noise_adjusted_ratio": 1.693688596838809,
+      "exact_pairs": 3,
+      "peak_allocated_gib": [
+        53.01631307601929,
+        53.01631259918213
+      ],
+      "audit": "7700224/measure-inkling-body-8192x1-audit-01-baseline/metrics.json"
+    }
+  },
+  "fit": {
+    "points": {
+      "16384x1": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 1 has a total capacity of 79.22 GiB of which 8.04 GiB is free. Including non-PyTorch memory, this process has 71.17 GiB memory in use. Of the allocated memory 68.69 GiB is allocated by PyTorch, and 162.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 69.44614553451538,
+              "peak_reserved_gib": 72.435546875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.06 GiB is free. Including non-PyTorch memory, this process has 71.15 GiB memory in use. Of the allocated memory 68.68 GiB is allocated by PyTorch, and 156.35 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 69.4461464881897,
+              "peak_reserved_gib": 72.435546875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.06 GiB is free. Including non-PyTorch memory, this process has 71.15 GiB memory in use. Of the allocated memory 68.68 GiB is allocated by PyTorch, and 156.35 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 69.4461464881897,
+              "peak_reserved_gib": 72.435546875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700242/measure-inkling-capacity-16384x1-audit-01-baseline/metrics.json"
+      },
+      "32768x1": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 1 has a total capacity of 79.22 GiB of which 577.69 MiB is free. Including non-PyTorch memory, this process has 78.65 GiB memory in use. Of the allocated memory 75.93 GiB is allocated by PyTorch, and 180.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 384.00 MiB. GPU 0 has a total capacity of 79.22 GiB of which 55.69 MiB is free. Including non-PyTorch memory, this process has 79.16 GiB memory in use. Of the allocated memory 76.52 GiB is allocated by PyTorch, and 99.56 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 969, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 620, in forward",
+                  "[rank0]:   File \"/pilot/arms/candidate/halo/models/attention/inkling2_relative_flex.py\", line 233, in inkling2_relative_flex_attention"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 1 has a total capacity of 79.22 GiB of which 577.75 MiB is free. Including non-PyTorch memory, this process has 78.65 GiB memory in use. Of the allocated memory 75.93 GiB is allocated by PyTorch, and 180.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 384.00 MiB. GPU 0 has a total capacity of 79.22 GiB of which 55.75 MiB is free. Including non-PyTorch memory, this process has 79.16 GiB memory in use. Of the allocated memory 76.52 GiB is allocated by PyTorch, and 99.56 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 969, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 620, in forward",
+                  "[rank0]:   File \"/pilot/arms/candidate/halo/models/attention/inkling2_relative_flex.py\", line 233, in inkling2_relative_flex_attention"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 1 has a total capacity of 79.22 GiB of which 577.75 MiB is free. Including non-PyTorch memory, this process has 78.65 GiB memory in use. Of the allocated memory 75.93 GiB is allocated by PyTorch, and 180.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 384.00 MiB. GPU 0 has a total capacity of 79.22 GiB of which 55.75 MiB is free. Including non-PyTorch memory, this process has 79.16 GiB memory in use. Of the allocated memory 76.52 GiB is allocated by PyTorch, and 99.56 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 969, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 620, in forward",
+                  "[rank0]:   File \"/pilot/arms/candidate/halo/models/attention/inkling2_relative_flex.py\", line 233, in inkling2_relative_flex_attention"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700242/measure-inkling-capacity-32768x1-audit-01-baseline/metrics.json"
+      },
+      "1024x13": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.92 GiB. GPU 1 has a total capacity of 79.22 GiB of which 8.61 GiB is free. Including non-PyTorch memory, this process has 70.60 GiB memory in use. Of the allocated memory 68.13 GiB is allocated by PyTorch, and 184.91 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 58.98157739639282,
+              "peak_reserved_gib": 61.80859375,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.92 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.65 GiB is free. Including non-PyTorch memory, this process has 70.56 GiB memory in use. Of the allocated memory 68.13 GiB is allocated by PyTorch, and 155.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 58.98157835006714,
+              "peak_reserved_gib": 61.80859375,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.92 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.65 GiB is free. Including non-PyTorch memory, this process has 70.56 GiB memory in use. Of the allocated memory 68.13 GiB is allocated by PyTorch, and 155.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 58.98157835006714,
+              "peak_reserved_gib": 61.80859375,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700253/measure-inkling-capacity-1024x13-audit-01-baseline/metrics.json"
+      },
+      "2048x7": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 10.69 GiB. GPU 0 has a total capacity of 79.22 GiB of which 4.39 GiB is free. Including non-PyTorch memory, this process has 74.82 GiB memory in use. Of the allocated memory 72.38 GiB is allocated by PyTorch, and 146.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 62.46978425979614,
+              "peak_reserved_gib": 65.310546875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 10.69 GiB. GPU 0 has a total capacity of 79.22 GiB of which 4.39 GiB is free. Including non-PyTorch memory, this process has 74.82 GiB memory in use. Of the allocated memory 72.38 GiB is allocated by PyTorch, and 146.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 62.46978425979614,
+              "peak_reserved_gib": 65.310546875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 10.69 GiB. GPU 0 has a total capacity of 79.22 GiB of which 4.39 GiB is free. Including non-PyTorch memory, this process has 74.82 GiB memory in use. Of the allocated memory 72.38 GiB is allocated by PyTorch, and 146.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 62.46978425979614,
+              "peak_reserved_gib": 65.310546875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700253/measure-inkling-capacity-2048x7-audit-01-baseline/metrics.json"
+      },
+      "4096x4": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 1 has a total capacity of 79.22 GiB of which 8.02 GiB is free. Including non-PyTorch memory, this process has 71.19 GiB memory in use. Of the allocated memory 68.69 GiB is allocated by PyTorch, and 182.35 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 69.44497966766357,
+              "peak_reserved_gib": 72.357421875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.06 GiB is free. Including non-PyTorch memory, this process has 71.15 GiB memory in use. Of the allocated memory 68.67 GiB is allocated by PyTorch, and 157.34 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 69.44498062133789,
+              "peak_reserved_gib": 72.357421875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.06 GiB is free. Including non-PyTorch memory, this process has 71.15 GiB memory in use. Of the allocated memory 68.67 GiB is allocated by PyTorch, and 157.34 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 69.44498062133789,
+              "peak_reserved_gib": 72.357421875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700254/measure-inkling-capacity-4096x4-audit-01-baseline/metrics.json"
+      },
+      "8192x2": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.06 GiB is free. Including non-PyTorch memory, this process has 71.15 GiB memory in use. Of the allocated memory 68.68 GiB is allocated by PyTorch, and 156.09 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 69.44563913345337,
+              "peak_reserved_gib": 72.359375,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.06 GiB is free. Including non-PyTorch memory, this process has 71.15 GiB memory in use. Of the allocated memory 68.68 GiB is allocated by PyTorch, and 156.09 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 69.44563913345337,
+              "peak_reserved_gib": 72.359375,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.06 GiB is free. Including non-PyTorch memory, this process has 71.15 GiB memory in use. Of the allocated memory 68.68 GiB is allocated by PyTorch, and 156.09 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 8,
+              "peak_allocated_gib": 69.44563913345337,
+              "peak_reserved_gib": 72.359375,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 8,
+                  "backward": 8,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700254/measure-inkling-capacity-8192x2-audit-01-baseline/metrics.json"
+      },
+      "16384x2": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 1 has a total capacity of 79.22 GiB of which 639.69 MiB is free. Including non-PyTorch memory, this process has 78.59 GiB memory in use. Of the allocated memory 75.90 GiB is allocated by PyTorch, and 149.57 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 384.00 MiB. GPU 0 has a total capacity of 79.22 GiB of which 55.69 MiB is free. Including non-PyTorch memory, this process has 79.16 GiB memory in use. Of the allocated memory 76.52 GiB is allocated by PyTorch, and 100.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 969, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 620, in forward",
+                  "[rank0]:   File \"/pilot/arms/candidate/halo/models/attention/inkling2_relative_flex.py\", line 233, in inkling2_relative_flex_attention"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 1 has a total capacity of 79.22 GiB of which 639.69 MiB is free. Including non-PyTorch memory, this process has 78.59 GiB memory in use. Of the allocated memory 75.90 GiB is allocated by PyTorch, and 149.57 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 384.00 MiB. GPU 0 has a total capacity of 79.22 GiB of which 55.75 MiB is free. Including non-PyTorch memory, this process has 79.16 GiB memory in use. Of the allocated memory 76.52 GiB is allocated by PyTorch, and 100.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 969, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 620, in forward",
+                  "[rank0]:   File \"/pilot/arms/candidate/halo/models/attention/inkling2_relative_flex.py\", line 233, in inkling2_relative_flex_attention"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 1 has a total capacity of 79.22 GiB of which 639.75 MiB is free. Including non-PyTorch memory, this process has 78.59 GiB memory in use. Of the allocated memory 75.90 GiB is allocated by PyTorch, and 149.57 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 384.00 MiB. GPU 0 has a total capacity of 79.22 GiB of which 55.75 MiB is free. Including non-PyTorch memory, this process has 79.16 GiB memory in use. Of the allocated memory 76.52 GiB is allocated by PyTorch, and 100.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 969, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 620, in forward",
+                  "[rank0]:   File \"/pilot/arms/candidate/halo/models/attention/inkling2_relative_flex.py\", line 233, in inkling2_relative_flex_attention"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700669/measure-inkling-capacity-16384x2-audit-01-baseline/metrics.json"
+      },
+      "1024x17": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.97 GiB. GPU 1 has a total capacity of 79.22 GiB of which 11.03 GiB is free. Including non-PyTorch memory, this process has 68.19 GiB memory in use. Of the allocated memory 65.69 GiB is allocated by PyTorch, and 157.92 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 72.93166017532349,
+              "peak_reserved_gib": 75.841796875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.97 GiB. GPU 0 has a total capacity of 79.22 GiB of which 11.07 GiB is free. Including non-PyTorch memory, this process has 68.15 GiB memory in use. Of the allocated memory 65.68 GiB is allocated by PyTorch, and 129.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 72.9316611289978,
+              "peak_reserved_gib": 75.841796875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.97 GiB. GPU 0 has a total capacity of 79.22 GiB of which 11.07 GiB is free. Including non-PyTorch memory, this process has 68.15 GiB memory in use. Of the allocated memory 65.68 GiB is allocated by PyTorch, and 129.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 72.9316611289978,
+              "peak_reserved_gib": 75.841796875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700877/measure-inkling-capacity-1024x17-audit-01-baseline/metrics.json"
+      },
+      "1024x18": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 13.74 GiB. GPU 0 has a total capacity of 79.22 GiB of which 7.93 GiB is free. Including non-PyTorch memory, this process has 71.29 GiB memory in use. Of the allocated memory 68.79 GiB is allocated by PyTorch, and 147.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 76.41959285736084,
+              "peak_reserved_gib": 76.78125,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 13.74 GiB. GPU 0 has a total capacity of 79.22 GiB of which 7.93 GiB is free. Including non-PyTorch memory, this process has 71.29 GiB memory in use. Of the allocated memory 68.79 GiB is allocated by PyTorch, and 147.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 76.41959285736084,
+              "peak_reserved_gib": 76.78125,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 13.74 GiB. GPU 0 has a total capacity of 79.22 GiB of which 7.93 GiB is free. Including non-PyTorch memory, this process has 71.29 GiB memory in use. Of the allocated memory 68.79 GiB is allocated by PyTorch, and 147.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 76.41959285736084,
+              "peak_reserved_gib": 76.78125,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700877/measure-inkling-capacity-1024x18-audit-01-baseline/metrics.json"
+      },
+      "2048x8": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 1 has a total capacity of 79.22 GiB of which 8.04 GiB is free. Including non-PyTorch memory, this process has 71.17 GiB memory in use. Of the allocated memory 68.69 GiB is allocated by PyTorch, and 163.95 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 69.4452862739563,
+              "peak_reserved_gib": 72.515625,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.06 GiB is free. Including non-PyTorch memory, this process has 71.15 GiB memory in use. Of the allocated memory 68.68 GiB is allocated by PyTorch, and 156.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 69.44528722763062,
+              "peak_reserved_gib": 72.515625,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.21 GiB. GPU 0 has a total capacity of 79.22 GiB of which 8.06 GiB is free. Including non-PyTorch memory, this process has 71.15 GiB memory in use. Of the allocated memory 68.68 GiB is allocated by PyTorch, and 156.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1816, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 69.44528722763062,
+              "peak_reserved_gib": 72.515625,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700892/measure-inkling-capacity-2048x8-audit-01-baseline/metrics.json"
+      },
+      "2048x9": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 13.74 GiB. GPU 0 has a total capacity of 79.22 GiB of which 7.93 GiB is free. Including non-PyTorch memory, this process has 71.29 GiB memory in use. Of the allocated memory 68.79 GiB is allocated by PyTorch, and 149.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 76.42016458511353,
+              "peak_reserved_gib": 76.794921875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 13.74 GiB. GPU 0 has a total capacity of 79.22 GiB of which 7.93 GiB is free. Including non-PyTorch memory, this process has 71.29 GiB memory in use. Of the allocated memory 68.79 GiB is allocated by PyTorch, and 149.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 76.42016458511353,
+              "peak_reserved_gib": 76.794921875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 13.74 GiB. GPU 0 has a total capacity of 79.22 GiB of which 7.93 GiB is free. Including non-PyTorch memory, this process has 71.29 GiB memory in use. Of the allocated memory 68.79 GiB is allocated by PyTorch, and 149.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "fits",
+              "completed_updates": 25,
+              "peak_allocated_gib": 76.42016458511353,
+              "peak_reserved_gib": 76.794921875,
+              "failure": null,
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 25,
+                  "backward": 25,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "fits"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700892/measure-inkling-capacity-2048x9-audit-01-baseline/metrics.json"
+      },
+      "4096x5": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.26 GiB. GPU 1 has a total capacity of 79.22 GiB of which 1.66 GiB is free. Including non-PyTorch memory, this process has 77.55 GiB memory in use. Of the allocated memory 75.02 GiB is allocated by PyTorch, and 149.47 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 7.63 GiB. GPU 1 has a total capacity of 79.22 GiB of which 1.84 GiB is free. Including non-PyTorch memory, this process has 77.38 GiB memory in use. Of the allocated memory 74.83 GiB is allocated by PyTorch, and 163.63 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/accelerate/accelerator.py\", line 2740, in backward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/_tensor.py\", line 631, in backward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py\", line 381, in backward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py\", line 869, in _engine_run_backward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py\", line 317, in apply",
+                  "[rank1]:   File \"/assets/inkling-ep2-production-bounded-witness.py\", line 49, in observe_backward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py\", line 623, in wrapper",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/model_loading/liger/frozen_head.py\", line 116, in backward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 1,
+                  "backward": 1,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 1,
+                  "backward": 1,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.26 GiB. GPU 1 has a total capacity of 79.22 GiB of which 1.66 GiB is free. Including non-PyTorch memory, this process has 77.55 GiB memory in use. Of the allocated memory 75.02 GiB is allocated by PyTorch, and 149.47 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 7.63 GiB. GPU 0 has a total capacity of 79.22 GiB of which 1.84 GiB is free. Including non-PyTorch memory, this process has 77.38 GiB memory in use. Of the allocated memory 74.82 GiB is allocated by PyTorch, and 182.93 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/accelerate/accelerator.py\", line 2740, in backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/_tensor.py\", line 631, in backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py\", line 381, in backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py\", line 869, in _engine_run_backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py\", line 317, in apply",
+                  "[rank0]:   File \"/assets/inkling-ep2-production-bounded-witness.py\", line 49, in observe_backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py\", line 623, in wrapper",
+                  "[rank0]:   File \"/pilot/arms/candidate/halo/model_loading/liger/frozen_head.py\", line 116, in backward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 1,
+                  "backward": 1,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 1,
+                  "backward": 1,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.26 GiB. GPU 1 has a total capacity of 79.22 GiB of which 1.66 GiB is free. Including non-PyTorch memory, this process has 77.55 GiB memory in use. Of the allocated memory 75.02 GiB is allocated by PyTorch, and 149.47 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py\", line 370, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1833, in inner",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 1815, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 7.63 GiB. GPU 0 has a total capacity of 79.22 GiB of which 1.84 GiB is free. Including non-PyTorch memory, this process has 77.38 GiB memory in use. Of the allocated memory 74.82 GiB is allocated by PyTorch, and 182.93 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/accelerate/accelerator.py\", line 2740, in backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/_tensor.py\", line 631, in backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py\", line 381, in backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py\", line 869, in _engine_run_backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py\", line 317, in apply",
+                  "[rank0]:   File \"/assets/inkling-ep2-production-bounded-witness.py\", line 49, in observe_backward",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py\", line 623, in wrapper",
+                  "[rank0]:   File \"/pilot/arms/candidate/halo/model_loading/liger/frozen_head.py\", line 116, in backward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 1,
+                  "backward": 1,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "forward": 1,
+                  "backward": 1,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700906/measure-inkling-capacity-4096x5-audit-01-baseline/metrics.json"
+      },
+      "8192x3": {
+        "pairs": [
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 776.00 MiB. GPU 0 has a total capacity of 79.22 GiB of which 529.75 MiB is free. Including non-PyTorch memory, this process has 78.70 GiB memory in use. Of the allocated memory 76.15 GiB is allocated by PyTorch, and 109.64 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank0]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 952.00 MiB. GPU 1 has a total capacity of 79.22 GiB of which 883.75 MiB is free. Including non-PyTorch memory, this process has 78.35 GiB memory in use. Of the allocated memory 75.77 GiB is allocated by PyTorch, and 147.87 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in <lambda>",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/compute.py\", line 301, in _expert_proj",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/frozen_banks.py\", line 82, in _expert_base_proj",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/kernels/lowp/frozen_bank.py\", line 181, in frozen_bank_grouped_mm",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py\", line 596, in apply",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/kernels/lowp/frozen_bank.py\", line 169, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/functional.py\", line 6741, in grouped_mm"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 776.00 MiB. GPU 0 has a total capacity of 79.22 GiB of which 529.75 MiB is free. Including non-PyTorch memory, this process has 78.70 GiB memory in use. Of the allocated memory 76.15 GiB is allocated by PyTorch, and 109.64 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank0]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+                  "[rank0]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+                  "[rank0]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 952.00 MiB. GPU 1 has a total capacity of 79.22 GiB of which 883.75 MiB is free. Including non-PyTorch memory, this process has 78.35 GiB memory in use. Of the allocated memory 75.77 GiB is allocated by PyTorch, and 147.87 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in <lambda>",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/compute.py\", line 301, in _expert_proj",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/frozen_banks.py\", line 82, in _expert_base_proj",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/kernels/lowp/frozen_bank.py\", line 181, in frozen_bank_grouped_mm",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py\", line 596, in apply",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/kernels/lowp/frozen_bank.py\", line 169, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/functional.py\", line 6741, in grouped_mm"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          },
+          {
+            "baseline": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 954.00 MiB. GPU 1 has a total capacity of 79.22 GiB of which 369.75 MiB is free. Including non-PyTorch memory, this process has 78.85 GiB memory in use. Of the allocated memory 76.28 GiB is allocated by PyTorch, and 140.25 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+                  "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 757, in forward"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": []
+            },
+            "candidate": {
+              "fit": "oom",
+              "completed_updates": null,
+              "peak_allocated_gib": null,
+              "peak_reserved_gib": null,
+              "failure": {
+                "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 952.00 MiB. GPU 1 has a total capacity of 79.22 GiB of which 883.75 MiB is free. Including non-PyTorch memory, this process has 78.35 GiB memory in use. Of the allocated memory 75.77 GiB is allocated by PyTorch, and 147.87 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+                "last_frames": [
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in <lambda>",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/compute.py\", line 301, in _expert_proj",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/distributed/expert_parallel/moe_layer/frozen_banks.py\", line 82, in _expert_base_proj",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/kernels/lowp/frozen_bank.py\", line 181, in frozen_bank_grouped_mm",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py\", line 596, in apply",
+                  "[rank1]:   File \"/pilot/arms/candidate/halo/kernels/lowp/frozen_bank.py\", line 169, in forward",
+                  "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/functional.py\", line 6741, in grouped_mm"
+                ]
+              },
+              "cast_softcap_by_rank": [],
+              "production_head_by_rank": [
+                {
+                  "forward": 0,
+                  "backward": 0,
+                  "native_token_limit": 13000,
+                  "kernels_warmed": [
+                    3,
+                    1
+                  ],
+                  "model_type": "Inkling2LoopForConditionalGeneration",
+                  "wrapper_type": "FSDPPeftModelForCausalLM",
+                  "native_loss_identity": true,
+                  "kernels_final": [
+                    3,
+                    1
+                  ]
+                }
+              ]
+            },
+            "fit": [
+              "does not fit",
+              "does not fit"
+            ],
+            "same_inputs": true
+          }
+        ],
+        "audit": "7700906/measure-inkling-capacity-8192x3-audit-01-baseline/metrics.json"
+      }
+    }
+  },
+  "candidate_batch_limits": {
+    "1024": {
+      "largest_batch_observed": 18,
+      "smallest_batch_oom": null,
+      "max_confirmed": false
+    },
+    "2048": {
+      "largest_batch_observed": 9,
+      "smallest_batch_oom": null,
+      "max_confirmed": false
+    },
+    "4096": {
+      "largest_batch_observed": 4,
+      "smallest_batch_oom": 5,
+      "max_confirmed": true
+    },
+    "8192": {
+      "largest_batch_observed": 2,
+      "smallest_batch_oom": 3,
+      "max_confirmed": true
+    },
+    "16384": {
+      "largest_batch_observed": 1,
+      "smallest_batch_oom": 2,
+      "max_confirmed": true
+    },
+    "32768": {
+      "largest_batch_observed": 0,
+      "smallest_batch_oom": 1,
+      "max_confirmed": true
+    }
+  },
+  "cold": {
+    "job": "7700261",
+    "scope": "custom quantized Inkling Mini EP2 LoRA",
+    "points": {
+      "4096x1": {
+        "pairs": [
+          {
+            "same_inputs": true,
+            "fit": [
+              "fits",
+              "fits"
+            ],
+            "launch_wall_s": [
+              215.0714227692224,
+              210.0256009553559
+            ],
+            "status": "exact",
+            "exact_fields": {
+              "num_steps": true,
+              "world_size": true,
+              "data_parallel_size": true,
+              "measured_from_step": true,
+              "losses": true,
+              "grad_norms": true,
+              "tokens_per_step_list": true,
+              "samples_per_step_list": true,
+              "batch_digests": true,
+              "layout_digests": true,
+              "stepped_parameters": true,
+              "parameter_steps": true,
+              "signals": true,
+              "order_verification": true,
+              "data_verification": true
+            },
+            "throughput_tokens_s_gpu": [
+              1106.5320194356214,
+              2431.7548252994775
+            ],
+            "raw_throughput_ratio": 2.1976362026466947,
+            "peak_allocated_gib": [
+              32.94277238845825,
+              32.942771911621094
+            ],
+            "peak_reserved_gib": [
+              36.978515625,
+              36.978515625
+            ]
+          },
+          {
+            "same_inputs": true,
+            "fit": [
+              "fits",
+              "fits"
+            ],
+            "launch_wall_s": [
+              215.3690991140902,
+              211.92548776883632
+            ],
+            "status": "exact",
+            "exact_fields": {
+              "num_steps": true,
+              "world_size": true,
+              "data_parallel_size": true,
+              "measured_from_step": true,
+              "losses": true,
+              "grad_norms": true,
+              "tokens_per_step_list": true,
+              "samples_per_step_list": true,
+              "batch_digests": true,
+              "layout_digests": true,
+              "stepped_parameters": true,
+              "parameter_steps": true,
+              "signals": true,
+              "order_verification": true,
+              "data_verification": true
+            },
+            "throughput_tokens_s_gpu": [
+              1107.5107381559374,
+              2432.8281241832015
+            ],
+            "raw_throughput_ratio": 2.1966632379871873,
+            "peak_allocated_gib": [
+              32.94277238845825,
+              32.942771911621094
+            ],
+            "peak_reserved_gib": [
+              36.978515625,
+              36.978515625
+            ]
+          }
+        ],
+        "median_exact_paired_speedup": 2.197149720316941,
+        "three_exact_timed_pairs": false,
+        "three_pairs_confirm_both_oom": false
+      }
+    },
+    "total_four_launch_seconds": 852.3916106075048
+  },
+  "long": {
+    "job": "7700277",
+    "audit": "measure-inkling-body-1024x1-audit-01-baseline/metrics.json",
+    "pairs": [
+      {
+        "fit": [
+          "fits",
+          "fits"
+        ],
+        "trace_fields": {
+          "batch_digests": true,
+          "layout_digests": true,
+          "data_verification": true,
+          "order_verification": true,
+          "losses": true,
+          "grad_norms": true,
+          "tokens_per_step_list": true,
+          "samples_per_step_list": true,
+          "parameter_steps": true,
+          "stepped_parameters": true,
+          "signals": true,
+          "canonical_sha256": true,
+          "steps": true,
+          "batch": true
+        },
+        "first_update_checks_by_rank": [
+          {
+            "head_input_sha256": true,
+            "head_input_gradient_sha256": true,
+            "optimizer_gradient_sha256": true,
+            "optimizer_parameter_sha256": true,
+            "local_gradients": true
+          },
+          {
+            "head_input_sha256": true,
+            "head_input_gradient_sha256": true,
+            "optimizer_gradient_sha256": true,
+            "optimizer_parameter_sha256": true,
+            "local_gradients": true
+          }
+        ],
+        "peak_allocated_gib": [
+          17.8891863822937,
+          17.889185905456543
+        ],
+        "steady_tokens_per_second_per_gpu": [
+          404.5576584244441,
+          1021.4136198612697
+        ],
+        "exact": true
+      }
+    ]
+  }
+}

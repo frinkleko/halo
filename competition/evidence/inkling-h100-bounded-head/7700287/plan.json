@@ -1,0 +1,45 @@
+{
+  "kind": "Inkling production cold 16K\u00d71 capacity replay",
+  "description": "Two independent launches per source with fresh Hugging Face, data, model, DeepEP and Triton caches in the released image. Compare final production candidate with db5cca3f2 and retain the native CUDA OOM. Candidate completes 25 exact repeat updates; total four-command wall time must stay within 30 minutes.",
+  "blocks": 2,
+  "workloads": [
+    {
+      "name": "inkling-production-cold-16384x1",
+      "argv": [
+        "bash",
+        "/assets/inkling-ep2-reproduce.sh",
+        "${RESULT_DIR}",
+        "16384",
+        "25"
+      ],
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 720
+    },
+    {
+      "name": "inkling-production-cold-16384x1-audit",
+      "argv": [
+        "python",
+        "/assets/audit-inkling-frozen-head-cold.py",
+        "${RESULT_DIR}/metrics.json",
+        "--workload",
+        "inkling-production-cold-16384x1"
+      ],
+      "parser": "json",
+      "metric": "verified_replays",
+      "direction": "higher",
+      "bounds": {
+        "verified_replays": {
+          "min": 4,
+          "max": 4
+        },
+        "sum_wall_s": {
+          "max": 1800
+        }
+      },
+      "blocks": 1,
+      "timeout_s": 45
+    }
+  ]
+}
