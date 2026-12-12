@@ -1,0 +1,155 @@
+{
+  "pairs": [
+    {
+      "fit": [
+        "fits",
+        "fits"
+      ],
+      "trace_fields": {
+        "batch_digests": true,
+        "layout_digests": true,
+        "data_verification": true,
+        "order_verification": true,
+        "losses": true,
+        "grad_norms": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "signals": true,
+        "canonical_sha256": true,
+        "steps": true,
+        "batch": true
+      },
+      "first_update_checks_by_rank": [
+        {
+          "head_input_sha256": true,
+          "head_input_gradient_sha256": true,
+          "optimizer_gradient_sha256": true,
+          "optimizer_parameter_sha256": true,
+          "local_gradients": true
+        },
+        {
+          "head_input_sha256": true,
+          "head_input_gradient_sha256": true,
+          "optimizer_gradient_sha256": true,
+          "optimizer_parameter_sha256": true,
+          "local_gradients": true
+        }
+      ],
+      "peak_allocated_gib": [
+        69.4461464881897,
+        69.44614553451538
+      ],
+      "steady_tokens_per_second_per_gpu": [
+        2439.540063142428,
+        2484.402746020298
+      ],
+      "exact": true
+    },
+    {
+      "fit": [
+        "fits",
+        "fits"
+      ],
+      "trace_fields": {
+        "batch_digests": true,
+        "layout_digests": true,
+        "data_verification": true,
+        "order_verification": true,
+        "losses": true,
+        "grad_norms": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "signals": true,
+        "canonical_sha256": true,
+        "steps": true,
+        "batch": true
+      },
+      "first_update_checks_by_rank": [
+        {
+          "head_input_sha256": true,
+          "head_input_gradient_sha256": true,
+          "optimizer_gradient_sha256": true,
+          "optimizer_parameter_sha256": true,
+          "local_gradients": true
+        },
+        {
+          "head_input_sha256": true,
+          "head_input_gradient_sha256": true,
+          "optimizer_gradient_sha256": true,
+          "optimizer_parameter_sha256": true,
+          "local_gradients": true
+        }
+      ],
+      "peak_allocated_gib": [
+        69.4461464881897,
+        69.4461464881897
+      ],
+      "steady_tokens_per_second_per_gpu": [
+        2439.0481457104806,
+        2486.0090339718527
+      ],
+      "exact": true
+    },
+    {
+      "fit": [
+        "fits",
+        "fits"
+      ],
+      "trace_fields": {
+        "batch_digests": true,
+        "layout_digests": true,
+        "data_verification": true,
+        "order_verification": true,
+        "losses": true,
+        "grad_norms": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "signals": true,
+        "canonical_sha256": true,
+        "steps": true,
+        "batch": true
+      },
+      "first_update_checks_by_rank": [
+        {
+          "head_input_sha256": true,
+          "head_input_gradient_sha256": true,
+          "optimizer_gradient_sha256": true,
+          "optimizer_parameter_sha256": true,
+          "local_gradients": true
+        },
+        {
+          "head_input_sha256": true,
+          "head_input_gradient_sha256": true,
+          "optimizer_gradient_sha256": true,
+          "optimizer_parameter_sha256": true,
+          "local_gradients": true
+        }
+      ],
+      "peak_allocated_gib": [
+        69.4461464881897,
+        69.4461464881897
+      ],
+      "steady_tokens_per_second_per_gpu": [
+        2437.976793211695,
+        2488.3890113692137
+      ],
+      "exact": true
+    }
+  ],
+  "fit_receipt": 1,
+  "verified_pairs": 3,
+  "steady_speedup": {
+    "median": 1.0192537766603589,
+    "pairs": [
+      1.0183898118976087,
+      1.0192537766603589,
+      1.0206778909044116
+    ]
+  }
+}

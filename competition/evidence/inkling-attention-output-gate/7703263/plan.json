@@ -1,0 +1,178 @@
+{
+  "kind": "Inkling Hopper fused attention output gate capacity and speed",
+  "description": "Combine the archived exact sink epilogue with the new BF16 output-gate kernel. Prove real dispatch, exact training, and end-to-end speed over the final runtime at 16K\u00d71; screen both previously failing capacity points at 16K\u00d72 and 32K\u00d71.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "inkling-fused-output-gate-gpu-oracle",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "cd /pilot/arms/candidate && export PYTHONPATH=\"$PWD\" && exec torchrun --standalone --nproc_per_node=1 tests/gpu/models/test_inkling2_relative_flex.py"
+      ],
+      "parser": "exit",
+      "timeout_s": 540
+    },
+    {
+      "name": "inkling-body-canonical-32768",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "32768"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "inkling-body-canonical-16384",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "16384"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    },
+    {
+      "name": "inkling-fused-output-gate-32k-fit",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "cd /pilot/arms/candidate && export PYTHONPATH=\"$PWD\" && exec python /assets/inkling-output-gate-witness.py measure /pilot/cache/inkling-body \"$1\" --checkpoint /pilot/input/inkling-mini --steps 8 --sequence 32768 --batch 1 --head-mode native --timing",
+        "inkling-32k-fit",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit",
+        "INKLING_PRODUCTION_BOUNDED_EXPECT": "bounded",
+        "INKLING_OUTPUT_GATE_EXPECT": "1"
+      },
+      "parser": "json",
+      "bounds": {
+        "fit_receipt": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "timeout_s": 600
+    },
+    {
+      "name": "inkling-fused-output-gate-16k-batch-two-fit",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "cd /pilot/arms/candidate && export PYTHONPATH=\"$PWD\" && exec python /assets/inkling-output-gate-witness.py measure /pilot/cache/inkling-body \"$1\" --checkpoint /pilot/input/inkling-mini --steps 8 --sequence 16384 --batch 2 --head-mode native --timing",
+        "inkling-32k-fit",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit",
+        "INKLING_PRODUCTION_BOUNDED_EXPECT": "bounded",
+        "INKLING_OUTPUT_GATE_EXPECT": "1"
+      },
+      "parser": "json",
+      "bounds": {
+        "fit_receipt": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "timeout_s": 600
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-body-16384x1",
+      "argv": [
+        "python",
+        "/assets/inkling-output-gate-witness.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "25",
+        "--sequence",
+        "16384",
+        "--batch",
+        "1",
+        "--head-mode",
+        "native",
+        "--timing"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit",
+        "INKLING_PRODUCTION_BOUNDED_EXPECT": "bounded"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 600,
+      "arm_overrides": {
+        "candidate": {
+          "env": {
+            "INKLING_OUTPUT_GATE_EXPECT": "1"
+          }
+        }
+      }
+    },
+    {
+      "name": "inkling-body-16384x1-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-body-16384x1"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    }
+  ]
+}

@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Faster and longer Inkling Mini SFT with frozen experts"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Tile frozen expert decoding, fuse the expert activation and message blends, and bound the frozen output head on dual Hopper when native logits exceed the memory budget."
+description: "Tile frozen expert decoding, fuse the expert and attention pointwise operations, and bound the frozen output head on dual Hopper when native logits exceed the memory budget."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -59,7 +59,7 @@ run:
   config: competition/evidence/inkling-frozen-ep2-swiglu/resolved-4096x1.yaml
   gpus: 2
   hardware: H100
-  minutes: 3.59
+  minutes: 3.39
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -71,52 +71,48 @@ run:
 result:
   metric: steady training throughput, geometric mean of shape medians
   unit: tokens/s/GPU
-  baseline: 1135.808444496368
-  value: 2167.978832182409
+  baseline: 1133.8650298641762
+  value: 2186.7790715646247
   repeats: 3
   seed: 42
   conditions: >-
     Inkling-2-Mini revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9, frozen
     NVFP4/MXFP8 experts, EP2 attention LoRA, canonical UltraChat batches and
-    two H100s. All 21 interleaved 25-update pairs across the seven common
-    points use the native head and match the training records and both ranks’
-    first gradient and update fingerprints. Steps 6 through 25 give a 1.90875x
-    geometric mean with the pinned noise rule and peak allocation of 73.09 GiB
-    in each arm. A separate pair matches 200 updates at 1Kx1. Four independent
-    cold 4Kx1 commands took 852.39 s.
-    At 16Kx1 the candidate completed three 25-update runs at 69.446 GiB; all
-    stock launches hit CUDA OOM. An independent same-allocation gate matched
-    the 16K candidate to the literal bounded Liger reference. Four cold 16Kx1
-    commands took 1645.90 s, with two 25-update candidate completions and two
-    stock CUDA OOMs. At 1Kx13, 2Kx7, 4Kx4 and 8Kx2 the candidate completed
-    eight updates in all three repeats. At 1Kx17, 1Kx18, 2Kx8 and 2Kx9 the
-    candidate completed 25 updates in all three repeats. The stock trainer
-    OOMed at each of these higher batches. Both arms OOMed at 1Kx19, 2Kx10,
-    4Kx5, 8Kx3, 16Kx2 and 32Kx1 in all three repeats. The largest batch
-    rises from 12 to 18 at 1K, 6 to 9 at 2K, 3 to 4 at 4K and 1 to 2 at 8K.
-    Capacity traces and every tested batch are in the artifacts.
+    two H100s. All 21 interleaved 25-update pairs across seven common
+    points match the training records and both ranks’ first gradients and
+    parameter updates. Steps 6 through 25 give 1.92860x under the pinned
+    noise rule and peak allocation of 73.09 GiB in each arm. A separate
+    pair matches 200 updates at 1Kx1. Four independent cold 4Kx1 launches
+    took 768.29 s.
+    At 16Kx1 the candidate completed three 25-update runs at 69.446 GiB.
+    Stock hit CUDA OOM in each. The candidate completed three repeats at
+    1Kx13, 1Kx18, 2Kx7, 2Kx9, 4Kx4 and 8Kx2, with matched traces within
+    each shape and stock OOM in every attempt. Both arms OOMed at 1Kx19,
+    2Kx10, 4Kx5, 8Kx3, 16Kx2 and 32Kx1 in all three repeats. The maximum
+    batch rises from 12 to 18 at 1K, 6 to 9 at 2K, 3 to 4 at 4K and 1 to 2
+    at 8K. Every tested batch is recorded in the artifacts.
   points:
   - label: 1024x1
-    baseline: 407.4959981897435
-    value: 1022.6914200756337
+    baseline: 407.7474334047192
+    value: 1028.7232781809328
   - label: 1024x12
-    baseline: 1675.2823173477916
-    value: 2557.3919211700477
+    baseline: 1691.441263920719
+    value: 2616.451033948458
   - label: 2048x1
-    baseline: 707.2018605119093
-    value: 1928.4968943846895
+    baseline: 706.9825633185386
+    value: 1941.406769191726
   - label: 2048x6
-    baseline: 1742.0052537991046
-    value: 2690.2712215772194
+    baseline: 1739.1192970120476
+    value: 2732.5447547569634
   - label: 4096x1
-    baseline: 1101.8825962561073
-    value: 2403.9585575806755
+    baseline: 1093.972722743781
+    value: 2387.406648544274
   - label: 4096x3
-    baseline: 1751.1635468643606
-    value: 2711.430007776973
+    baseline: 1750.9051846335592
+    value: 2753.736545715894
   - label: 8192x1
-    baseline: 1502.6900587038529
-    value: 2545.089017009756
+    baseline: 1483.454301601569
+    value: 2547.361452732556
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -193,18 +189,17 @@ artifacts:
 - competition/evidence/inkling-hopper-ep1-and-ep2
 - competition/evidence/inkling-hopper-message-mix
 - competition/evidence/inkling-h100-bounded-head
+- competition/evidence/inkling-attention-output-gate
 agents:
 - name: Codex
   model: GPT-6
-notes: The main custom comparison uses the release checkpoint’s frozen NVFP4 and
-  MXFP8 expert banks with the same training configuration in stock and candidate.
-  The same runtime measured 1.0975x on the official single-H100 BF16 EP1 row
-  inkling2-mini-sft-lora-1gpu, with three pairs per point, equal peak allocation
-  and all official checks passing at the five common-fitting points.
-  On two H200s with the same quantized EP2 layout and no host activation offload,
-  the candidate completed three 25-update 32Kx1 runs at 125.244 GiB and stock
-  hit CUDA OOM in all three. An independent four-launch cold replay took
-  23m39s including setup, with matching candidate training traces.
+notes: The primary custom EP2 comparison uses the public frozen NVFP4/MXFP8
+  expert release and identical training configuration in both arms. The same
+  runtime measures 1.1073x on the official single-H100 BF16 EP1 row in three
+  pairs per point, with equal peak allocation and all five common points passing.
+  The fused attention patch gives 1.01451x in three exact 12-update H200 pairs
+  at 32Kx1 versus the earlier bounded-head runtime 1098fb20, at 125.244 GiB.
+  The earlier H200 stock capacity and cold proofs preserve their own source pin.
 limitations: The measured bounded path covers loss-only first-order frozen EP2
   attention LoRA under FSDP2 on two H100s. Both arms exceed capacity at 32Kx1.
   The throughput aggregate covers configurations that fit on both arms.

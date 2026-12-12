@@ -1,0 +1,13 @@
+# Inkling Mini attention output gate
+
+The measured runtime is `925eda35`. Its Halo code, examples, scripts and tests match the subsequent private branch rebase onto `d5d4eff3`. The main comparison uses Halo `db5cca3f2`, a single dual-H100 allocation per point, frozen quantized EP2 and the same canonical UltraChat batches. The pinned noise rule gives **1.92860×** over seven common-fitting shapes. All 21 pairs of 25 updates and an independent 200-update pair are exact. [Matrix](output-gate-production-matrix.json) · [200 updates](7703713)
+
+The Hopper sink epilogue writes the token-major BF16 output directly. The large-output gate fuses the FP32 sigmoid and multiplication and keeps the output in the original BF16 layout. Its backward recomputes the weight and applies the original FP32 derivative order. The in-image operator tests match outputs and both gradients exactly. Direct, same-allocation 16K×1, 4K×3 and 8K×1 increments over `1098fb20` are **1.01925×**, **1.02193×** and **1.02087×** respectively. Every paired training trace matches. [Kernel and 16K](7703263) · [Other direct pairs](7703452)
+
+The candidate retains the measured maximum fitting batches at 1K, 2K, 4K, 8K and 16K. The seven candidate-only fitting shapes reproduce their training traces and both ranks' first updates in each repeat. Stock runs out of memory at those points. Neither arm fits 32K×1 on two H100s. Four independent cold 4K×1 commands reproduce in **768.29 s** total. Paired full CPU checks pass lint. Both trees reproduce the same stock GPT-OSS gradient assertion, with 803 other checks passing per tree. [Fit repeats](output-gate-capacity-repeat-check.json) · [Cold replay](7703710) · [CPU checks](7703735)
+
+On dual H200, the new attention path yields **1.01451×** at 32K×1 over the earlier bounded-head runtime at the same **125.244 GiB** peak and matches all three 12-update pairs. The earlier three-pair stock capacity and cold proofs remain keyed to their original source. [H200 incremental](7704037) · [Earlier stock comparison](../inkling-h100-bounded-head/7703410)
+
+The same source passes the complete official single-H100 BF16 EP1 row at **1.1073×**, with all checks passing over three pairs per point. Four of five common points exceed the pinned noise margin, and the shared allocations match. Both arms OOM at 8K×1, 16K×1 and 32K×1. [Official EP1 result](7703914/report.txt)
+
+Raw launch archives are recompressed losslessly. Their uncompressed tar SHA-256 values are recorded. Extract an archive with `tar -xJf pilot-receipts.tar.xz` or `tar -xJf launch-receipts.tar.xz`. [Archive hashes](raw-archive-checksums.json)

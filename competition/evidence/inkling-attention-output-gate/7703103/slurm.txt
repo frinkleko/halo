@@ -1,0 +1,4 @@
+JobID|State|Elapsed|ExitCode|NodeList|AllocTRES
+7703103|COMPLETED|00:00:37|0:0|atl1-1-03-010-15-0|billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=85G,node=1
+7703103.batch|COMPLETED|00:00:37|0:0|atl1-1-03-010-15-0|cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=85G,node=1
+7703103.extern|COMPLETED|00:00:37|0:0|atl1-1-03-010-15-0|billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=85G,node=1

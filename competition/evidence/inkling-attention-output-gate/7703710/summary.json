@@ -1,0 +1,44 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "925eda35e5a0c67d0251ed96cbca07640eac0fb9"
+  },
+  "status": "pass",
+  "attempts": 4,
+  "parity": {},
+  "workloads": {
+    "inkling-quantized-cold-4096x1": {
+      "metric": "wall_s",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 1.1079898631303582,
+        "2": 1.0951882057796025
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 2,
+        "median": 1.1015890344549804,
+        "mad": 0.006400828675377834,
+        "min": 1.0951882057796025,
+        "p95": 1.1073497802628205,
+        "max": 1.1079898631303582
+      },
+      "baseline": {
+        "samples": 2,
+        "median": 201.35846667853184,
+        "mad": 1.5024432486388832,
+        "min": 199.85602342989296,
+        "p95": 202.71066560230685,
+        "max": 202.86090992717072
+      },
+      "candidate": {
+        "samples": 2,
+        "median": 182.78734505339526,
+        "mad": 0.30179382557980716,
+        "min": 182.48555122781545,
+        "p95": 183.0589594964171,
+        "max": 183.08913887897506
+      }
+    }
+  }
+}

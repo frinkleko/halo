@@ -1,0 +1,101 @@
+{
+  "7703103": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "e76e4bd22f0094c9e33f7a9731ce93057c9a0e271299c3d52da902d64008357b",
+      "source_gzip_bytes": 9592,
+      "archive_bytes": 8248
+    }
+  },
+  "7703263": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "ae1d0ef72595b115cb5db0707dff86f4442a0071839ee8537ac73808c23c4966",
+      "source_gzip_bytes": 2126662,
+      "archive_bytes": 185780
+    }
+  },
+  "7703452": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "c23ea101bd58d54caf4f5805e50a6418720a80ddf73430d8ec84462f09490305",
+      "source_gzip_bytes": 1522245,
+      "archive_bytes": 188868
+    }
+  },
+  "7703694": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "78df07e1c2165f442566026d9c583f9836de5e2991398092040ba71bd438ab6e",
+      "source_gzip_bytes": 656287,
+      "archive_bytes": 129448
+    }
+  },
+  "7703699": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "7b31c10edd8e6c5ca2cea34ba05a4da90e28c941058aa7e2197c971a3be2d0ba",
+      "source_gzip_bytes": 1493181,
+      "archive_bytes": 175224
+    }
+  },
+  "7703705": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "438e14218712e76a15e8e5b86cc2b74d38fbd7aee8590deeb94175bc008fee75",
+      "source_gzip_bytes": 408273,
+      "archive_bytes": 120500
+    }
+  },
+  "7703707": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "18568bcd4316e49d86b2b5edd4b1962974f67206f27cb8b64eb00ef9955799e4",
+      "source_gzip_bytes": 1031313,
+      "archive_bytes": 214288
+    }
+  },
+  "7703710": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "9929b510fe0fb2a3e377e1d10e6d9c3a88d0dc8b1f86c5032b8f0c7c436ffb0f",
+      "source_gzip_bytes": 360927,
+      "archive_bytes": 64144
+    }
+  },
+  "7703713": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "28ce0754193855e9929c3bbb3624320939c41e7cdf3376d9707328d7c3271aee",
+      "source_gzip_bytes": 312180,
+      "archive_bytes": 112036
+    }
+  },
+  "7703735": {},
+  "7703897": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "fcff005950133249633a6d2096b1273ea426de64d3dc2473f8fe0b87f29d3d79",
+      "source_gzip_bytes": 2664112,
+      "archive_bytes": 166724
+    }
+  },
+  "7703913": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "3b5237b60c3d425cbf1b9c2a76bcce2e6f3a46d2bab147daa50803a55aa5cd71",
+      "source_gzip_bytes": 5242930,
+      "archive_bytes": 189760
+    }
+  },
+  "7703894": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "c3567c2d2ab25e539596bd69d170fadc143d772e7a2ef7720754e16c9df16068",
+      "source_gzip_bytes": 1798479,
+      "archive_bytes": 308276
+    }
+  },
+  "7704037": {
+    "pilot-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "2b9c5e5b346c739ade93691c8413db5c69d8b1b575ee3cba759788f76a0d6e25",
+      "source_gzip_bytes": 2643131,
+      "archive_bytes": 177108
+    }
+  },
+  "7703914": {
+    "launch-receipts.tar.xz": {
+      "uncompressed_tar_sha256": "a0bf01d643538be91d5af70d100846b29ba820f7767e54da27540775fdcef193",
+      "source_gzip_bytes": 7392553,
+      "archive_bytes": 234104
+    }
+  }
+}

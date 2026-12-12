@@ -1,0 +1,188 @@
+{
+  "classified_pairs": 3,
+  "pairs": [
+    {
+      "baseline": {
+        "fit": "oom",
+        "completed_updates": null,
+        "peak_allocated_gib": null,
+        "peak_reserved_gib": null,
+        "failure": {
+          "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 1 has a total capacity of 79.22 GiB of which 577.69 MiB is free. Including non-PyTorch memory, this process has 78.65 GiB memory in use. Of the allocated memory 75.93 GiB is allocated by PyTorch, and 180.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+          "last_frames": [
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+            "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+          ]
+        },
+        "cast_softcap_by_rank": [],
+        "production_head_by_rank": []
+      },
+      "candidate": {
+        "fit": "oom",
+        "completed_updates": null,
+        "peak_allocated_gib": null,
+        "peak_reserved_gib": null,
+        "failure": {
+          "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 144.00 MiB. GPU 1 has a total capacity of 79.22 GiB of which 115.75 MiB is free. Including non-PyTorch memory, this process has 79.10 GiB memory in use. Of the allocated memory 76.32 GiB is allocated by PyTorch, and 242.53 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+          "last_frames": [
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 635, in forward",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+            "[rank1]:   File \"/pilot/arms/candidate/halo/models/families/inkling2.py\", line 108, in _gated_output_projection_forward",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/lora/layer.py\", line 1205, in forward"
+          ]
+        },
+        "cast_softcap_by_rank": [],
+        "production_head_by_rank": [
+          {
+            "forward": 0,
+            "backward": 0,
+            "native_token_limit": 13000,
+            "kernels_warmed": [
+              3,
+              1
+            ],
+            "model_type": "Inkling2LoopForConditionalGeneration",
+            "wrapper_type": "FSDPPeftModelForCausalLM",
+            "native_loss_identity": true,
+            "kernels_final": [
+              3,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "fit": "oom",
+        "completed_updates": null,
+        "peak_allocated_gib": null,
+        "peak_reserved_gib": null,
+        "failure": {
+          "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 1 has a total capacity of 79.22 GiB of which 577.75 MiB is free. Including non-PyTorch memory, this process has 78.65 GiB memory in use. Of the allocated memory 75.93 GiB is allocated by PyTorch, and 180.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+          "last_frames": [
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+            "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+          ]
+        },
+        "cast_softcap_by_rank": [],
+        "production_head_by_rank": []
+      },
+      "candidate": {
+        "fit": "oom",
+        "completed_updates": null,
+        "peak_allocated_gib": null,
+        "peak_reserved_gib": null,
+        "failure": {
+          "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 144.00 MiB. GPU 1 has a total capacity of 79.22 GiB of which 115.69 MiB is free. Including non-PyTorch memory, this process has 79.10 GiB memory in use. Of the allocated memory 76.32 GiB is allocated by PyTorch, and 242.53 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+          "last_frames": [
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 635, in forward",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+            "[rank1]:   File \"/pilot/arms/candidate/halo/models/families/inkling2.py\", line 108, in _gated_output_projection_forward",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/lora/layer.py\", line 1205, in forward"
+          ]
+        },
+        "cast_softcap_by_rank": [],
+        "production_head_by_rank": [
+          {
+            "forward": 0,
+            "backward": 0,
+            "native_token_limit": 13000,
+            "kernels_warmed": [
+              3,
+              1
+            ],
+            "model_type": "Inkling2LoopForConditionalGeneration",
+            "wrapper_type": "FSDPPeftModelForCausalLM",
+            "native_loss_identity": true,
+            "kernels_final": [
+              3,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "fit": "oom",
+        "completed_updates": null,
+        "peak_allocated_gib": null,
+        "peak_reserved_gib": null,
+        "failure": {
+          "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 1 has a total capacity of 79.22 GiB of which 577.75 MiB is free. Including non-PyTorch memory, this process has 78.65 GiB memory in use. Of the allocated memory 75.93 GiB is allocated by PyTorch, and 180.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+          "last_frames": [
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 233, in _compute_experts",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 252, in _compute_experts_grouped",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 266, in _grouped_expert_ffn",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 380, in _glu_ffn",
+            "[rank1]:   File \"/assets/inkling-ep2-decoder-body.py\", line 99, in combine_activation",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 407, in _glu_combine_packed",
+            "[rank1]:   File \"/pilot/arms/baseline/halo/distributed/expert_parallel/moe_layer/compute.py\", line 399, in _glu_combine",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 771, in forward"
+          ]
+        },
+        "cast_softcap_by_rank": [],
+        "production_head_by_rank": []
+      },
+      "candidate": {
+        "fit": "oom",
+        "completed_updates": null,
+        "peak_allocated_gib": null,
+        "peak_reserved_gib": null,
+        "failure": {
+          "exception": "[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 144.00 MiB. GPU 1 has a total capacity of 79.22 GiB of which 115.75 MiB is free. Including non-PyTorch memory, this process has 79.10 GiB memory in use. Of the allocated memory 76.32 GiB is allocated by PyTorch, and 242.53 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+          "last_frames": [
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/transformers/models/inkling2_loop/modeling_inkling2_loop.py\", line 635, in forward",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+            "[rank1]:   File \"/pilot/arms/candidate/halo/models/families/inkling2.py\", line 108, in _gated_output_projection_forward",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+            "[rank1]:   File \"/usr/local/lib/python3.12/dist-packages/peft/tuners/lora/layer.py\", line 1205, in forward"
+          ]
+        },
+        "cast_softcap_by_rank": [],
+        "production_head_by_rank": [
+          {
+            "forward": 0,
+            "backward": 0,
+            "native_token_limit": 13000,
+            "kernels_warmed": [
+              3,
+              1
+            ],
+            "model_type": "Inkling2LoopForConditionalGeneration",
+            "wrapper_type": "FSDPPeftModelForCausalLM",
+            "native_loss_identity": true,
+            "kernels_final": [
+              3,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "kind": "Inkling fused output gate at 32K on H200",
+  "description": "Compare identical dual-H200 32K\u00d71 frozen-EP2 SFT using full bounded production heads, with three same-allocation 12-update pairs on the previous and the new attention runtime.",
+  "blocks": 3,
+  "prepare": [
+    {
+      "name": "inkling-body-canonical-32768",
+      "argv": [
+        "python",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "inkling2-mini-sft-lora-1gpu",
+        "--root",
+        "/pilot/cache/inkling-body",
+        "--seq",
+        "32768"
+      ],
+      "parser": "exit",
+      "timeout_s": 450
+    },
+    {
+      "name": "stage-pinned-inkling-model",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-bounded-head.py",
+        "stage-model",
+        "/pilot/input/inkling-mini",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 650,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1",
+        "HF_HUB_ETAG_TIMEOUT": "25",
+        "HF_HUB_DOWNLOAD_TIMEOUT": "120"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-body-32768x1",
+      "argv": [
+        "python",
+        "/assets/inkling-output-gate-witness.py",
+        "measure",
+        "/pilot/cache/inkling-body",
+        "${RESULT_DIR}/metrics.json",
+        "--checkpoint",
+        "/pilot/input/inkling-mini",
+        "--steps",
+        "12",
+        "--sequence",
+        "32768",
+        "--batch",
+        "1",
+        "--head-mode",
+        "native",
+        "--timing"
+      ],
+      "env": {
+        "EP_JIT_CACHE_DIR": "/pilot/cache/inkling-deepep-jit",
+        "INKLING_PRODUCTION_BOUNDED_EXPECT": "bounded"
+      },
+      "parser": "json",
+      "metric": "steady_tokens_per_second_per_gpu",
+      "direction": "higher",
+      "timeout_s": 600,
+      "arm_overrides": {
+        "candidate": {
+          "env": {
+            "INKLING_PRODUCTION_BOUNDED_EXPECT": "bounded",
+            "INKLING_OUTPUT_GATE_EXPECT": "1"
+          }
+        }
+      }
+    },
+    {
+      "name": "inkling-body-32768x1-audit",
+      "argv": [
+        "python",
+        "/assets/inkling-ep2-decoder-body.py",
+        "audit",
+        "${RESULT_DIR}/metrics.json",
+        "--repeats",
+        "3",
+        "--workload",
+        "inkling-body-32768x1"
+      ],
+      "parser": "json",
+      "metric": "verified_pairs",
+      "direction": "higher",
+      "timeout_s": 30,
+      "blocks": 1,
+      "bounds": {
+        "verified_pairs": {
+          "min": 3,
+          "max": 3
+        }
+      }
+    }
+  ]
+}

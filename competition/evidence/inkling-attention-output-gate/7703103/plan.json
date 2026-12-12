@@ -1,0 +1,35 @@
+{
+  "kind": "Inkling Mini fused attention output gate",
+  "description": "Measure eager and fused BF16 attention output gating on one H100. Match output and both input gradients exactly at short and long context, with counterbalanced forward and backward timing and allocator peaks.",
+  "blocks": 1,
+  "prepare": [
+    {
+      "name": "inkling-attention-output-gate",
+      "argv": [
+        "python",
+        "/assets/inkling-attention-output-gate.py",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "bounds": {"exact": {"min": 1, "max": 1}},
+      "timeout_s": 180
+    }
+  ],
+  "workloads": [
+    {
+      "name": "inkling-attention-output-gate-receipt",
+      "argv": [
+        "python",
+        "-c",
+        "import shutil, sys; shutil.copyfile(sys.argv[1], sys.argv[2])",
+        "${RESULT_DIR}/../prepare-inkling-attention-output-gate-00-baseline/metrics.json",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "exact",
+      "direction": "higher",
+      "bounds": {"exact": {"min": 1, "max": 1}},
+      "timeout_s": 20
+    }
+  ]
+}
