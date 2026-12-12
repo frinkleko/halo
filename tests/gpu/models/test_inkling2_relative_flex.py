@@ -12,6 +12,7 @@ from unittest.mock import patch
 import torch
 import transformers.models.inkling2.modeling_inkling2 as inkling2_modeling
 
+from halo.kernels.inkling_output_gate import InklingOutputGate, supports_inkling_output_gate, warm_inkling_output_gate
 from halo.kernels.inkling_sink_epilogue import InklingSinkEpilogue, warm_inkling_sink_epilogue
 from halo.models.attention import inkling2_relative_flex
 from halo.models.attention.inkling2_relative_flex import (
@@ -280,6 +281,25 @@ def check_exact_hopper_sink() -> None:
             torch.testing.assert_close(reference, candidate, rtol=0, atol=0)
 
 
+def check_exact_hopper_output_gate():
+    device = torch.device("cuda", torch.cuda.current_device())
+    warm_inkling_output_gate(device)
+    attention, projected = (
+        torch.randn((1, 8192, 2304), device=device, dtype=torch.bfloat16, requires_grad=True) for _ in range(2)
+    )
+    assert supports_inkling_output_gate(attention, projected)
+    assert not supports_inkling_output_gate(attention[:, :2], projected[:, :2])
+    assert not supports_inkling_output_gate(attention.transpose(1, 2), projected.transpose(1, 2))
+    expected = (attention.float() * torch.sigmoid(projected.float())).to(attention.dtype)
+    actual = InklingOutputGate.apply(attention, projected)
+    upstream = torch.randn_like(attention)
+    inputs = (attention, projected)
+    expected_grad = torch.autograd.grad(expected, inputs, upstream)
+    actual_grad = torch.autograd.grad(actual, inputs, upstream)
+    for before, after in zip((expected, *expected_grad), (actual, *actual_grad), strict=True):
+        torch.testing.assert_close(before, after, rtol=0, atol=0)
+
+
 @gpu_test_main(exact_world_size=1, prefix="inkling2_relative_flex", partial_state=False)
 def run(ctx) -> dict:
     apply_inkling2_patches()
@@ -296,6 +316,7 @@ def run(ctx) -> dict:
     record_check(checks, "bf16_against_fp64", check_bf16_against_fp64)
     if torch.cuda.get_device_capability() == (9, 0):
         record_check(checks, "exact_hopper_sink", check_exact_hopper_sink)
+        record_check(checks, "exact_hopper_output_gate", check_exact_hopper_output_gate)
     return {"checks": checks}
 
 

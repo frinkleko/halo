@@ -14,6 +14,11 @@ import transformers.models.inkling2.modeling_inkling2 as inkling2_modeling
 import transformers.models.inkling2_loop.modeling_inkling2_loop as inkling2_loop_modeling
 
 from halo.kernels.inkling_message_mix import InklingMessageMix, supports_inkling_message_mix, warm_inkling_message_mix
+from halo.kernels.inkling_output_gate import (
+    InklingOutputGate,
+    supports_inkling_output_gate,
+    warm_inkling_output_gate,
+)
 from halo.models.attention.inkling2_relative_flex import INKLING2_RELATIVE_FLEX
 from halo.models.gradient_checkpointing import active_recompute_scope, patch_layer_forward
 from halo.models.introspection.param_roles import FP32_INTERLAYER_RESIDUAL_ATTR
@@ -83,6 +88,24 @@ def _warm_loop_message_mixes(model: nn.Module) -> None:
                 width = weight.shape[-1] // 2
                 warm_inkling_message_mix(device, width)
                 setattr(gate, _MESSAGE_MIX_LAYOUT_ATTR, (device, width))
+
+
+def _warm_loop_output_gates(model: nn.Module) -> None:
+    for gate in model.modules():
+        if type(gate) is inkling2_loop_modeling.Inkling2LoopGatedOutputProjection:
+            weight = gate.gate_proj.weight
+            if weight.dtype == torch.bfloat16:
+                warm_inkling_output_gate(weight.device)
+
+
+def _gated_output_projection_forward(self, attn_output: torch.Tensor, hidden_states: torch.Tensor) -> torch.Tensor:
+    projected = self.gate_proj(hidden_states)
+    if supports_inkling_output_gate(attn_output, projected):
+        attention = InklingOutputGate.apply(attn_output, projected)
+    else:
+        gate = torch.sigmoid(projected.float())
+        attention = (attn_output.float() * gate).to(attn_output.dtype)
+    return self.linear(attention)
 
 
 def _message_gate_forward(self, hidden_states: torch.Tensor, message: torch.Tensor) -> torch.Tensor:
@@ -381,6 +404,13 @@ def apply_inkling2_patches() -> None:
         patch_layer_forward(message_residual, _message_attention_residual_forward)
         patch_layer_forward(message_gate, _message_gate_forward)
         register_kernel_warmup(_warm_loop_message_mixes)
+    output_gate = inkling2_loop_modeling.Inkling2LoopGatedOutputProjection
+    if output_gate.forward is not _gated_output_projection_forward:
+        verify_upstream_parameters(
+            output_gate.forward, ("self", "attn_output", "hidden_states"), "_gated_output_projection_forward"
+        )
+        patch_layer_forward(output_gate, _gated_output_projection_forward)
+        register_kernel_warmup(_warm_loop_output_gates)
     # A later pass hands each looped layer its messages as an fp32 positional input, which one process keeps fp32. The
     # FSDP2 wrap's forward-input cast would round them to the run dtype at every looped layer, so it is left off.
     for name in ("SlidingLoopDecoderLayer", "FullLoopDecoderLayer"):
