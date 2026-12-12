@@ -201,6 +201,10 @@ notes: The main custom comparison uses the release checkpoint’s frozen NVFP4 a
   The same runtime measured 1.0975x on the official single-H100 BF16 EP1 row
   inkling2-mini-sft-lora-1gpu, with three pairs per point, equal peak allocation
   and all official checks passing at the five common-fitting points.
+  On two H200s with the same quantized EP2 layout and no host activation offload,
+  the candidate completed three 25-update 32Kx1 runs at 125.244 GiB and stock
+  hit CUDA OOM in all three. An independent four-launch cold replay took
+  23m39s including setup, with matching candidate training traces.
 limitations: The measured bounded path covers loss-only first-order frozen EP2
   attention LoRA under FSDP2 on two H100s. Both arms exceed capacity at 32Kx1.
   The throughput aggregate covers configurations that fit on both arms.

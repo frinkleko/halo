@@ -1,0 +1,47 @@
+{
+  "kind": "Inkling final production cold 32K\u00d71 H200 capacity replay",
+  "description": "Four fresh-cache launches on two H200s. Keep the stock CUDA OOMs. Reproduce two 25-update candidate traces at 32K\u00d71 using the same shell command and preserve the total cold wall time.",
+  "blocks": 2,
+  "workloads": [
+    {
+      "name": "inkling-production-cold-32768x1",
+      "argv": [
+        "bash",
+        "/assets/inkling-ep2-reproduce.sh",
+        "${RESULT_DIR}",
+        "32768",
+        "25"
+      ],
+      "parser": "json",
+      "metric": "fit_receipt",
+      "direction": "higher",
+      "timeout_s": 720
+    },
+    {
+      "name": "inkling-production-cold-32768x1-audit",
+      "argv": [
+        "python",
+        "/assets/audit-inkling-frozen-head-cold.py",
+        "${RESULT_DIR}/metrics.json",
+        "--workload",
+        "inkling-production-cold-32768x1",
+        "--sequence",
+        "32768"
+      ],
+      "parser": "json",
+      "metric": "verified_replays",
+      "direction": "higher",
+      "bounds": {
+        "verified_replays": {
+          "min": 4,
+          "max": 4
+        },
+        "sum_wall_s": {
+          "max": 1800
+        }
+      },
+      "blocks": 1,
+      "timeout_s": 45
+    }
+  ]
+}
