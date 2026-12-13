@@ -23,6 +23,8 @@ python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-tokenization-
 
 The reference row uses the pinned FineWeb-Edu sample. Independent cold commands on a 16-worker CPU node took 123 seconds on stock and 103 seconds on the combined source, with identical ordered batch digests. [Cold receipts](evidence/gptoss-combined-tokenization/cold)
 
+[Public writeup and benchmark overview](https://frinkleko-halo-competition-2026.static.hf.space/gpt-oss.html).
+
 ## Acknowledgment
 
 - Rules read and accepted by @frinkleko, 2026-12-01
