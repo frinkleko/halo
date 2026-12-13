@@ -1,0 +1,69 @@
+{
+  "description": "Isolate the cost of preparing the same base BF16 weights. Use the pinned stock dequant math and shard writer on CUDA for the preparation, keep four literal submission load calls, then separately verify the prepared stock weights against the recorded full parameter hashes.",
+  "kind": "Mistral cold reproduction with stock CUDA conversion",
+  "blocks": 2,
+  "prepare": [
+    {
+      "name": "mistral-stage-cold-replay-inputs",
+      "argv": [
+        "bash",
+        "/assets/mistral-cuda-replay-contract.sh",
+        "prepare",
+        "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+        "260ee5faa44e631e6e466b5b2c781d1a73f8ac07",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 1500
+    }
+  ],
+  "workloads": [
+    {
+      "name": "mistral-manifest-load-cold-replay",
+      "argv": [
+        "bash",
+        "/assets/mistral-replay-contract.sh",
+        "measure",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "max_rank_seconds",
+      "direction": "lower",
+      "timeout_s": 180,
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "baseline"
+          ]
+        },
+        "candidate": {
+          "append_argv": [
+            "candidate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "mistral-verify-fast-preparation",
+      "argv": [
+        "bash",
+        "-c",
+        "if [[ \"${2:-}\" == reuse ]]; then cp -- \"$(dirname -- \"$1\")\"/../measure-mistral-verify-fast-preparation-01-baseline/metrics.json \"$1\"; else bash /assets/mistral-cuda-replay-contract.sh hash \"$1\"; fi",
+        "verify",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "max_rank_seconds",
+      "direction": "lower",
+      "blocks": 1,
+      "timeout_s": 600,
+      "arm_overrides": {
+        "candidate": {
+          "append_argv": [
+            "reuse"
+          ]
+        }
+      }
+    }
+  ]
+}

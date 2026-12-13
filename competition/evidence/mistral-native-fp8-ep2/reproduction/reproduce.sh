@@ -49,12 +49,13 @@ if [[ ${1:-} == --measure ]]; then
 fi
 
 prepare_only=false
-if [[ ${1:-} == --prepare-only ]]; then
-    prepare_only=true
-    shift
-fi
+cuda_conversion=false
+case ${1:-} in
+    --prepare-only) prepare_only=true; shift ;;
+    --prepare-cuda) prepare_only=true; cuda_conversion=true; shift ;;
+esac
 if [[ $# != 3 || $3 != /* ]]; then
-    printf 'Usage: bash reproduce.sh [--prepare-only] STOCK_CHECKOUT CANDIDATE_CHECKOUT ABSOLUTE_SCRATCH\n' >&2
+    printf 'Usage: bash reproduce.sh [--prepare-only|--prepare-cuda] STOCK_CHECKOUT CANDIDATE_CHECKOUT ABSOLUTE_SCRATCH\n' >&2
     exit 2
 fi
 stock=$(cd -- "$1" && pwd -P)
@@ -71,7 +72,11 @@ stage_checkpoints() (
     cd "$stock"
     export PYTHONPATH="$stock" OMP_NUM_THREADS=32
     python "$probe" download "$run/fp8" "$run/public-input.json" --indexed-only
-    python scripts/before_training/convert_mistral4_bf16.py --model_id "$run/fp8" --output_dir "$run/bf16"
+    if [[ $cuda_conversion == true ]]; then
+        OMP_NUM_THREADS=16 python "$probe_dir/mistral-cuda-replay-conversion.py" "$run/fp8" "$run/bf16"
+    else
+        python scripts/before_training/convert_mistral4_bf16.py --model_id "$run/fp8" --output_dir "$run/bf16"
+    fi
 )
 if [[ $prepare_only == true ]]; then
     stage_checkpoints >&2

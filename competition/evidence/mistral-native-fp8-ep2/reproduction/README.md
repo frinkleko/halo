@@ -30,6 +30,19 @@ The packed commit `fbb78044` has the same `halo/` tree as the score's measured `
 
 The separate three-pair qualification 7709797 measured **57.96355 → 28.94195 s** at the arm medians and **2.0027×** median paired. Both arms materialized BF16, and the frozen-expert and tiled-loss flags were disabled. Its input snapshot included an unused alternate shard, with the same pinned model index and config as the indexed cold replay. Staging and parameter hashing are outside the score clock. [Primary score](qualify-7709797/summary.json) · [Complete qualification receipts](qualify-7709797/pilot-receipts.tar.gz)
 
+## Prepare the stock BF16 checkpoint on CUDA
+
+The optional CUDA preparation uses the stock checkout's static FP8 conversion arithmetic, scale validation and shard writer. One GPU performs the dequantization. Stage the additional Python helper beside the replay assets and use the same per-checkout measurement command above.
+
+```bash
+cp -- "$source_dir/mistral-cuda-replay-conversion.py" "$replay_files/"
+MISTRAL_REPLAY_STATE=$(bash "$MISTRAL_REPLAY_SCRIPT" --prepare-cuda \
+    "$STOCK_CHECKOUT" "$CANDIDATE_CHECKOUT" "$HALO_SCRATCH")
+export MISTRAL_REPLAY_STATE
+```
+
+Job 7717243 used the same conversion helper in an external cold replay of package `260ee5fa`. Conversion took **258 s**. Preparation plus the four separate measurement commands took **802.51 s**. A separate full-load check matched both ranks' parameter byte counts, full weight hashes and vocabulary hashes from the original CPU-prepared checkpoint. [Audit](cuda-prepare-7717243/cuda-preparation-verdict.json) · [Raw receipts](cuda-prepare-7717243/pilot-receipts.tar.gz)
+
 ## Historical measurements
 
 The original runtime measured **1.8000×** in its three-pair loader comparison and **1.7002×** in an independent comparison. Its literal indexed cold replay completed in **24m35s** including setup. The first-logits, first-update and ten-update receipts record earlier source pins. [Original scores](../summary.json) · [Independent load and hashes](confirm-7590581/reproduction-audit.json) · [Historical cold replay](confirm-7658517/reproduction-contract-audit.json) · [First logits](../first-forward/first-forward-audit.json) · [First SFT update](../first-update/README.md) · [Ten SFT updates](../ten-updates/README.md)
