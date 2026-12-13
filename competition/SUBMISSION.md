@@ -43,6 +43,10 @@ Run from a clean checkout on a node with 16 CPU cores available. The slower of t
 
 The primary result covers packed-text preparation on the pinned FineWeb-Edu sample. The single-H200 4K×1 long run's paired absolute differences stayed below 0.005055 in loss and 4.140406 in gradient norm. The training sweep covers EP1 LoRA and records earlier intermittent stock OOMs at two batch limits. [Long-run evidence](evidence/nemotron-combined-db5/README.md) · [Sweep evidence](evidence/nemotron-ep1-sft-h200/README.md#sft-comparison)
 
+[Public writeup and benchmark overview](https://frinkleko-halo-competition-2026.static.hf.space/nemotron.html).
+
+Reused public sources are listed in the manifest. [Source 1](https://github.com/huggingface/transformers/blob/e68083bdf4035ba6d75976a3b7ce15c98a61f278/src/transformers/models/nemotron_h/modeling_nemotron_h.py#L311-L363) · [Source 2](https://arxiv.org/abs/2405.21060)
+
 ## Acknowledgment
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
