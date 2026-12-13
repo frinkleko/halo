@@ -26,6 +26,12 @@ The packed runtime completed the literal four-launch cold replay in **1723.471 s
 bash "$MISTRAL_REPLAY_SCRIPT" --measure "$MISTRAL_REPLAY_STATE"
 ```
 
+[Public writeup and benchmark overview](https://frinkleko-halo-competition-2026.static.hf.space/mistral.html).
+
+Reused public sources are listed in the manifest. [Source 1](https://github.com/whitecircle/halo/issues/282) · [Source 2](https://github.com/linkedin/Liger-Kernel/blob/v0.8.4/src/liger_kernel/ops/cross_entropy.py)
+
+[Redacted development trajectory archive](evidence/overall-trajectories.tar.gz).
+
 ## Acknowledgment
 
 - Rules read and accepted by @frinkleko, 2026-12-01
