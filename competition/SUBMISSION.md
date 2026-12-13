@@ -25,6 +25,10 @@ python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-sft-lora
 
 Run the unchanged reference kit's full row to recover the scored matrix. Both clean commands and the separate training proof passed on the ordered-reduction source. [Cold replay and training proof](evidence/glimmer-ordered-reduction/7685485/proof-verdict.json)
 
+[Public writeup and benchmark overview](https://frinkleko-halo-competition-2026.static.hf.space/meta.html).
+
+Reused public sources are listed in the manifest. [Source 1](https://github.com/pytorch/pytorch/blob/70d99e998b4955e0049d13a98d77ae1b14db1f45/aten/src/ATen/native/cuda/Reduce.cuh) · [Source 2](https://github.com/pytorch/pytorch/blob/70d99e998b4955e0049d13a98d77ae1b14db1f45/aten/src/ATen/native/cuda/ReduceMomentKernel.cu) · [Source 3](https://github.com/pytorch/pytorch/blob/70d99e998b4955e0049d13a98d77ae1b14db1f45/aten/src/ATen/native/cuda/ReduceSumProdKernel.cu) · [Source 4](https://github.com/huggingface/transformers/blob/e68083bdf4035ba6d75976a3b7ce15c98a61f278/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py)
+
 ## Acknowledgment
 
 - Rules read and accepted by @frinkleko, 2026-12-01
