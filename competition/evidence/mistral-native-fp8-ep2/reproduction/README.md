@@ -26,13 +26,17 @@ For the full cold proof, run the helper directly from the submission directory. 
 bash "$MISTRAL_REPLAY_SCRIPT" "$STOCK_CHECKOUT" "$CANDIDATE_CHECKOUT" "$HALO_SCRATCH"
 ```
 
-The literal manifest command ran twice per clean checkout in the released image on two H200s. The first pair took 58.84 s and 32.25 s inside the loader. The second pair took 51.60 s and 24.60 s. Each rank's tokenizer digest matched every run. Staging and four commands took 23m57.41s, with 24m35s including allocation setup. The earlier run on a different node took 28m50s through the same stages. The submitted 1.8000× comes from the original three-pair comparison. [Literal command audit](confirm-7658517/reproduction-contract-audit.json) · [Primary score](../summary.json)
+The packed commit `fbb78044` has the same `halo/` tree as the score's measured `df568bde` runtime. The literal manifest command ran twice per clean checkout in ICE job 7710918 on two H200s. Staging through the four commands took **1723.471 s**, with **1763 s** including allocation setup. The manifest's **25.43645 minutes** is the interval from initial staging to exit of the first stock command, **1526.187 s**. This includes the indexed download and stock BF16 conversion. All four tokenizer digests match across ranks. [Integrated audit](integrated-runtime-audit.json) · [Cold attempt timestamps](confirm-7710918/attempts.jsonl) · [Allocation receipt](confirm-7710918/slurm.txt)
 
-The manifest's cold duration is 20.84285 minutes. It is the elapsed time from the preparation start to the first stock command's completion in the literal replay's `attempts.jsonl` (1,250.571 s). That interval includes the indexed download and stock BF16 conversion. The slowest staged command took 86.7224 s. The primary score uses only synchronized loader time. [Attempt timestamps](confirm-7658517/launch-receipts.tar.gz) · [Timing audit](confirm-7658517/reproduction-contract-audit.json)
+The separate three-pair qualification 7709797 measured **57.96355 → 28.94195 s** at the arm medians and **2.0027×** median paired. Both arms materialized BF16, and the frozen-expert and tiled-loss flags were disabled. Its input snapshot included an unused alternate shard, with the same pinned model index and config as the indexed cold replay. Staging and parameter hashing are outside the score clock. [Primary score](qualify-7709797/summary.json) · [Complete qualification receipts](qualify-7709797/pilot-receipts.tar.gz)
+
+## Historical measurements
+
+The original runtime measured **1.8000×** in its three-pair loader comparison and **1.7002×** in an independent comparison. Its literal indexed cold replay completed in **24m35s** including setup. The first-logits, first-update and ten-update receipts record earlier source pins. [Original scores](../summary.json) · [Independent load and hashes](confirm-7590581/reproduction-audit.json) · [Historical cold replay](confirm-7658517/reproduction-contract-audit.json) · [First logits](../first-forward/first-forward-audit.json) · [First SFT update](../first-update/README.md) · [Ten SFT updates](../ten-updates/README.md)
 
 ## Verify complete parameter and vocabulary hashes
 
-With the same staged directories, run a separate untimed correctness launch for each checkout. The original correctness job ran the common Python probe with `load OUTPUT CHECKPOINT --hash` on both checkouts. [Recorded probe arguments](confirm-7590581/plan.json) · [Full-rank correctness receipts](confirm-7590581/shared-shell-and-load-receipts.tar.gz)
+With the same staged directories, run a separate untimed correctness launch for each checkout. The integrated qualification used the common Python probe with `load OUTPUT CHECKPOINT --hash` on both checkouts. Both ranks' full SHA-256, parameter byte counts and vocabulary digests agree with stock and the earlier independent check. [Recorded probe arguments](qualify-7709797/plan.json) · [Stock rank checksums](qualify-7709797/baseline-checksums.json) · [Candidate rank checksums](qualify-7709797/candidate-checksums.json) · [Earlier independent check](confirm-7590581/reproduction-audit.json)
 
 ```bash
 (

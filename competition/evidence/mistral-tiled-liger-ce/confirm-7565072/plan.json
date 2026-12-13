@@ -1,0 +1,126 @@
+{
+  "description": "Single-allocation 8K packed 119B Mistral attention LoRA on two H100s. Compare production bounded loss alone with bounded loss plus streamed frozen experts and empty-expert skipping, after the exact forward/backward gates.",
+  "kind": "Capacity diagnostic",
+  "blocks": 1,
+  "prepare": [
+    {
+      "name": "two-rank-mistral-cuda-preflight",
+      "argv": [
+        "torchrun",
+        "--standalone",
+        "--nproc-per-node=2",
+        "--no-python",
+        "python",
+        "-c",
+        "import os, torch; torch.cuda.set_device(int(os.environ[\"LOCAL_RANK\"])); print(torch.ones(1, device=\"cuda\").item())"
+      ],
+      "parser": "exit",
+      "timeout_s": 75
+    },
+    {
+      "name": "streamed-active-decode-exact-256",
+      "argv": [
+        "python",
+        "/assets/mistral-frozen-column-gemm.py",
+        "${RESULT_DIR}/metrics.json",
+        "--rows",
+        "16384",
+        "--row-tile",
+        "4096",
+        "--mode",
+        "bounded",
+        "--sparse",
+        "--strided-decode",
+        "--columns",
+        "256",
+        "--skip-inactive"
+      ],
+      "parser": "json",
+      "timeout_s": 160,
+      "bounds": {
+        "correctness_pass": {
+          "min": 1
+        }
+      }
+    },
+    {
+      "name": "stage-pinned-mistral-fp8-checkpoint",
+      "argv": [
+        "python",
+        "/assets/mistral-full-weight-load.py",
+        "download",
+        "/pilot/input/mistral",
+        "${RESULT_DIR}/metrics.json",
+        "--indexed-only",
+        "--minimum-free-gib",
+        "135"
+      ],
+      "parser": "exit",
+      "timeout_s": 1000,
+      "env": {
+        "HF_HUB_DISABLE_XET": "1"
+      }
+    },
+    {
+      "name": "stage-pinned-ultrachat-slice",
+      "argv": [
+        "python",
+        "/assets/mistral-frozen-lora.py",
+        "prepare",
+        "/pilot/input/ultrachat",
+        "${RESULT_DIR}/metrics.json",
+        "--examples",
+        "512"
+      ],
+      "parser": "exit",
+      "timeout_s": 180
+    }
+  ],
+  "workloads": [
+    {
+      "name": "mistral-frozen-streamed-active-ffn-8k-packed",
+      "argv": [
+        "python",
+        "/assets/mistral-frozen-lora.py",
+        "train",
+        "/assets/mistral-frozen-lora-ep2.yaml",
+        "${RESULT_DIR}/metrics.json",
+        "--length",
+        "8192",
+        "--packing"
+      ],
+      "parser": "json",
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "bounds": {
+        "num_steps": {
+          "min": 10
+        }
+      },
+      "timeout_s": 660,
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "NCCL_IB_DISABLE": "1",
+        "NCCL_NET": "Socket",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+        "HALO_MISTRAL_TILED_LIGER_CE": "1",
+        "MISTRAL_PROBE_ROW_TILE": "4096",
+        "MISTRAL_PROBE_STRIDED_DECODE": "1",
+        "MISTRAL_PROBE_SKIP_INACTIVE": "1"
+      },
+      "arm_overrides": {
+        "candidate": {
+          "append_argv": [
+            "--record-wrapper",
+            "/assets/mistral-record-column-gemm.py"
+          ],
+          "env": {
+            "MISTRAL_PROBE_COLUMNS": "256"
+          }
+        }
+      }
+    }
+  ]
+}

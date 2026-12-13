@@ -1,0 +1,43 @@
+{
+  "commits": {
+    "baseline": "df568bde3e68af63995c793977f140bce51376e0",
+    "candidate": "df568bde3e68af63995c793977f140bce51376e0"
+  },
+  "status": "pass",
+  "attempts": 6,
+  "parity": {},
+  "workloads": {
+    "mistral-frozen-streamed-active-ffn-8k-packed": {
+      "metric": "tokens_per_second_per_gpu",
+      "direction": "higher",
+      "paired_blocks": {
+        "1": 0.4458287108916906
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 1,
+        "median": 0.4458287108916906,
+        "mad": 0.0,
+        "min": 0.4458287108916906,
+        "p95": 0.4458287108916906,
+        "max": 0.4458287108916906
+      },
+      "baseline": {
+        "samples": 1,
+        "median": 2018.9889423067896,
+        "mad": 0.0,
+        "min": 2018.9889423067896,
+        "p95": 2018.9889423067896,
+        "max": 2018.9889423067896
+      },
+      "candidate": {
+        "samples": 1,
+        "median": 900.123237453214,
+        "mad": 0.0,
+        "min": 900.123237453214,
+        "p95": 900.123237453214,
+        "max": 900.123237453214
+      }
+    }
+  }
+}

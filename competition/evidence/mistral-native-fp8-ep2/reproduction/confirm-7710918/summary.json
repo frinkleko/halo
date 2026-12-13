@@ -1,0 +1,44 @@
+{
+  "commits": {
+    "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "candidate": "fbb78044a733ed6b98d381977451c6f7cd09b554"
+  },
+  "status": "pass",
+  "attempts": 5,
+  "parity": {},
+  "workloads": {
+    "mistral-manifest-load-cold-replay": {
+      "metric": "max_rank_seconds",
+      "direction": "lower",
+      "paired_blocks": {
+        "1": 1.6622450666520692,
+        "2": 2.4376405486699473
+      },
+      "failed_or_incomplete_blocks": [],
+      "speedup": {
+        "samples": 2,
+        "median": 2.049942807661008,
+        "mad": 0.38769774100893906,
+        "min": 1.6622450666520692,
+        "p95": 2.3988707745690534,
+        "max": 2.4376405486699473
+      },
+      "baseline": {
+        "samples": 2,
+        "median": 58.86889423010871,
+        "mad": 2.0530042788013816,
+        "min": 56.81588995130733,
+        "p95": 60.71659808102995,
+        "max": 60.92189850891009
+      },
+      "candidate": {
+        "samples": 2,
+        "median": 29.586185511900112,
+        "mad": 4.5940271962899715,
+        "min": 24.99215831561014,
+        "p95": 33.720809988561086,
+        "max": 34.18021270819008
+      }
+    }
+  }
+}

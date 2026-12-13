@@ -1,0 +1,47 @@
+{
+  "description": "Cold literal replay of the integrated Mistral package. One public indexed download and one official BF16 conversion followed by four per-checkout commands, with the approved capacity switches off.",
+  "kind": "Full checkpoint load cold reproducibility",
+  "blocks": 2,
+  "prepare": [
+    {
+      "name": "mistral-stage-cold-replay-inputs",
+      "argv": [
+        "bash",
+        "/assets/mistral-replay-contract.sh",
+        "prepare",
+        "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+        "fbb78044a733ed6b98d381977451c6f7cd09b554",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "timeout_s": 2200
+    }
+  ],
+  "workloads": [
+    {
+      "name": "mistral-manifest-load-cold-replay",
+      "argv": [
+        "bash",
+        "/assets/mistral-replay-contract.sh",
+        "measure",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "max_rank_seconds",
+      "direction": "lower",
+      "timeout_s": 180,
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "baseline"
+          ]
+        },
+        "candidate": {
+          "append_argv": [
+            "candidate"
+          ]
+        }
+      }
+    }
+  ]
+}

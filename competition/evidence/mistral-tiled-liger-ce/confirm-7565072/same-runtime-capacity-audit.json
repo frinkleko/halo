@@ -1,0 +1,42 @@
+{
+  "packed_commit": "fbb78044a733ed6b98d381977451c6f7cd09b554",
+  "halo_tree": "1c4b801541832ae7d3bbcc441fac4c39c82f4513",
+  "opt_in_flags": {
+    "frozen_quantized_experts": true,
+    "HALO_MISTRAL_TILED_LIGER_CE": true
+  },
+  "train_geometry": {
+    "gpus": 2,
+    "hardware": "H100",
+    "ep": 2,
+    "packed_sequence_length": 8192
+  },
+  "capacity_witnesses": [
+    {
+      "job": "7545530",
+      "runtime": "194ce3c4878997ac0ce8de7f916cb192c4830fcd",
+      "steps": 10,
+      "peak_allocated_gib": 76.23583984375,
+      "peak_reserved_gib": 76.849609375,
+      "first_loss": 0.9679449796676636
+    },
+    {
+      "job": "7545530",
+      "runtime": "194ce3c4878997ac0ce8de7f916cb192c4830fcd",
+      "steps": 10,
+      "peak_allocated_gib": 76.23667860031128,
+      "peak_reserved_gib": 76.849609375,
+      "first_loss": 0.9679449796676636
+    },
+    {
+      "job": "7565072",
+      "runtime": "df568bde3e68af63995c793977f140bce51376e0",
+      "steps": 10,
+      "peak_allocated_gib": 76.23757553100586,
+      "peak_reserved_gib": 76.849609375,
+      "first_loss": 0.9679449796676636
+    }
+  ],
+  "batch_packing_and_optimizer_records_match": true,
+  "streamed_ffn_diagnostic_throughput_ratio": 0.4458287108916906
+}

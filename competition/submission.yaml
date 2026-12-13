@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Load Mistral Small 4 static FP8 directly by expert rank"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Read E4M3 expert slices with their BF16 inverse scales and decode into the normal BF16 training model."
+description: "Read E4M3 expert slices with their BF16 inverse scales and decode into the normal BF16 training model. An opt-in training mode retains static FP8 expert banks and tiles the causal loss."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -58,7 +58,7 @@ run:
   config: ""        # path of the configuration it uses, if any
   gpus: 2
   hardware: "H200"
-  minutes: 20.84285
+  minutes: 25.43645
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -70,18 +70,19 @@ run:
 result:
   metric: Latency of the slowest rank loading the full Mistral Small 4 checkpoint
   unit: s
-  baseline: 59.0528714871034
-  value: 32.80649405810982
+  baseline: 57.96354844328016
+  value: 28.94195129396394
   repeats: 3
   seed: null
   conditions: Two H200s on one node, EP2, node-local safetensors, requested file-page
     eviction before each launch. Stock reads the release converted with the shipped
-    offline BF16 tool. Candidate reads native static FP8. Both produce byte-identical
-    weights and tokenizer. One-time conversion and download are outside the load clock.
+    offline BF16 tool. Candidate reads native static FP8. Both materialize ordinary
+    BF16 with the optional training flags off. Full per-rank parameter and tokenizer
+    digests agree. One-time conversion and download are outside the load clock.
   points:
   - label: Full Mistral Small 4, EP2
-    baseline: 59.0528714871034
-    value: 32.80649405810982
+    baseline: 57.96354844328016
+    value: 28.94195129396394
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -157,10 +158,27 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/evidence/mistral-native-fp8-ep2"]
+artifacts: ["competition/evidence/mistral-native-fp8-ep2", "competition/evidence/mistral-tiled-liger-ce"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "Median paired load speedup 1.8000x. The independent three-pair confirmation was 1.7002x with exact full parameter digests on both ranks. A separate three-pair first-output run measured 2.13157x with identical logit digests. The median paired time to a first SFT update on staged checkpoints was 1.7244x, with arm medians 104.25 and 61.75 seconds and exact adapter gradient and update digests in deterministic EP2. In three independent ten-update pairs from staged checkpoints, the trainer process measured 1.5283x (arm medians 124.22 and 81.41 seconds), steady throughput 1.0021x, and the recorded training traces matched."
-limitations: "Load-only custom benchmark on two H200s. The literal run command was replayed twice per clean checkout. The cold run duration includes the measured one-time indexed download and stock conversion through completion of the first stock command. The slowest staged command took 86.7224 seconds. Download, stock conversion and four loads took 1437.41 seconds, or 1475 seconds including allocation setup. An earlier shared cold replay took 28 minutes 50 seconds. Both allocations had 32 host CPUs and 180 GiB RAM. Parameter hashing is a separate correctness launch."
+notes: >-
+  The default-load runtime at df568bde measured a 2.0027519172616706x median paired
+  gain in ICE job 7709797. All three pairs improved. Each rank matches the stock
+  SHA-256 for 122,838,480,896 parameter bytes and the vocabulary hash.
+  With opt-in frozen experts and tiled Liger CE, the same runtime tree completed
+  three 119B packed 8K attention-LoRA launches on two H100s at
+  76.23584–76.23758 GiB allocated per GPU for ten updates each.
+  The original runtime's archived load results were 1.8000x and 1.7002x.
+  Its separate first-logits and first SFT update gains were 2.13157x and 1.7244x.
+  Its ten-update trainer process measured 1.5283x and steady throughput 1.0021x.
+limitations: >-
+  The scored custom row measures EP2 checkpoint loading on two H200s.
+  ICE job 7710918 replayed the packed runtime at fbb78044 twice per clean checkout.
+  Indexed download, stock conversion and the first stock command took 1526.187 s.
+  Staging through four literal commands took 1723.471 s, or 1763 s including
+  allocation setup on one node with 32 host CPUs and 180 GiB RAM.
+  Parameter hashing ran separately in the three-pair qualification.
+  The H100 results establish capacity across two allocations under the recorded
+  attention-LoRA recipe. Relative training throughput has separate evidence.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
