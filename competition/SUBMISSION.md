@@ -28,6 +28,8 @@ The five-part ancestor also completed the supplemental **32K batch-two** H100 ca
 
 The custom main row exercises single-GPU text LoRA. Halo's official Qwen3.5 row uses 35B MoE full fine-tuning with eight GPUs. The gate and grouped optimizer use Hopper hardware paths. The implementation builds on [FLA](https://github.com/fla-org/flash-linear-attention/tree/v0.6.0), its [Hopper backward issue](https://github.com/fla-org/flash-linear-attention/issues/640), and the released [FlashAttention causal loss kernel](https://github.com/Dao-AILab/flash-attention/blob/v2.8.3.post1/flash_attn/ops/triton/cross_entropy.py).
 
+[Public writeup and benchmark overview](https://frinkleko-halo-competition-2026.static.hf.space/hf.html).
+
 ## Acknowledgment
 
 - Rules read and accepted by @frinkleko, 2026-12-01
