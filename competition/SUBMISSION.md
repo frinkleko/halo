@@ -37,6 +37,8 @@ Run in the public Halo Hopper image on a node with 16 CPU cores available. The b
 
 The result measures the packed raw-text preparation stage for this tokenizer and dataset.
 
+[Public writeup and benchmark overview](https://frinkleko-halo-competition-2026.static.hf.space/gemma.html).
+
 ## Acknowledgment
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
