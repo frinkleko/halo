@@ -27,6 +27,10 @@ bash "${INKLING_BENCHMARK_DIR:?stage the benchmark assets}/inkling-ep2-reproduce
   "$(mktemp -d "${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/inkling-results-XXXXXXXX")"
 ```
 
+[Public writeup and benchmark overview](https://frinkleko-halo-competition-2026.static.hf.space/inkling.html).
+
+Reused public sources are listed in the manifest. [Source 1](https://github.com/huggingface/transformers/blob/e68083bdf4035ba6d75976a3b7ce15c98a61f278/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py) · [Source 2](https://github.com/pytorch/pytorch/blob/70d99e998b4955e0049d13a98d77ae1b14db1f45/aten/src/ATen/native/cuda/BinaryMiscBackwardOpsKernels.cu) · [Source 3](https://github.com/linkedin/Liger-Kernel/blob/v0.8.4/src/liger_kernel/ops/cross_entropy.py)
+
 ## Acknowledgment
 
 - Rules read and accepted by @frinkleko, 2026-12-01
