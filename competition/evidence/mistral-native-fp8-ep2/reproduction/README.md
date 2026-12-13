@@ -43,6 +43,8 @@ export MISTRAL_REPLAY_STATE
 
 Job 7717243 used the same conversion helper in an external cold replay of package `260ee5fa`. Conversion took **258 s**. Preparation plus the four separate measurement commands took **802.51 s**. A separate full-load check matched both ranks' parameter byte counts, full weight hashes and vocabulary hashes from the original CPU-prepared checkpoint. [Audit](cuda-prepare-7717243/cuda-preparation-verdict.json) · [Raw receipts](cuda-prepare-7717243/pilot-receipts.tar.gz)
 
+Job 7719242 repeats the proof from clean checkouts using the bundled `--prepare-cuda` entry point at `c3d091e6`. Preparation plus four separate measurement commands took **759.62 s**. The allocation took **17m17s** including a separate full hash check. Both ranks' parameter bytes and weight and vocabulary hashes again match the CPU-prepared baseline. [Bundled command audit](cuda-prepare-7719242/bundled-cuda-prepare-verdict.json) · [Raw receipts](cuda-prepare-7719242/pilot-receipts.tar.gz)
+
 ## Historical measurements
 
 The original runtime measured **1.8000×** in its three-pair loader comparison and **1.7002×** in an independent comparison. Its literal indexed cold replay completed in **24m35s** including setup. The first-logits, first-update and ten-update receipts record earlier source pins. [Original scores](../summary.json) · [Independent load and hashes](confirm-7590581/reproduction-audit.json) · [Historical cold replay](confirm-7658517/reproduction-contract-audit.json) · [First logits](../first-forward/first-forward-audit.json) · [First SFT update](../first-update/README.md) · [Ten SFT updates](../ten-updates/README.md)

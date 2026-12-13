@@ -1,0 +1,12 @@
+{
+  "id": "mistralai/Mistral-Small-4-119B-2603",
+  "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+  "seconds": 224.65142972301692,
+  "checkpoint_bytes": 120922973936,
+  "metadata_sha256": {
+    "config.json": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+    "model.safetensors.index.json": "30f9eae8bd2738cad0cd3bd4f7db8e3aac177f2b644bba0ff35a46a15efc8f39"
+  },
+  "indexed_only": true,
+  "prepare_command_wall_seconds": 495
+}

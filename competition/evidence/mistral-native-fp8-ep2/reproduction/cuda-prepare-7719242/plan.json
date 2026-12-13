@@ -1,0 +1,70 @@
+{
+  "description": "Repeat the clean-checkout CUDA preparation through the bundled --prepare-cuda flag and four literal load commands. Compare full stock BF16 hashes afterward.",
+  "kind": "Mistral cold reproduction with stock CUDA conversion",
+  "blocks": 2,
+  "prepare": [
+    {
+      "name": "mistral-stage-cold-replay-inputs",
+      "argv": [
+        "bash",
+        "/assets/mistral-replay-contract.sh",
+        "prepare",
+        "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+        "c3d091e626b3a87fa0987b07c5439ca0c1641898",
+        "${RESULT_DIR}/metrics.json",
+        "--prepare-cuda"
+      ],
+      "parser": "json",
+      "timeout_s": 1500
+    }
+  ],
+  "workloads": [
+    {
+      "name": "mistral-manifest-load-cold-replay",
+      "argv": [
+        "bash",
+        "/assets/mistral-replay-contract.sh",
+        "measure",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "max_rank_seconds",
+      "direction": "lower",
+      "timeout_s": 180,
+      "arm_overrides": {
+        "baseline": {
+          "append_argv": [
+            "baseline"
+          ]
+        },
+        "candidate": {
+          "append_argv": [
+            "candidate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "mistral-verify-fast-preparation",
+      "argv": [
+        "bash",
+        "-c",
+        "if [[ \"${2:-}\" == reuse ]]; then cp -- \"$(dirname -- \"$1\")\"/../measure-mistral-verify-fast-preparation-01-baseline/metrics.json \"$1\"; else bash /assets/mistral-cuda-replay-contract.sh hash \"$1\"; fi",
+        "verify",
+        "${RESULT_DIR}/metrics.json"
+      ],
+      "parser": "json",
+      "metric": "max_rank_seconds",
+      "direction": "lower",
+      "blocks": 1,
+      "timeout_s": 600,
+      "arm_overrides": {
+        "candidate": {
+          "append_argv": [
+            "reuse"
+          ]
+        }
+      }
+    }
+  ]
+}
